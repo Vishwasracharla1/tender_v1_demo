@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { Filter, Upload, X, FileText, Loader2, AlertCircle, CheckCircle, Send } from 'lucide-react';
 import { fetchVendorIntakeInstances, type VendorIntakeInstanceItem, uploadFileToCDN, interactWithVendorEvaluationAgent } from '../services/api';
 
 interface VendorIntakePageProps {
-  onNavigate: (page: 'intake' | 'evaluation' | 'benchmark' | 'integrity' | 'justification' | 'award' | 'leadership' | 'monitoring' | 'integration' | 'tender-article' | 'tender-overview' | 'tender-prebidding' | 'evaluation-breakdown' | 'evaluation-recommendation' | 'evaluation-gov-tender' | 'evaluation-matrix-vendor' | 'admin' | 'vendor-intake') => void;
+  onNavigate: (page: 'intake' | 'evaluation' | 'benchmark' | 'integrity' | 'justification' | 'award' | 'leadership' | 'monitoring' | 'integration' | 'tender-article' | 'tender-overview' | 'tender-prebidding' | 'evaluation-breakdown' | 'evaluation-recommendation' | 'evaluation-gov-tender' | 'evaluation-matrix-vendor' | 'admin' | 'vendor-intake' | 'justification-composer-v1') => void;
 }
 
 interface Tender {
@@ -419,43 +420,85 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
           </div>
         </header>
 
-        <main className="max-w-[95rem] mx-auto px-6 py-8">
-          {/* Filter Section with Blue Gradient */}
-          <div className="relative rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 shadow-[0_20px_45px_rgba(59,130,246,0.12)] overflow-hidden p-6 mb-8">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-inner">
-                <Filter className="w-4 h-4 text-white" />
+        <main className="max-w-[95rem] mx-auto px-6 py-8 space-y-6">
+          {/* Filters */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 shadow-lg"
+          >
+            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
+
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative flex items-center mb-4"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <Filter className="w-5 h-5 text-white" />
+                </motion.div>
+                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-600 uppercase">
+                  Filters
+                </p>
               </div>
-              <div>
-                <h2 className="text-sm font-semibold text-blue-700 uppercase tracking-wider">Filters</h2>
-                <p className="text-xs text-blue-600 mt-0.5">Select department and tender</p>
+              <div className="flex-1 flex justify-center">
+                <h2 className="text-lg font-semibold text-gray-900">
+                  Select Department and Tender
+                </h2>
               </div>
-            </div>
+              <div className="w-[120px]"></div>
+            </motion.div>
 
             {isLoadingSchema ? (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="w-5 h-5 text-blue-500 animate-spin mr-2" />
-                <span className="text-sm text-blue-600">Loading schema data...</span>
-              </div>
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="flex items-center justify-center py-8"
+              >
+                <Loader2 className="w-5 h-5 text-indigo-500 animate-spin mr-2" />
+                <span className="text-sm text-indigo-600">Loading schema data...</span>
+              </motion.div>
             ) : schemaError ? (
-              <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-xl">
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-xl"
+              >
                 <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-red-700">Error loading schema data</p>
+                  <p className="text-sm text-red-700">Error loading schema data</p>
                   <p className="text-xs text-red-600 mt-1">{schemaError}</p>
                 </div>
-              </div>
+              </motion.div>
             ) : (
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="relative grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                <motion.div
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                >
+                  <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                     Department
                   </label>
-                  <select
+                  <motion.select
+                    whileHover={{ scale: 1.02 }}
+                    whileFocus={{ scale: 1.02 }}
                     value={selectedDepartment}
                     onChange={(e) => setSelectedDepartment(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300"
                     disabled={isLoadingSchema}
+                    className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                   >
                     <option value="all">All Departments</option>
                     {departmentsFromSchema.map((dept) => (
@@ -463,18 +506,24 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                         {dept}
                       </option>
                     ))}
-                  </select>
-                </div>
+                  </motion.select>
+                </motion.div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+                <motion.div
+                  initial={{ x: 20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                     Tender
                   </label>
-                  <select
+                  <motion.select
+                    whileHover={{ scale: 1.02 }}
+                    whileFocus={{ scale: 1.02 }}
                     value={selectedTender}
                     onChange={(e) => setSelectedTender(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300"
                     disabled={isLoadingSchema}
+                    className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                   >
                     {isLoadingSchema ? (
                       <option value="">Loading tenders...</option>
@@ -491,28 +540,35 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                         </option>
                       ))
                     )}
-                  </select>
+                  </motion.select>
                   {/* Debug info - remove in production */}
                   {process.env.NODE_ENV === 'development' && filteredTenders.length === 0 && tendersFromSchema.length > 0 && (
                     <p className="text-xs text-orange-600 mt-1">
                       Debug: Found {tendersFromSchema.length} total tenders, but none match "{selectedDepartment}"
                     </p>
                   )}
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             )}
 
             {(selectedDepartment !== 'all' || selectedTender) && !isLoadingSchema && !schemaError && (
-              <div className="mt-5 pt-5 border-t border-blue-200/50 flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-medium text-blue-700">
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="mt-4 pt-4 border-t border-indigo-200/50 flex items-center gap-2 flex-wrap"
+              >
+                <span className="text-xs text-indigo-700">
                   Selected: {currentTender?.title || 'No tender selected'}
                 </span>
                 {selectedDepartment !== 'all' && (
-                  <span className="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full border border-blue-300 shadow-sm">
+                  <span className="px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-100 rounded-full border border-indigo-300 shadow-sm">
                     {selectedDepartment}
                   </span>
                 )}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => {
                     setSelectedDepartment('all');
                     if (filteredTenders.length > 0) {
@@ -521,46 +577,71 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                       setSelectedTender('');
                     }
                   }}
-                  className="ml-auto px-3 py-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors duration-200"
+                  className="ml-auto px-3 py-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 rounded-lg transition-colors duration-200"
                 >
                   Clear filters
-                </button>
-              </div>
+                </motion.button>
+              </motion.div>
             )}
-          </div>
+          </motion.section>
 
           {/* Document Upload Section */}
-          <div className="relative rounded-2xl border border-slate-200 bg-white shadow-[0_20px_45px_rgba(15,23,42,0.08)] overflow-hidden p-6">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-500 to-slate-600 flex items-center justify-center shadow-inner">
-                <Upload className="w-4 h-4 text-white" />
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="relative overflow-hidden rounded-2xl p-6 bg-white border border-indigo-200/50 shadow-lg"
+          >
+            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
+
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="relative flex items-center mb-6"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <Upload className="w-5 h-5 text-white" />
+                </motion.div>
+                <div>
+                  <h2 className="text-lg font-semibold text-gray-900">
+                    Upload Vendor Documents
+                  </h2>
+                  <p className="text-xs text-gray-600 mt-0.5">
+                    Accepts all document types (Maximum 9 files)
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-base font-semibold text-gray-900">
-                  Upload Vendor Documents
-                </h2>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  Accepts all document types (Maximum 9 files)
-                </p>
-              </div>
-            </div>
+            </motion.div>
 
             {/* Upload Area */}
-            <div
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4 }}
               onDragOver={handleDragOver}
               onDrop={handleDrop}
-              className={`border-2 border-dashed rounded-xl p-8 text-center transition-all duration-200 ${
+              className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-all duration-200 ${
                 uploadedFiles.length >= 9
                   ? 'border-gray-300 bg-gray-50'
-                  : 'border-blue-300 bg-blue-50/30 hover:border-blue-400 hover:bg-blue-50/50 cursor-pointer'
+                  : 'border-indigo-300 bg-indigo-50/30 hover:border-indigo-400 hover:bg-indigo-50/50 cursor-pointer'
               }`}
             >
               {uploadedFiles.length >= 9 ? (
-                <div className="text-gray-500">
+                <motion.div 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-gray-500"
+                >
                   <Upload className="w-12 h-12 mx-auto mb-4 text-gray-400" />
-                  <p className="text-sm font-medium">Maximum 9 files reached</p>
+                  <p className="text-sm">Maximum 9 files reached</p>
                   <p className="text-xs mt-1">Remove files to upload more</p>
-                </div>
+                </motion.div>
               ) : (
                 <>
                   <input
@@ -576,32 +657,44 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                     htmlFor="file-upload"
                     className="cursor-pointer block"
                   >
-                    <Upload className="w-12 h-12 mx-auto mb-4 text-blue-500" />
-                    <p className="text-sm font-medium text-gray-700 mb-1">
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <Upload className="w-12 h-12 mx-auto mb-4 text-indigo-500" />
+                    </motion.div>
+                    <p className="text-sm text-gray-700 mb-1">
                       Drag and drop files here, or click to browse
                     </p>
-                 
                   </label>
                 </>
               )}
-            </div>
+            </motion.div>
 
             {/* Uploaded Files List */}
             {uploadedFiles.length > 0 && (
-              <div className="mt-6 space-y-3">
-                <h3 className="text-sm font-semibold text-gray-900 mb-3">
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="mt-6 space-y-3"
+              >
+                <h3 className="text-sm font-medium text-gray-900 mb-3 tracking-wide">
                   Uploaded Files ({uploadedFiles.length}/9)
                 </h3>
-                {uploadedFiles.map((file) => (
-                  <div
+                {uploadedFiles.map((file, index) => (
+                  <motion.div
                     key={file.id}
-                    className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.6 + index * 0.1 }}
+                    className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-indigo-300 transition-colors"
                   >
-                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                      <FileText className="w-5 h-5 text-blue-600" />
+                    <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center">
+                      <FileText className="w-5 h-5 text-indigo-600" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900 truncate">
+                      <p className="text-sm text-gray-900 truncate">
                         {file.file.name}
                       </p>
                       <p className="text-xs text-gray-500 mt-0.5">
@@ -610,7 +703,7 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                     </div>
                     <div className="flex-shrink-0 flex items-center gap-2">
                       {file.status === 'uploading' && (
-                        <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />
+                        <Loader2 className="w-4 h-4 text-indigo-600 animate-spin" />
                       )}
                       {file.status === 'completed' && file.cdn_url && (
                         <span title={`CDN URL: ${file.cdn_url}`}>
@@ -621,39 +714,52 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                         <AlertCircle className="w-4 h-4 text-red-600" />
                       )}
                       {file.cdn_url && (
-                        <span className="text-xs text-blue-600 font-mono" title={file.cdn_url}>
+                        <span className="text-xs text-indigo-600 font-mono" title={file.cdn_url}>
                           CDN✓
                         </span>
                       )}
-                      <button
+                      <motion.button
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
                         onClick={() => removeFile(file.id)}
                         className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
                         title="Remove file"
                         disabled={file.status === 'uploading'}
                       >
                         <X className="w-5 h-5" />
-                      </button>
+                      </motion.button>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             )}
 
             {/* Submit Button */}
             {uploadedFiles.length > 0 && (
-              <div className="mt-6 pt-6 border-t border-gray-200">
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+                className="mt-6 pt-6 border-t border-indigo-200/50"
+              >
                 {submitError && (
-                  <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg"
+                  >
                     <div className="flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
                       <p className="text-sm text-red-700">{submitError}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={handleSubmitDocuments}
                   disabled={isSubmitting || cdnUrls.length === 0 || uploadedFiles.some(f => f.status === 'uploading')}
-                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-700 hover:to-indigo-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:from-indigo-700 hover:to-purple-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed transition-all duration-200"
                 >
                   {isSubmitting ? (
                     <>
@@ -666,13 +772,13 @@ export function VendorIntakePage({ onNavigate }: VendorIntakePageProps) {
                       <span>Submit Documents for Evaluation</span>
                     </>
                   )}
-                </button>
+                </motion.button>
                 <p className="text-xs text-gray-500 mt-2 text-center">
                   This will send your documents to the vendor evaluation agent for analysis
                 </p>
-              </div>
+              </motion.div>
             )}
-          </div>
+          </motion.section>
         </main>
       </div>
     </>

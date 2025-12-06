@@ -1,5 +1,4 @@
 import React from 'react';
-import { TrendingUp, TrendingDown } from 'lucide-react';
 
 interface TenderIntegrity {
   tenderId: string;
@@ -14,33 +13,18 @@ interface IntegrityHeatmapProps {
 }
 
 export function IntegrityHeatmap({ data }: IntegrityHeatmapProps) {
-  const getRiskColor = (riskLevel: string) => {
+  const getRiskLabel = (riskLevel: string) => {
     switch (riskLevel) {
       case 'low':
-        return 'bg-emerald-100 border-emerald-300 text-emerald-800';
+        return 'Low Risk';
       case 'medium':
-        return 'bg-yellow-100 border-yellow-300 text-yellow-800';
+        return 'Medium Risk';
       case 'high':
-        return 'bg-orange-100 border-orange-300 text-orange-800';
+        return 'High Risk';
       case 'critical':
-        return 'bg-red-100 border-red-300 text-red-800';
+        return 'Critical Risk';
       default:
-        return 'bg-gray-100 border-gray-300 text-gray-800';
-    }
-  };
-
-  const getRiskBadgeColor = (riskLevel: string) => {
-    switch (riskLevel) {
-      case 'low':
-        return 'bg-emerald-600';
-      case 'medium':
-        return 'bg-yellow-600';
-      case 'high':
-        return 'bg-orange-600';
-      case 'critical':
-        return 'bg-red-600';
-      default:
-        return 'bg-gray-600';
+        return 'Unknown Risk';
     }
   };
 
@@ -84,43 +68,19 @@ export function IntegrityHeatmap({ data }: IntegrityHeatmapProps) {
                     return (
                       <div
                         key={`${dept}-${tender}`}
-                        className={`border rounded-lg p-2.5 transition-transform transform hover:scale-105 hover:shadow-lg ${getRiskColor(item.riskLevel)}`}
+                        className="bg-white border border-gray-300 rounded-lg p-2.5 transition-transform transform hover:scale-105 hover:shadow-lg flex flex-col items-center justify-center min-h-[80px]"
                       >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-base font-bold text-gray-900">
-                            {item.integrityScore}
-                          </span>
-                          <span className={`w-1.5 h-1.5 rounded-full ${getRiskBadgeColor(item.riskLevel)}`}></span>
-                        </div>
-                        <div className="text-[10px] opacity-75 capitalize">
-                          {item.phase}
-                        </div>
+                        <span className="text-lg font-bold text-gray-900 mb-1">
+                          {item.integrityScore}
+                        </span>
+                        <span className="text-xs text-gray-700 font-medium">
+                          {getRiskLabel(item.riskLevel)}
+                        </span>
                       </div>
                     );
                   })}
                 </React.Fragment>
               ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 pt-4 border-t border-gray-200">
-          <div className="flex items-center justify-center gap-4 text-xs">
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 bg-emerald-600 rounded-full"></div>
-              <span className="text-gray-600">Low Risk</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 bg-yellow-600 rounded-full"></div>
-              <span className="text-gray-600">Medium Risk</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 bg-orange-600 rounded-full"></div>
-              <span className="text-gray-600">High Risk</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <div className="w-2.5 h-2.5 bg-red-600 rounded-full"></div>
-              <span className="text-gray-600">Critical Risk</span>
             </div>
           </div>
         </div>

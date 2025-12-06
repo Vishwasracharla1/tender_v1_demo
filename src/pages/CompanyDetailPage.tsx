@@ -90,7 +90,7 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
       const gradient = companyGradients[companyName || ''] || companyGradients['EDRAKY'];
       
       return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
           {entries.map(([key, val], index) => {
             const isYes = typeof val === 'string' && val.toLowerCase() === 'yes';
             const isNo = typeof val === 'string' && val.toLowerCase() === 'no';
@@ -98,27 +98,27 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
             return (
               <div 
                 key={key}
-                className="bg-gradient-to-br from-white via-slate-50 to-slate-100 rounded-lg border border-slate-200 p-3 hover:scale-105 transform transition-all duration-300 hover:border-slate-300"
+                className="bg-gradient-to-br from-white via-slate-50 to-slate-100 rounded-lg border border-slate-200 p-2 hover:scale-105 transform transition-all duration-300 hover:border-slate-300"
                 style={{ 
                   animation: `fadeInUp 0.5s ease ${index * 50}ms forwards`,
                   opacity: 0
                 }}
               >
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-semibold text-slate-700 uppercase tracking-wide">
                     {key}
                   </span>
                   <div className="flex items-center">
                     {isYes ? (
-                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border border-green-200">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border border-green-200">
                         ✓ Yes
                       </span>
                     ) : isNo ? (
-                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border border-red-200">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border border-red-200">
                         ✗ No
                       </span>
                     ) : typeof val === 'boolean' ? (
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold border ${
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                         val 
                           ? 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200' 
                           : 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border-red-200'
@@ -126,7 +126,7 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
                         {val ? '✓ Yes' : '✗ No'}
                       </span>
                     ) : (
-                      <span className="text-sm font-bold text-slate-900 bg-slate-100 px-2 py-1 rounded-md">
+                      <span className="text-xs font-semibold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded-md">
                         {String(val)}
                       </span>
                     )}
@@ -143,7 +143,7 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
     if (typeof value === 'string') {
       const isYes = value.toLowerCase() === 'yes';
       return (
-        <span className={`px-4 py-2 rounded-full text-sm font-bold border transition-all duration-300 hover:scale-110 ${
+        <span className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 hover:scale-110 ${
           isYes 
             ? 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200' 
             : 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border-red-200'
@@ -156,8 +156,8 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
     // Handle numeric values
     if (typeof value === 'number') {
       return (
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-slate-100 to-slate-200 rounded-lg border border-slate-300">
-          <span className="text-lg font-bold text-slate-900">{value}</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-slate-100 to-slate-200 rounded-lg border border-slate-300">
+          <span className="text-base font-semibold text-slate-900">{value}</span>
         </div>
       );
     }
@@ -184,8 +184,8 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
       <Sidebar currentPage="evaluation-breakdown" onNavigate={onNavigate} />
       <div className="app-shell min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/40 pb-24">
         <header className="bg-gradient-to-r from-white via-slate-50 to-white border-b-2 border-slate-200 sticky top-0 z-10 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto px-6 py-4">
-            <div className="flex items-center justify-between mb-4">
+          <div className="max-w-7xl mx-auto px-6 py-2">
+            <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => navigate('/evaluation-breakdown')}
@@ -195,24 +195,24 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
                   <ArrowLeft className="w-5 h-5 text-slate-700" />
                 </button>
                 <div>
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
+                  <h1 className="text-xl font-semibold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
                     {companyName} - Detailed Analysis
                   </h1>
-                  <p className="text-sm text-slate-500 mt-0.5 font-medium">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Category-wise Evaluation Breakdown
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <div 
-                  className="px-5 py-3 rounded-xl border-2 transform transition-all duration-300 hover:scale-105"
+                  className="px-4 py-2 rounded-xl border-2 transform transition-all duration-300 hover:scale-105"
                   style={{ 
                     background: `linear-gradient(135deg, ${companyColors[companyName || '']}15, ${companyColors[companyName || '']}25)`,
                     borderColor: companyColors[companyName || '']
                   }}
                 >
-                  <span className="text-sm font-semibold text-slate-700">Overall Rating: </span>
-                  <span className="text-2xl font-bold" style={{ color: companyColors[companyName || ''] }}>
+                  <span className="text-xs font-semibold text-slate-700">Overall Rating: </span>
+                  <span className="text-xl font-semibold" style={{ color: companyColors[companyName || ''] }}>
                     {companyData['Overall Rating']?.toFixed(2) || '0.00'}
                   </span>
                 </div>
@@ -221,13 +221,18 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
           </div>
         </header>
 
-        <main className="max-w-7xl mx-auto px-6 py-8">
-          <div className="grid grid-cols-1 gap-6">
+        <main className="max-w-7xl mx-auto px-6 py-4">
+          <div className="grid grid-cols-1 gap-3">
             {categories.map((categoryName, index) => {
               const weight = subcategoryWeightages[categoryName];
               const weightPercent = (weight * 100).toFixed(0) + '%';
               const categoryValue = subcategoryRatings[categoryName];
               const gradient = companyGradients[companyName || ''] || companyGradients['EDRAKY'];
+              
+              // Check if value is a simple Yes/No string
+              const isYesNoValue = typeof categoryValue === 'string' && 
+                (categoryValue.toLowerCase() === 'yes' || categoryValue.toLowerCase() === 'no');
+              const isYes = isYesNoValue && categoryValue.toLowerCase() === 'yes';
 
               return (
                 <div
@@ -238,31 +243,42 @@ export function CompanyDetailPage({ onNavigate }: CompanyDetailPageProps) {
                     opacity: 0
                   }}
                 >
-                  <div className={`${gradient.header} px-6 py-4 border-b-2 border-slate-200/50 backdrop-blur-sm`}>
+                  <div className={`${gradient.header} px-4 py-2.5 ${isYesNoValue ? '' : 'border-b-2 border-slate-200/50'} backdrop-blur-sm`}>
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradient.icon} flex items-center justify-center transform transition-all duration-300 hover:scale-110 hover:rotate-3`}>
-                          <span className="text-xl">{getCategoryIcon(categoryName)}</span>
+                      <div className="flex items-center gap-2">
+                        <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${gradient.icon} flex items-center justify-center transform transition-all duration-300 hover:scale-110 hover:rotate-3`}>
+                          <span className="text-base">{getCategoryIcon(categoryName)}</span>
                         </div>
-                        <h2 className="text-lg font-bold text-slate-800 bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
+                        <h2 className="text-base font-semibold text-slate-800 bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
                           {categoryName}
                         </h2>
+                        {isYesNoValue && (
+                          <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-all duration-300 ${
+                            isYes 
+                              ? 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-800 border-green-200' 
+                              : 'bg-gradient-to-r from-red-100 to-rose-100 text-red-800 border-red-200'
+                          }`}>
+                            {isYes ? '✓ Yes' : '✗ No'}
+                          </span>
+                        )}
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-slate-600 font-semibold uppercase tracking-wide">Weight:</span>
-                        <div className="inline-flex items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-indigo-100 via-purple-100 to-slate-100 rounded-lg border-2 border-indigo-300 transform transition-all duration-300 hover:scale-110">
-                          <span className="text-sm font-bold bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] text-slate-600 font-semibold uppercase tracking-wide">Weight:</span>
+                        <div className="inline-flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-indigo-100 via-purple-100 to-slate-100 rounded-lg border-2 border-indigo-300 transform transition-all duration-300 hover:scale-110">
+                          <span className="text-xs font-semibold bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent">
                             {weightPercent}
                           </span>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <div className="p-6 bg-gradient-to-br from-white via-slate-50/50 to-transparent">
-                    <div className="bg-gradient-to-br from-slate-50 via-white to-slate-50/80 rounded-xl p-5 border-2 border-slate-200/60">
-                      {renderCategoryValue(categoryName, categoryValue)}
+                  {!isYesNoValue && (
+                    <div className="p-3 bg-gradient-to-br from-white via-slate-50/50 to-transparent">
+                      <div className="bg-gradient-to-br from-slate-50 via-white to-slate-50/80 rounded-xl p-3 border-2 border-slate-200/60">
+                        {renderCategoryValue(categoryName, categoryValue)}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })}

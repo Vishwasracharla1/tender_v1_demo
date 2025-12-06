@@ -766,10 +766,10 @@ export function EvaluationMatrixVendorPage({
                 <Building2 className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-black">
+                <h1 className="text-xl font-semibold text-gray-900">
                   Evaluation Matrix – Vendor
                 </h1>
-                <p className="text-sm text-black/70 mt-0.5 font-medium">
+                <p className="text-sm text-gray-600 mt-0.5">
                   Vendor proposal evaluation and assessment.
                 </p>
               </div>
@@ -830,10 +830,10 @@ export function EvaluationMatrixVendorPage({
                 <Filter className="w-5 h-5 text-white" />
               </motion.div>
               <div>
-                <p className="text-xs font-bold tracking-[0.3em] text-indigo-600 uppercase">
+                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-600 uppercase">
                   Filters
                 </p>
-                <h2 className="text-lg font-bold text-black">
+                <h2 className="text-lg font-semibold text-gray-900">
                   Select Department, Tender, and Vendor
                 </h2>
               </div>
@@ -850,7 +850,7 @@ export function EvaluationMatrixVendorPage({
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.35 }}
               >
-                <label className="block text-xs font-bold text-black mb-2 tracking-wide">
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Department
                 </label>
                 <motion.select
@@ -866,7 +866,7 @@ export function EvaluationMatrixVendorPage({
                     setIsUserInitiatedVendorSelection(false); // Reset vendor flag
                   }}
                   disabled={isLoadingDepartments}
-                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   {isLoadingDepartments ? (
                     <option>Loading departments...</option>
@@ -890,7 +890,7 @@ export function EvaluationMatrixVendorPage({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <label className="block text-xs font-bold text-black mb-2 tracking-wide">
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Tender
                 </label>
                 <motion.select
@@ -905,7 +905,7 @@ export function EvaluationMatrixVendorPage({
                     setData(null); // Clear data when tender changes
                   }}
                   disabled={isLoadingTenders || !selectedDepartment || tenders.length === 0}
-                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   {isLoadingTenders ? (
                     <option>Loading tenders...</option>
@@ -931,7 +931,7 @@ export function EvaluationMatrixVendorPage({
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.45 }}
               >
-                <label className="block text-xs font-bold text-black mb-2 tracking-wide">
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Vendor
                 </label>
                 <motion.select
@@ -944,7 +944,7 @@ export function EvaluationMatrixVendorPage({
                     setData(null); // Clear data when vendor changes
                   }}
                   disabled={isLoadingVendors || !selectedDepartment || !selectedTenderId || vendors.length === 0}
-                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   {isLoadingVendors ? (
                     <option>Loading vendors...</option>
@@ -972,7 +972,7 @@ export function EvaluationMatrixVendorPage({
                 animate={{ opacity: 1, scale: 1 }}
                 className="relative mt-4 p-3 bg-red-50 border-2 border-red-300 rounded-lg shadow-md"
               >
-                <p className="text-sm font-semibold text-red-900">{error}</p>
+                <p className="text-sm text-red-900">{error}</p>
               </motion.div>
             )}
           </motion.section>
@@ -991,7 +991,7 @@ export function EvaluationMatrixVendorPage({
                 >
                   <Loader2 className="w-8 h-8 text-indigo-600 mx-auto mb-3" />
                 </motion.div>
-                <p className="text-sm font-semibold text-black">Loading evaluation data...</p>
+                <p className="text-sm text-gray-900">Loading evaluation data...</p>
               </div>
             </motion.div>
           )}
@@ -1010,7 +1010,7 @@ export function EvaluationMatrixVendorPage({
                 >
                   <FileText className="w-12 h-12 text-indigo-400 mx-auto mb-3" />
                 </motion.div>
-                <p className="text-sm font-semibold text-black">
+                <p className="text-sm text-gray-900">
                   No evaluation data available for the selected tender.
                 </p>
               </div>
@@ -1038,25 +1038,25 @@ export function EvaluationMatrixVendorPage({
                   >
                     <div className="absolute -right-14 -top-10 w-40 h-40 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 rounded-full blur-3xl" />
                     <div className="relative space-y-2">
-                      <p className="text-xs font-bold tracking-[0.35em] text-indigo-600 uppercase">
+                      <p className="text-xs font-semibold tracking-[0.35em] text-indigo-600 uppercase">
                         Tender Overview
                       </p>
-                      <h2 className="text-lg font-bold text-black">
+                      <h2 className="text-lg font-semibold text-gray-900">
                         {data.tenderMeta?.tenderTitle || data.tenderName}
                       </h2>
-                      <p className="text-sm text-black/80 font-medium">
+                      <p className="text-sm text-gray-600">
                         {data.tenderMeta?.sourceFileName} •{' '}
-                        <span className="font-bold">
+                        <span className="font-medium">
                           Version {data.tenderMeta?.documentVersion}
                         </span>{' '}
                         • Currency: {data.tenderMeta?.currency}
                       </p>
                       {data.vendorName && (
                         <div className="mt-3 pt-3 border-t border-indigo-200">
-                          <p className="text-xs font-bold text-indigo-700 uppercase mb-1">
+                          <p className="text-xs font-medium text-indigo-700 uppercase mb-1">
                             Vendor
                           </p>
-                          <p className="text-sm font-semibold text-black">
+                          <p className="text-sm font-medium text-gray-900">
                             {data.vendorName}
                           </p>
                         </div>
@@ -1083,16 +1083,16 @@ export function EvaluationMatrixVendorPage({
                         >
                           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         </motion.div>
-                        <p className="text-xs font-bold text-black uppercase tracking-wide">
+                        <p className="text-xs font-medium text-gray-900 uppercase tracking-wide">
                           Completeness
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-black">
+                      <span className="text-xs font-medium text-gray-900">
                         {data.completenessCheck?.overallStatus} •{' '}
                         {data.completenessCheck?.score ?? 0}/100
                       </span>
                     </div>
-                    <p className="text-xs text-black/80 font-medium">
+                    <p className="text-xs text-gray-600">
                       {data.completenessCheck?.remarks}
                     </p>
                   </motion.div>
@@ -1106,7 +1106,7 @@ export function EvaluationMatrixVendorPage({
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <TrendingUp className="w-4 h-4 text-purple-600" />
-                          <p className="text-xs font-bold text-purple-900 uppercase tracking-wide">
+                          <p className="text-xs font-medium text-purple-900 uppercase tracking-wide">
                             Overall Score
                           </p>
                         </div>
@@ -1153,20 +1153,20 @@ export function EvaluationMatrixVendorPage({
                     >
                       <Target className="w-4 h-4 text-indigo-600" />
                     </motion.div>
-                    <p className="text-sm font-bold text-black capitalize">
+                    <p className="text-sm font-medium text-gray-900 capitalize">
                       {key.replace(/([A-Z])/g, ' $1')}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-black">
+                    <span className="text-xs font-medium text-gray-900">
                       Score: {block.score ?? 0}
                     </span>
-                    <span className={`text-xs font-semibold ${getVerdictColor(block.verdict)}`}>
+                    <span className={`text-xs font-medium ${getVerdictColor(block.verdict)}`}>
                       • {block.verdict?.replace(/_/g, ' ') || 'N/A'}
                     </span>
                   </div>
                 </div>
-                <p className="text-xs text-black/80 font-medium">{block.summary}</p>
+                <p className="text-xs text-gray-600">{block.summary}</p>
                 
                 {block.strengths && block.strengths.length > 0 && (
                   <motion.div
@@ -1175,10 +1175,10 @@ export function EvaluationMatrixVendorPage({
                     transition={{ delay: 0.6 + index * 0.1 }}
                     className="mt-2 pt-2 border-t border-emerald-200 bg-emerald-50/70 rounded-lg px-2 pb-2"
                   >
-                    <p className="text-[11px] font-bold text-emerald-900 uppercase mb-1">
+                    <p className="text-xs font-medium text-emerald-900 uppercase mb-1">
                       Strengths
                     </p>
-                    <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
                       {block.strengths.map((s: string, idx: number) => (
                         <li key={idx}>{s}</li>
                       ))}
@@ -1193,10 +1193,10 @@ export function EvaluationMatrixVendorPage({
                     transition={{ delay: 0.7 + index * 0.1 }}
                     className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-2 pb-2"
                   >
-                    <p className="text-[11px] font-bold text-amber-900 uppercase mb-1">
+                    <p className="text-xs font-medium text-amber-900 uppercase mb-1">
                       Gaps
                     </p>
-                    <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
                       {block.gaps.map((g: string, idx: number) => (
                         <li key={idx}>{g}</li>
                       ))}
@@ -1211,10 +1211,10 @@ export function EvaluationMatrixVendorPage({
                     transition={{ delay: 0.8 + index * 0.1 }}
                     className="mt-2 pt-2 border-t border-sky-200 bg-sky-50/70 rounded-lg px-2 pb-2"
                   >
-                    <p className="text-[11px] font-bold text-sky-900 uppercase mb-1">
+                    <p className="text-xs font-medium text-sky-900 uppercase mb-1">
                       Key Points
                     </p>
-                    <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
                       {block.keyPoints.map((kp: string, idx: number) => (
                         <li key={idx}>{kp}</li>
                       ))}
@@ -1229,10 +1229,10 @@ export function EvaluationMatrixVendorPage({
                     transition={{ delay: 0.9 + index * 0.1 }}
                     className="mt-2 pt-2 border-t border-red-200 bg-red-50/70 rounded-lg px-2 pb-2"
                   >
-                    <p className="text-[11px] font-bold text-red-900 uppercase mb-1">
+                    <p className="text-xs font-medium text-red-900 uppercase mb-1">
                       Key Risks
                     </p>
-                    <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
                       {block.keyRisks.map((kr: string, idx: number) => (
                         <li key={idx}>{kr}</li>
                       ))}
@@ -1242,28 +1242,28 @@ export function EvaluationMatrixVendorPage({
 
                 {block.paymentTerms && (
                   <div className="mt-2 pt-2 border-t border-slate-200">
-                    <p className="text-[11px] font-bold text-black uppercase mb-1">
+                    <p className="text-xs font-medium text-gray-900 uppercase mb-1">
                       Payment Terms
                     </p>
-                    <p className="text-xs text-black/80 font-medium">{block.paymentTerms}</p>
+                    <p className="text-xs text-gray-600">{block.paymentTerms}</p>
                   </div>
                 )}
 
                 {block.priceBasis && (
                   <div className="mt-2 pt-2 border-t border-slate-200">
-                    <p className="text-[11px] font-bold text-black uppercase mb-1">
+                    <p className="text-xs font-medium text-gray-900 uppercase mb-1">
                       Price Basis
                     </p>
-                    <p className="text-xs text-black/80 font-medium">{block.priceBasis}</p>
+                    <p className="text-xs text-gray-600">{block.priceBasis}</p>
                   </div>
                 )}
 
                 {block.keyDates && (
                   <div className="mt-2 pt-2 border-t border-slate-200">
-                    <p className="text-[11px] font-bold text-black uppercase mb-1">
+                    <p className="text-xs font-medium text-gray-900 uppercase mb-1">
                       Key Dates
                     </p>
-                    <div className="text-xs text-black/80 space-y-1 font-medium">
+                    <div className="text-xs text-gray-600 space-y-1 font-normal">
                       {block.keyDates.maintenancePeriod && (
                         <p>Maintenance Period: {block.keyDates.maintenancePeriod}</p>
                       )}
@@ -1292,12 +1292,12 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-black uppercase mb-3">
+                <p className="text-xs font-medium text-gray-900 uppercase mb-3">
                   Expected Sections
                 </p>
                 <div className="space-y-1">
                   {data.completenessCheck.expectedSections?.map((section, idx) => (
-                    <div key={idx} className="text-xs text-black flex items-center gap-2 font-medium">
+                    <div key={idx} className="text-xs text-gray-900 flex items-center gap-2 font-normal">
                       <CheckCircle2 className="w-3 h-3 text-emerald-500" />
                       {section}
                     </div>
@@ -1309,12 +1309,12 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-emerald-900 uppercase mb-3">
+                <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
                   Found Sections
                 </p>
                 <div className="space-y-1">
                   {data.completenessCheck.foundSections?.map((section, idx) => (
-                    <div key={idx} className="text-xs text-emerald-900 flex items-center gap-2 font-medium">
+                    <div key={idx} className="text-xs text-emerald-900 flex items-center gap-2 font-normal">
                       <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                       {section}
                     </div>
@@ -1326,19 +1326,19 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-amber-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-amber-900 uppercase mb-3">
+                <p className="text-xs font-medium text-amber-900 uppercase mb-3">
                   Missing Sections
                 </p>
                 <div className="space-y-1">
                   {data.completenessCheck.missingSections && data.completenessCheck.missingSections.length > 0 ? (
                     data.completenessCheck.missingSections.map((section, idx) => (
-                      <div key={idx} className="text-xs text-amber-900 flex items-center gap-2 font-medium">
+                      <div key={idx} className="text-xs text-amber-900 flex items-center gap-2 font-normal">
                         <AlertTriangle className="w-3 h-3 text-amber-600" />
                         {section}
                       </div>
                     ))
                   ) : (
-                    <p className="text-xs text-amber-800 font-medium">No missing sections</p>
+                    <p className="text-xs text-amber-800 font-normal">No missing sections</p>
                   )}
                 </div>
               </motion.div>
@@ -1367,7 +1367,7 @@ export function EvaluationMatrixVendorPage({
                 >
                   <FileText className="w-4 h-4 text-indigo-600" />
                 </motion.div>
-                <h3 className="text-sm font-bold text-black">
+                <h3 className="text-sm font-medium text-gray-900">
                   Document Structure
                 </h3>
               </motion.div>
@@ -1382,14 +1382,14 @@ export function EvaluationMatrixVendorPage({
                     className="rounded-xl border-2 border-indigo-200 bg-white px-3 py-3 shadow-md"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <p className="text-xs font-bold text-black uppercase">
+                      <p className="text-xs font-medium text-gray-900 uppercase">
                         {s.sectionId} • {s.title}
                       </p>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-bold">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-medium">
                         Pages {s.pageRange?.[0]}–{s.pageRange?.[1]}
                       </span>
                     </div>
-                    <p className="text-xs text-black/80 font-medium">{s.summary}</p>
+                    <p className="text-xs text-gray-600">{s.summary}</p>
                   </motion.div>
                 ))}
               </div>
@@ -1414,7 +1414,7 @@ export function EvaluationMatrixVendorPage({
                 >
                   <ShieldAlert className="w-4 h-4 text-amber-600" />
                 </motion.div>
-                <h3 className="text-sm font-bold text-black">
+                <h3 className="text-sm font-medium text-gray-900">
                   Risk Assessment – {data.riskAssessment?.overallRiskLevel}
                 </h3>
               </div>
@@ -1430,13 +1430,13 @@ export function EvaluationMatrixVendorPage({
                         whileHover={{ scale: 1.02, x: 5 }}
                         className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 shadow-sm"
                       >
-                        <p className="text-xs font-bold text-black">
+                        <p className="text-xs font-medium text-gray-900">
                           {name.replace(/([A-Z])/g, ' $1')} –{' '}
                           <span className={getRiskLevelColor(dim.level)}>
                             {dim.level}
                           </span>
                         </p>
-                        <ul className="list-disc list-inside text-xs text-black mt-1 space-y-1 font-medium">
+                        <ul className="list-disc list-inside text-xs text-gray-900 mt-1 space-y-1 font-normal">
                           {dim.reasons?.map((r: string, idx: number) => (
                             <li key={idx}>{r}</li>
                           ))}
@@ -1458,7 +1458,7 @@ export function EvaluationMatrixVendorPage({
                 >
                   <AlertTriangle className="w-4 h-4 text-orange-500" />
                 </motion.div>
-                <h3 className="text-sm font-bold text-black">
+                <h3 className="text-sm font-medium text-gray-900">
                   Issues &amp; Clarifications
                 </h3>
               </div>
@@ -1473,10 +1473,10 @@ export function EvaluationMatrixVendorPage({
                       whileHover={{ scale: 1.02, x: -5 }}
                       className="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 shadow-sm"
                     >
-                      <p className="text-[11px] font-bold text-black uppercase">
+                      <p className="text-xs font-medium text-gray-900 uppercase">
                         {q.id} • {q.category}
                       </p>
-                      <p className="text-sm text-black font-medium">{q.question}</p>
+                      <p className="text-sm text-gray-900 font-normal">{q.question}</p>
                     </motion.div>
                   )
                 )}
@@ -1506,11 +1506,11 @@ export function EvaluationMatrixVendorPage({
                 >
                   <Target className="w-4 h-4 text-indigo-600" />
                 </motion.div>
-                <h3 className="text-sm font-bold text-black">
+                <h3 className="text-sm font-medium text-gray-900">
                   Overall Recommendation
                 </h3>
               </motion.div>
-              <p className="text-sm text-black font-medium">
+              <p className="text-sm text-gray-900 font-normal">
                 {data.overallRecommendation?.narrativeSummary}
               </p>
             </motion.div>
@@ -1526,10 +1526,10 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-emerald-900 uppercase mb-3">
+                <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
                   Strengths
                 </p>
-                <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
                   {data.overallRecommendation?.keyStrengths?.map((s: string, idx: number) => (
                     <li key={idx}>{s}</li>
                   ))}
@@ -1541,10 +1541,10 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-amber-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-amber-900 uppercase mb-3">
+                <p className="text-xs font-medium text-amber-900 uppercase mb-3">
                   Concerns
                 </p>
-                <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
                   {data.overallRecommendation?.keyConcerns?.map((c: string, idx: number) => (
                     <li key={idx}>{c}</li>
                   ))}
@@ -1556,10 +1556,10 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-indigo-900 uppercase mb-3">
+                <p className="text-xs font-medium text-indigo-900 uppercase mb-3">
                   Recommended Actions
                 </p>
-                <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
                   {data.overallRecommendation?.recommendedActionsBeforeBidding?.map(
                     (a: string, idx: number) => (
                       <li key={idx}>{a}</li>
@@ -1575,10 +1575,10 @@ export function EvaluationMatrixVendorPage({
                 whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
                 className="rounded-2xl border border-purple-200 bg-white p-4 shadow-md"
               >
-                <p className="text-xs font-bold text-purple-900 uppercase mb-3">
+                <p className="text-xs font-medium text-purple-900 uppercase mb-3">
                   Points for Score
                 </p>
-                <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
                   {data.pointsForScore.map((point: string, idx: number) => (
                     <li key={idx}>{point}</li>
                   ))}

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { Chatbot } from '../components/Chatbot';
 import { TenderCard } from '../components/TenderCard';
@@ -2045,212 +2046,164 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
           onNavigate={onNavigate as (page: 'intake' | 'evaluation' | 'benchmark' | 'integrity' | 'justification' | 'award' | 'leadership' | 'monitoring' | 'integration' | 'tender-article' | 'tender-overview') => void} 
         />
         
-        <main className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-sky-100 flex items-center justify-center" style={{ marginLeft: 'var(--sidebar-offset, 0px)' }}>
+        <main className="min-h-screen bg-gray-50 flex items-center justify-center" style={{ marginLeft: 'var(--sidebar-offset, 0px)' }}>
           <div className="w-full max-w-6xl px-6 py-12">
             {/* Heading */}
-            <div className="text-center mb-12">
-              <h1 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+            <div className="text-center mb-6">
+              <h1 className="text-2xl font-bold text-gray-900 mb-1 tracking-tight">
                 Tender Overview
               </h1>
-              <div className="w-24 h-1 bg-gradient-to-r from-sky-400 to-blue-400 mx-auto rounded-full"></div>
+              <div className="w-16 h-0.5 bg-gradient-to-r from-purple-400 to-purple-500 mx-auto rounded-full"></div>
             </div>
 
             {/* Department Selection Card */}
-            <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 md:p-10">
-              <div className="mb-8">
-                {/* Department and Document Selection in One Line */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="department-search" className="block text-lg font-semibold text-gray-800 mb-3 text-center">
-                      Search Department
-                    </label>
-                    <div className="flex gap-2">
-                      <div className="relative flex-1" ref={departmentDropdownRef}>
-                        <input
-                          id="department-search"
-                          type="text"
-                          value={departmentSearch}
-                          onChange={(e) => {
-                            setDepartmentSearch(e.target.value);
-                            setShowDepartmentDropdown(true);
-                            if (apiDepartments.length === 0) {
-                              loadDepartments();
-                            }
-                          }}
-                          onFocus={() => {
-                            setShowDepartmentDropdown(true);
-                            loadDepartments();
-                          }}
-                          onKeyPress={(e) => {
-                            if (e.key === 'Enter') {
-                              handleDepartmentSearch();
-                            }
-                          }}
-                          placeholder={isLoadingDepartments ? 'Loading departments...' : 'Type to search department...'}
-                          disabled={isLoadingDepartments}
-                          className={`w-full px-4 py-4 pl-12 text-base border-2 rounded-xl focus:outline-none transition-all duration-200 bg-white ${isLoadingDepartments ? 'border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed' : 'border-sky-300 text-gray-900 focus:ring-2 focus:ring-sky-400 focus:border-transparent hover:border-sky-400 shadow-sm'}`}
-                        />
-                        {isLoadingDepartments ? (
-                          <Loader2 className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 animate-spin" />
-                        ) : (
-                          <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                        )}
-                        
-                        {/* Dropdown List */}
-                        {showDepartmentDropdown && filteredDepartments.length > 0 && (
-                          <div className="absolute z-50 w-full mt-2 bg-white border-2 border-sky-200 rounded-xl shadow-xl max-h-60 overflow-y-auto">
-                            {filteredDepartments.map((dept) => (
-                              <div
-                                key={dept.id}
-                                onClick={() => handleDepartmentSelect(dept.name)}
-                                className="px-4 py-3 hover:bg-sky-50 cursor-pointer transition-colors duration-150 border-b border-gray-100 last:border-b-0"
-                              >
-                                <p className="text-sm font-medium text-gray-900">{dept.name}</p>
-                              </div>
-                            ))}
+            <div className="bg-white rounded-xl shadow-xl border border-gray-200 p-4 md:p-5">
+              <div className="mb-4">
+                {/* All in One Line */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Department Label */}
+                  <label htmlFor="department-search" className="text-xs font-semibold text-gray-800 whitespace-nowrap">
+                    Search Department:
+                  </label>
+                  
+                  {/* Department Input */}
+                  <div className="relative flex-1 min-w-[200px]" ref={departmentDropdownRef}>
+                    <input
+                      id="department-search"
+                      type="text"
+                      value={departmentSearch}
+                      onChange={(e) => {
+                        setDepartmentSearch(e.target.value);
+                        setShowDepartmentDropdown(true);
+                        if (apiDepartments.length === 0) {
+                          loadDepartments();
+                        }
+                      }}
+                      onFocus={() => {
+                        setShowDepartmentDropdown(true);
+                        loadDepartments();
+                      }}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          handleDepartmentSearch();
+                        }
+                      }}
+                      placeholder={isLoadingDepartments ? 'Loading departments...' : 'Type to search department...'}
+                      disabled={isLoadingDepartments}
+                      className={`w-full px-3 py-2 pl-10 text-sm border-2 rounded-lg focus:outline-none transition-all duration-200 bg-white ${isLoadingDepartments ? 'border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed' : 'border-purple-300 text-gray-900 focus:ring-2 focus:ring-purple-400 focus:border-transparent hover:border-purple-400 shadow-sm'}`}
+                    />
+                    {isLoadingDepartments ? (
+                      <Loader2 className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 animate-spin" />
+                    ) : (
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    )}
+                    
+                    {/* Dropdown List */}
+                    {showDepartmentDropdown && filteredDepartments.length > 0 && (
+                      <div className="absolute z-50 w-full mt-1 bg-white border-2 border-purple-200 rounded-lg shadow-xl max-h-48 overflow-y-auto">
+                        {filteredDepartments.map((dept) => (
+                          <div
+                            key={dept.id}
+                            onClick={() => handleDepartmentSelect(dept.name)}
+                            className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors duration-150 border-b border-gray-100 last:border-b-0"
+                          >
+                            <p className="text-xs font-medium text-gray-900">{dept.name}</p>
                           </div>
-                        )}
-                      </div>
-                      <button
-                        onClick={handleDepartmentSearch}
-                        disabled={isLoadingDepartments}
-                        className={`px-6 py-4 font-semibold rounded-xl transition-all duration-200 transform flex items-center gap-2 ${
-                          isLoadingDepartments
-                            ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                            : 'bg-gradient-to-r from-sky-400 to-blue-400 text-white hover:shadow-lg hover:scale-105 active:scale-95'
-                        }`}
-                      >
-                        {isLoadingDepartments ? (
-                          <Loader2 className="w-5 h-5 animate-spin" />
-                        ) : (
-                          <Search className="w-5 h-5" />
-                        )}
-                        Search
-                      </button>
-                    </div>
-                    {selectedDepartment && (
-                      <div className="mt-3 p-3 bg-sky-50 border border-sky-200 rounded-lg">
-                        <p className="text-sm text-gray-700">
-                          Selected: <span className="font-semibold text-sky-600">{selectedDepartment}</span>
-                        </p>
+                        ))}
                       </div>
                     )}
                   </div>
+                  
+                  {/* Department Search Button */}
+                  <button
+                    onClick={handleDepartmentSearch}
+                    disabled={isLoadingDepartments}
+                    className={`px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 transform flex items-center gap-1 whitespace-nowrap ${
+                      isLoadingDepartments
+                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        : 'bg-purple-600 text-white shadow-lg hover:shadow-xl hover:bg-purple-700 cursor-pointer hover:scale-105 active:scale-95'
+                    }`}
+                  >
+                    {isLoadingDepartments ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Search className="w-3.5 h-3.5" />
+                    )}
+                    Search
+                  </button>
 
-                  <div>
-                    <label htmlFor="document-search" className="block text-lg font-semibold text-gray-800 mb-3 text-center">
-                      Search Document
-                    </label>
-                    <div className="flex gap-2">
-                      <div className="relative flex-1" ref={documentDropdownRef}>
-                        <input
-                          id="document-search"
-                          type="text"
-                          value={documentSearch}
-                          onChange={(e) => {
-                            setDocumentSearch(e.target.value);
-                            setShowDocumentDropdown(true);
-                          }}
-                          onFocus={() => {
-                            if (hasDocuments && !isLoadingDocuments) {
-                              setShowDocumentDropdown(true);
-                            }
-                          }}
-                          onKeyPress={(e) => {
-                            if (e.key === 'Enter') {
-                              handleDocumentSearch();
-                            }
-                          }}
-                          placeholder={!selectedDepartment ? 'Select a department first' : isLoadingDocuments ? 'Loading documents...' : hasDocuments ? 'Type to search document...' : 'No documents available'}
-                          disabled={!selectedDepartment || !hasDocuments || isLoadingDocuments}
-                          className={`w-full px-4 py-4 pl-12 text-base border-2 rounded-xl focus:outline-none transition-all duration-200 bg-white ${hasDocuments && !isLoadingDocuments ? 'border-sky-300 text-gray-900 focus:ring-2 focus:ring-sky-400 focus:border-transparent hover:border-sky-400 shadow-sm' : 'border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed'}`}
-                        />
-                        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                        
-                        {/* Dropdown List */}
-                        {showDocumentDropdown && hasDocuments && !isLoadingDocuments && filteredDocuments.length > 0 && (
-                          <div className="absolute z-50 w-full mt-2 bg-white border-2 border-sky-200 rounded-xl shadow-xl max-h-60 overflow-y-auto">
-                            {filteredDocuments.map((instance) => {
-                              const filename = getFileNameWithoutExtension(instance.filename);
-                              return (
-                                <div
-                                  key={instance.id}
-                                  onClick={() => handleDocumentSelect(instance.id.toString())}
-                                  className="px-4 py-3 hover:bg-sky-50 cursor-pointer transition-colors duration-150 border-b border-gray-100 last:border-b-0"
-                                >
-                                  <p className="text-sm font-medium text-gray-900">{filename}</p>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        )}
+                  {/* Document Label */}
+                  <label htmlFor="document-search" className="text-xs font-semibold text-gray-800 whitespace-nowrap ml-2">
+                    Search Document:
+                  </label>
+                  
+                  {/* Document Input */}
+                  <div className="relative flex-1 min-w-[200px]" ref={documentDropdownRef}>
+                    <input
+                      id="document-search"
+                      type="text"
+                      value={documentSearch}
+                      onChange={(e) => {
+                        setDocumentSearch(e.target.value);
+                        setShowDocumentDropdown(true);
+                      }}
+                      onFocus={() => {
+                        if (hasDocuments && !isLoadingDocuments) {
+                          setShowDocumentDropdown(true);
+                        }
+                      }}
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          handleDocumentSearch();
+                        }
+                      }}
+                      placeholder={!selectedDepartment ? 'Select a department first' : isLoadingDocuments ? 'Loading documents...' : hasDocuments ? 'Type to search document...' : 'No documents available'}
+                      disabled={!selectedDepartment || !hasDocuments || isLoadingDocuments}
+                      className={`w-full px-3 py-2 pl-10 text-sm border-2 rounded-lg focus:outline-none transition-all duration-200 bg-white ${hasDocuments && !isLoadingDocuments ? 'border-purple-300 text-gray-900 focus:ring-2 focus:ring-purple-400 focus:border-transparent hover:border-purple-400 shadow-sm' : 'border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed'}`}
+                    />
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    
+                    {/* Dropdown List */}
+                    {showDocumentDropdown && hasDocuments && !isLoadingDocuments && filteredDocuments.length > 0 && (
+                      <div className="absolute z-50 w-full mt-1 bg-white border-2 border-purple-200 rounded-lg shadow-xl max-h-48 overflow-y-auto">
+                        {filteredDocuments.map((instance) => {
+                          const filename = getFileNameWithoutExtension(instance.filename);
+                          return (
+                            <div
+                              key={instance.id}
+                              onClick={() => handleDocumentSelect(instance.id.toString())}
+                              className="px-3 py-2 hover:bg-purple-50 cursor-pointer transition-colors duration-150 border-b border-gray-100 last:border-b-0"
+                            >
+                              <p className="text-xs font-medium text-gray-900">{filename}</p>
+                            </div>
+                          );
+                        })}
                       </div>
-                      <button
-                        onClick={handleDocumentSearch}
-                        disabled={!selectedDepartment || !hasDocuments || isLoadingDocuments}
-                        className={`px-6 py-4 font-semibold rounded-xl transition-all duration-200 transform flex items-center gap-2 ${
-                          selectedDepartment && hasDocuments && !isLoadingDocuments
-                            ? 'bg-gradient-to-r from-sky-400 to-blue-400 text-white hover:shadow-lg hover:scale-105 active:scale-95'
-                            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                        }`}
-                      >
-                        <Search className="w-5 h-5" />
-                        Search
-                      </button>
-                    </div>
-                    {isLoadingDocuments && (
-                      <p className="mt-2 text-xs text-gray-500 text-center">
-                        Loading documents from schema...
-                      </p>
-                    )}
-                    {documentsError && (
-                      <p className="mt-2 text-xs text-red-500 text-center">
-                        {documentsError}
-                      </p>
-                    )}
-                    {selectedDocument && (
-                      <div className="mt-3 p-3 bg-sky-50 border border-sky-200 rounded-lg">
-                        <p className="text-sm text-gray-700">
-                          Selected: <span className="font-semibold text-sky-600">
-                            {getFileNameWithoutExtension(schemaInstances.find(instance => 
-                              instance.id.toString() === selectedDocument || instance.id === selectedDocument
-                            )?.filename || 'Selected')}
-                          </span>
-                        </p>
-                      </div>
-                    )}
-                    {!selectedDepartment && (
-                      <p className="mt-2 text-xs text-gray-500 text-center">
-                        Please select a department first to load documents.
-                      </p>
-                    )}
-                    {selectedDepartment && hasDocuments && !selectedDocument && !isLoadingDocuments && (
-                      <p className="mt-2 text-xs text-gray-500 text-center">
-                        Search and select a document to continue.
-                      </p>
-                    )}
-                    {selectedDepartment && !hasDocuments && !isLoadingDocuments && !documentsError && (
-                      <p className="mt-2 text-xs text-gray-500 text-center">
-                        No documents found for this department. Upload files in Tender Intake to see them here.
-                      </p>
-                    )}
-                    {selectedDepartment && isLoadingDocuments && (
-                      <p className="mt-2 text-xs text-gray-500 text-center">
-                        Loading documents...
-                      </p>
                     )}
                   </div>
-                </div>
-
-                {/* Submit Button - Below Selection Fields, Centered */}
-                <div className="flex justify-center mt-6">
+                  
+                  {/* Document Search Button */}
+                  <button
+                    onClick={handleDocumentSearch}
+                    disabled={!selectedDepartment || !hasDocuments || isLoadingDocuments}
+                    className={`px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 transform flex items-center gap-1 whitespace-nowrap ${
+                      selectedDepartment && hasDocuments && !isLoadingDocuments
+                        ? 'bg-purple-600 text-white shadow-lg hover:shadow-xl hover:bg-purple-700 cursor-pointer hover:scale-105 active:scale-95'
+                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                    }`}
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                    Search
+                  </button>
+                  
+                  {/* Submit Button */}
                   <button
                     onClick={handleSubmit}
                     disabled={isSubmitDisabled}
                     className={`
-                      px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-200 transform
+                      px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 transform flex items-center gap-1 whitespace-nowrap
                       ${!isSubmitDisabled
-                        ? 'bg-gradient-to-r from-sky-400 to-blue-400 text-white shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 cursor-pointer'
+                        ? 'bg-purple-600 text-white shadow-lg hover:shadow-xl hover:bg-purple-700 cursor-pointer'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                       }
                     `}
@@ -2258,17 +2211,45 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                     {isSubmitting ? 'Submitting...' : 'Submit'}
                   </button>
                 </div>
-
+                
+                
+                {/* Status Messages */}
+                {isLoadingDocuments && (
+                  <p className="mt-2 text-xs text-gray-500 text-center">
+                    Loading documents from schema...
+                  </p>
+                )}
+                {documentsError && (
+                  <p className="mt-2 text-xs text-red-500 text-center">
+                    {documentsError}
+                  </p>
+                )}
+                {!selectedDepartment && (
+                  <p className="mt-2 text-xs text-gray-500 text-center">
+                    Please select a department first to load documents.
+                  </p>
+                )}
+                {selectedDepartment && hasDocuments && !selectedDocument && !isLoadingDocuments && (
+                  <p className="mt-2 text-xs text-gray-500 text-center">
+                    Search and select a document to continue.
+                  </p>
+                )}
+                {selectedDepartment && !hasDocuments && !isLoadingDocuments && !documentsError && (
+                  <p className="mt-2 text-xs text-gray-500 text-center">
+                    No documents found for this department. Upload files in Tender Intake to see them here.
+                  </p>
+                )}
+                
                 {(selectedDepartment || selectedDocument) && (
                   <div className="mt-3 text-sm text-gray-600 text-center space-y-1">
                     {selectedDepartment && (
                       <p>
-                        Department: <span className="font-semibold text-sky-600">{selectedDepartment}</span>
+                        Department: <span className="font-semibold text-purple-600">{selectedDepartment}</span>
                       </p>
                     )}
                     {selectedDocument && (
                       <p>
-                        Document: <span className="font-semibold text-sky-600">
+                        Document: <span className="font-semibold text-purple-600">
                           {getFileNameWithoutExtension(schemaInstances.find(instance => 
                             instance.id.toString() === selectedDocument || instance.id === selectedDocument
                           )?.filename || 'Selected')}
@@ -2398,88 +2379,80 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
 
               return (
                 <div className={`mt-12 ${showTenderCard && tenderCardData ? '' : 'mt-12'}`}>
-                  <div className="flex flex-col lg:flex-row gap-6 mb-6">
-                    <div className="flex-1">
-                      <h2 className="text-2xl font-bold text-gray-900 mb-2">Available Tenders</h2>
-                      {/* <p className="text-sm text-gray-600">
-                        Showing {filteredCards.length} of {allTenderCardsData.length} tender{allTenderCardsData.length !== 1 ? 's' : ''} 
-                      </p> */}
-                    </div>
+                  <div className="flex items-center gap-3 mb-4 flex-wrap">
+                    {/* Available Tenders Heading */}
+                    <h2 className="text-lg font-bold text-gray-900 whitespace-nowrap">Available Tenders</h2>
                     
-                    {/* Filter Panel - Right Side - All in One Line */}
-                    <div className="lg:w-auto">
-                      <div className="bg-white rounded-xl shadow-md border border-gray-200 p-4">
-                        <div className="flex items-center gap-4 flex-wrap">
-                          {/* Filter Header */}
-                          <div className="flex items-center gap-2 flex-shrink-0">
-                            <Filter className="w-4 h-4 text-gray-600" />
-                            <h3 className="text-sm font-semibold text-gray-900 whitespace-nowrap">Filters</h3>
-                          </div>
-
-                          {/* Status Filter */}
-                          <div className="flex items-center gap-2 flex-shrink-0">
-                            <label className="text-xs font-medium text-gray-700 whitespace-nowrap">
-                              Status:
-                            </label>
-                            <select
-                              value={statusFilter}
-                              onChange={(e) => setStatusFilter(e.target.value)}
-                              className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent bg-white min-w-[140px]"
-                            >
-                              <option value="all">All Statuses</option>
-                              {uniqueStatuses.map((status) => (
-                                <option key={status} value={status}>
-                                  {status.charAt(0).toUpperCase() + status.slice(1)}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-
-                          {/* Timestamp Filter */}
-                          <div className="flex items-center gap-2 flex-shrink-0">
-                            <label className="text-xs font-medium text-gray-700 whitespace-nowrap">
-                              Time Period:
-                            </label>
-                            <select
-                              value={timestampFilter}
-                              onChange={(e) => setTimestampFilter(e.target.value)}
-                              className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent bg-white min-w-[140px]"
-                            >
-                              <option value="all">All Time</option>
-                              <option value="today">Today</option>
-                              <option value="week">Last 7 Days</option>
-                              <option value="month">Last 30 Days</option>
-                              <option value="year">Last Year</option>
-                            </select>
-                          </div>
-
-                          {/* Clear Button */}
-                          {(statusFilter !== 'all' || timestampFilter !== 'all') && (
-                            <button
-                              onClick={() => {
-                                setStatusFilter('all');
-                                setTimestampFilter('all');
-                              }}
-                              className="text-xs text-sky-600 hover:text-sky-700 flex items-center gap-1 flex-shrink-0 ml-auto"
-                            >
-                              <X className="w-3 h-3" />
-                              Clear
-                            </button>
-                          )}
-                        </div>
+                    {/* Filters - All in One Line */}
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {/* Filter Header */}
+                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                        <Filter className="w-3 h-3 text-gray-600" />
+                        <span className="text-xs font-semibold text-gray-900 whitespace-nowrap">Filters</span>
                       </div>
+
+                      {/* Status Filter */}
+                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                        <label className="text-xs font-medium text-gray-700 whitespace-nowrap">
+                          Status:
+                        </label>
+                        <select
+                          value={statusFilter}
+                          onChange={(e) => setStatusFilter(e.target.value)}
+                          className="px-2 py-1 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent bg-white min-w-[100px]"
+                        >
+                          <option value="all">All Statuses</option>
+                          {uniqueStatuses.map((status) => (
+                            <option key={status} value={status}>
+                              {status.charAt(0).toUpperCase() + status.slice(1)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Timestamp Filter */}
+                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                        <label className="text-xs font-medium text-gray-700 whitespace-nowrap">
+                          Time Period:
+                        </label>
+                        <select
+                          value={timestampFilter}
+                          onChange={(e) => setTimestampFilter(e.target.value)}
+                          className="px-2 py-1 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent bg-white min-w-[100px]"
+                        >
+                          <option value="all">All Time</option>
+                          <option value="today">Today</option>
+                          <option value="week">Last 7 Days</option>
+                          <option value="month">Last 30 Days</option>
+                          <option value="year">Last Year</option>
+                        </select>
+                      </div>
+
+                      {/* Clear Button */}
+                      {(statusFilter !== 'all' || timestampFilter !== 'all') && (
+                        <button
+                          onClick={() => {
+                            setStatusFilter('all');
+                            setTimestampFilter('all');
+                          }}
+                          className="text-xs text-sky-600 hover:text-sky-700 flex items-center gap-1 flex-shrink-0"
+                        >
+                          <X className="w-3 h-3" />
+                          Clear
+                        </button>
+                      )}
                     </div>
                   </div>
 
                   {/* Filtered Cards Grid */}
                   {filteredCards.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch mt-8">
                       {filteredCards.map((cardInfo) => {
                         const tenderName = cardInfo.tenderData?.tender_summary?.project_title || 
                                          cardInfo.tenderData?.metadata?.document_title || 
                                          getFileNameWithoutExtension(cardInfo.filename);
                         return (
-                          <div key={cardInfo.instanceId} className="transform transition-all duration-200 hover:scale-105 h-full">
+                          <div key={cardInfo.instanceId} className="h-full">
                             <TenderCard 
                               tenderData={cardInfo.tenderData} 
                               onClick={() => {
@@ -2537,32 +2510,32 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
         onNavigate={onNavigate as (page: 'intake' | 'evaluation' | 'benchmark' | 'integrity' | 'justification' | 'award' | 'leadership' | 'monitoring' | 'integration' | 'tender-article' | 'tender-overview') => void} 
       />
       
-      <main className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-sky-100 p-4 md:p-8" style={{ marginLeft: 'var(--sidebar-offset, 0px)' }}>
+      <main className="min-h-screen bg-gray-50 p-4 md:p-8" style={{ marginLeft: 'var(--sidebar-offset, 0px)' }}>
         <div className="mx-auto max-w-7xl">
           {/* Enhanced Header */}
-          <div className="mb-8">
-            <div className="bg-gradient-to-r from-blue-800 to-blue-900 rounded-2xl shadow-xl p-8 mb-6 text-white">
-              <div className="flex items-start justify-between mb-4">
+          <div className="mb-4">
+            <div className="bg-white rounded-xl shadow-xl p-4 mb-4 text-gray-900 border border-gray-200">
+              <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <FileText className="w-6 h-6" />
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="p-1.5 bg-blue-100 rounded-lg">
+                      <FileText className="w-4 h-4 text-blue-600" />
                     </div>
-                    <h1 className="text-4xl font-bold tracking-tight">
+                    <h1 className="text-lg font-bold tracking-tight text-gray-900">
                       Tender Overview
                     </h1>
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 text-sm mt-4">
-                    <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
-                      <Award className="w-4 h-4" />
-                      <span className="font-medium">Department:</span>
-                      <span className="font-semibold">{selectedDepartment}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs mt-2">
+                    <div className="flex items-center gap-1.5 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-100">
+                      <Award className="w-3 h-3 text-blue-600" />
+                      <span className="font-medium text-gray-700">Department:</span>
+                      <span className="font-semibold text-gray-900">{selectedDepartment}</span>
                     </div>
                     {selectedDocument && (
-                      <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
-                        <FileText className="w-4 h-4" />
-                        <span className="font-medium">Document:</span>
-                        <span className="font-semibold">
+                      <div className="flex items-center gap-1.5 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-100">
+                        <FileText className="w-3 h-3 text-blue-600" />
+                        <span className="font-medium text-gray-700">Document:</span>
+                        <span className="font-semibold text-gray-900">
                           {getFileNameWithoutExtension(schemaInstances.find(instance => 
                             instance.id.toString() === selectedDocument || instance.id === selectedDocument
                           )?.filename || 'Selected')}
@@ -2583,7 +2556,7 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                     // Clear cache when changing department
                     sessionStorage.removeItem(CACHE_KEY);
                   }}
-                  className="px-5 py-2.5 text-sm font-medium text-blue-800 bg-white rounded-xl hover:bg-gray-50 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95"
+                  className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-r from-sky-400 to-blue-400 rounded-lg hover:from-sky-500 hover:to-blue-500 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95"
                 >
                   Change Department
                 </button>
@@ -2592,9 +2565,14 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
           </div>
 
           {/* Enhanced Main Tabs */}
-          <div className="w-full mb-8">
-            <div className="bg-white rounded-xl shadow-md border border-gray-100 p-2">
-              <nav className="flex gap-2 overflow-x-auto">
+          <div className="w-full mb-4">
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="bg-white rounded-xl shadow-md border border-indigo-200 p-2"
+            >
+              <nav className="flex gap-2 overflow-x-auto scrollbar-hide">
                 {[
                   { id: 'overview', label: 'Overview', icon: TrendingUp },
                   { id: 'overview-table', label: 'Overview Table', icon: FileText },
@@ -2604,51 +2582,76 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                   { id: 'support', label: 'Support', icon: Clock },
                   { id: 'analysis', label: 'Recommendations', icon: Lightbulb },
                   { id: 'document-classification', label: 'Document Classification', icon: FolderTree }
-                ].map((tab) => {
+                ].map((tab, index) => {
                   const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
                   return (
-                    <button
+                    <motion.button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
                       className={`
-                        flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-all duration-200 relative
+                        flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 relative whitespace-nowrap
                         ${
-                          activeTab === tab.id
-                            ? 'bg-gradient-to-r from-sky-400 to-blue-400 text-white shadow-lg transform scale-105'
-                            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                          isActive
+                            ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg ring-2 ring-indigo-200'
+                            : 'text-gray-600 hover:text-gray-900 hover:bg-indigo-50 border border-transparent hover:border-indigo-200'
                         }
                       `}
                     >
-                      <Icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-white' : 'text-gray-500'}`} />
-                      {tab.label}
-                    </button>
+                      <motion.div
+                        animate={isActive ? { rotate: 360 } : { rotate: 0 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+                      </motion.div>
+                      <span>{tab.label}</span>
+                    </motion.button>
                   );
                 })}
               </nav>
-            </div>
+            </motion.div>
           </div>
 
           {/* Enhanced Overview Tab */}
           {activeTab === 'overview' && (
-            <div className="space-y-8 animate-in fade-in duration-500">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Enhanced Evaluation Weighting */}
-                <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                  <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                        <TrendingUp className="w-5 h-5" />
-                      </div>
-                      <h2 className="text-2xl font-bold">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  whileHover={{ scale: 1.02, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                  className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <motion.div
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <TrendingUp className="w-4 h-4 text-indigo-600" />
+                      </motion.div>
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">
                         {agentData?.tenderOverview?.overview?.evaluationWeighting?.title || 'Evaluation Weighting'}
-                      </h2>
+                      </p>
                     </div>
-                    <p className="text-sky-100 text-sm">
-                      {agentData?.tenderOverview?.overview?.evaluationWeighting?.description || 'Overall criteria distribution'}
-                    </p>
                   </div>
-                  <div className="p-8 bg-white/50">
-                    <ResponsiveContainer width="100%" height={320}>
+                  <p className="text-xs text-black/80 font-medium mb-4">
+                    {agentData?.tenderOverview?.overview?.evaluationWeighting?.description || 'Overall criteria distribution'}
+                  </p>
+                  <div className="h-[280px]">
+                    <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={agentData?.tenderOverview?.overview?.evaluationWeighting?.data || defaultWeightingData}
@@ -2656,8 +2659,8 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                           cy="50%"
                           labelLine={false}
                           label={({ name, value }) => `${name} ${value}%`}
-                          outerRadius={110}
-                          innerRadius={40}
+                          outerRadius={90}
+                          innerRadius={35}
                           fill="#8884d8"
                           dataKey="value"
                           animationBegin={0}
@@ -2678,24 +2681,33 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Enhanced Key Requirements */}
-                <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                  <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                        <CheckCircle2 className="w-5 h-5" />
-                      </div>
-                      <h2 className="text-2xl font-bold">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  whileHover={{ scale: 1.02, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                  className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md space-y-2"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <motion.div
+                        animate={{ rotate: [0, 10, -10, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      </motion.div>
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">
                         {agentData?.tenderOverview?.overview?.keyRequirements?.title || 'Key Requirements'}
-                      </h2>
+                      </p>
                     </div>
-                    <p className="text-sky-100 text-sm">
-                      {agentData?.tenderOverview?.overview?.keyRequirements?.description || 'Mandatory qualifications'}
-                    </p>
                   </div>
-                  <div className="p-6 space-y-4 bg-white/50">
+                  <p className="text-xs text-black/80 font-medium mb-3">
+                    {agentData?.tenderOverview?.overview?.keyRequirements?.description || 'Mandatory qualifications'}
+                  </p>
+                  <div className="space-y-2">
                     {(agentData?.tenderOverview?.overview?.keyRequirements?.requirements || [
                       { label: 'Named Users (Year 1)', value: '20' },
                       { label: 'Analytics Licenses', value: '20' },
@@ -2715,133 +2727,178 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                       }
                       
                       return (
-                        <div 
-                          key={index} 
-                          className={`flex items-center justify-between p-4 rounded-xl bg-white/80 hover:bg-white transition-all duration-200 hover:shadow-md transform hover:scale-[1.02] ${index < array.length - 1 ? 'border-b border-gray-100' : ''}`}
+                        <motion.div
+                          key={index}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.3 + index * 0.05 }}
+                          className={`flex items-center justify-between p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 ${index < array.length - 1 ? 'mb-2' : ''}`}
                         >
-                          <span className="text-sm font-semibold text-gray-800">{req.label}</span>
-                          <span className="px-4 py-2 text-base font-bold text-sky-600 bg-gradient-to-r from-sky-50 to-blue-50 border-2 border-sky-200 rounded-lg shadow-sm">
+                          <span className="text-xs font-medium text-black">{req.label}</span>
+                          <span className="px-3 py-1 text-xs font-bold text-emerald-900 bg-white border border-emerald-200 rounded-lg">
                             {displayValue}
                           </span>
-                        </div>
+                        </motion.div>
                       );
                     })}
                   </div>
-                </div>
+                </motion.div>
               </div>
 
               {/* Enhanced Evaluation Scoring Overview */}
-              <div className="bg-gradient-to-br from-white via-sky-50 to-white rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <Award className="w-5 h-5" />
-                    </div>
-                    <h2 className="text-2xl font-bold">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                className="rounded-2xl border border-purple-200 bg-white p-4 shadow-md"
+              >
+                <div className="flex items-center gap-2 mb-4">
+                  <motion.div
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    className="flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 shadow-lg"
+                  >
+                    <Award className="w-4 h-4 text-white" />
+                  </motion.div>
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.3em] text-purple-600 uppercase">
                       {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.title || 'Evaluation Scoring System'}
-                    </h2>
-                  </div>
-                  <p className="text-sky-100 text-sm">
-                    {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.description || 'Comprehensive scoring methodology'}
-                  </p>
-                </div>
-                <div className="p-8 bg-white/50">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div 
-                      onClick={() => setActiveTab('financial')}
-                      className="space-y-4 p-6 bg-gradient-to-br from-sky-50 to-blue-50 rounded-xl border border-sky-100 hover:shadow-lg hover:border-sky-300 cursor-pointer transition-all duration-200 transform hover:scale-[1.02]"
-                    >
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="p-1.5 bg-sky-400 rounded-lg">
-                          <TrendingUp className="w-4 h-4 text-white" />
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-900">
-                          {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.financialScoring?.title || 'Financial Scoring'}
-                        </h3>
-                      </div>
-                      <ul className="space-y-3 text-sm">
-                        {(agentData?.tenderOverview?.overview?.evaluationScoringSystem?.financialScoring?.rules || [
-                          'Lowest bidder: 100 points',
-                          'Others: Scored proportionally based on price difference',
-                          'Example: AED 10x = 100%, AED 12x = 80%, AED 14x = 60%'
-                        ]).map((rule, index) => {
-                          // Handle both string rules and object rules with {label, description}
-                          const ruleText = typeof rule === 'string' 
-                            ? rule 
-                            : (rule && typeof rule === 'object' && 'description' in rule
-                              ? `${(rule as { label?: string; description?: string }).label || ''}: ${(rule as { label?: string; description?: string }).description || ''}`.trim()
-                              : String(rule || ''));
-                          
-                          return (
-                            <li key={index} className="flex items-start gap-3 p-2 rounded-lg hover:bg-white/50 transition-colors">
-                              <span className="text-sky-600 font-bold mt-0.5 text-lg">•</span>
-                              <span className="text-gray-700 leading-relaxed">{ruleText}</span>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                    <div 
-                      onClick={() => setActiveTab('technical')}
-                      className="space-y-4 p-6 bg-gradient-to-br from-sky-50 to-blue-50 rounded-xl border border-sky-100 hover:shadow-lg hover:border-sky-300 cursor-pointer transition-all duration-200 transform hover:scale-[1.02]"
-                    >
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="p-1.5 bg-sky-400 rounded-lg">
-                          <Shield className="w-4 h-4 text-white" />
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-900">
-                          {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.technicalScoring?.title || 'Technical Scoring'}
-                        </h3>
-                      </div>
-                      <ul className="space-y-3 text-sm">
-                        {(agentData?.tenderOverview?.overview?.evaluationScoringSystem?.technicalScoring?.rules || [
-                          'Scale: 1–10 for each category',
-                          'Weighted: Based on importance of each criterion',
-                          'Pass/Fail: Compliance requirements are mandatory'
-                        ]).map((rule, index) => {
-                          // Handle both string rules and object rules with {label, description}
-                          const ruleText = typeof rule === 'string' 
-                            ? rule 
-                            : (rule && typeof rule === 'object' && 'description' in rule
-                              ? `${(rule as { label?: string; description?: string }).label || ''}: ${(rule as { label?: string; description?: string }).description || ''}`.trim()
-                              : String(rule || ''));
-                          
-                          return (
-                            <li key={index} className="flex items-start gap-3 p-2 rounded-lg hover:bg-white/50 transition-colors">
-                              <span className="text-sky-600 font-bold mt-0.5 text-lg">•</span>
-                              <span className="text-gray-700 leading-relaxed">{ruleText}</span>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
+                    </p>
+                    <p className="text-xs text-black/80 font-medium mt-1">
+                      {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.description || 'Comprehensive scoring methodology'}
+                    </p>
                   </div>
                 </div>
-              </div>
-            </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <motion.div 
+                    onClick={() => setActiveTab('financial')}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4 }}
+                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md cursor-pointer space-y-2"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <motion.div
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <TrendingUp className="w-4 h-4 text-indigo-600" />
+                      </motion.div>
+                      <p className="text-sm font-bold text-black capitalize">
+                        {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.financialScoring?.title || 'Financial Scoring'}
+                      </p>
+                    </div>
+                    <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                      {(agentData?.tenderOverview?.overview?.evaluationScoringSystem?.financialScoring?.rules || [
+                        'Lowest bidder: 100 points',
+                        'Others: Scored proportionally based on price difference',
+                        'Example: AED 10x = 100%, AED 12x = 80%, AED 14x = 60%'
+                      ]).map((rule, index) => {
+                        // Handle both string rules and object rules with {label, description}
+                        const ruleText = typeof rule === 'string' 
+                          ? rule 
+                          : (rule && typeof rule === 'object' && 'description' in rule
+                            ? `${(rule as { label?: string; description?: string }).label || ''}: ${(rule as { label?: string; description?: string }).description || ''}`.trim()
+                            : String(rule || ''));
+                        
+                        return (
+                          <li key={index} className="text-black/80">{ruleText}</li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+                  <motion.div 
+                    onClick={() => setActiveTab('technical')}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 }}
+                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md cursor-pointer space-y-2"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <motion.div
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <Shield className="w-4 h-4 text-indigo-600" />
+                      </motion.div>
+                      <p className="text-sm font-bold text-black capitalize">
+                        {agentData?.tenderOverview?.overview?.evaluationScoringSystem?.technicalScoring?.title || 'Technical Scoring'}
+                      </p>
+                    </div>
+                    <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                      {(agentData?.tenderOverview?.overview?.evaluationScoringSystem?.technicalScoring?.rules || [
+                        'Scale: 1–10 for each category',
+                        'Weighted: Based on importance of each criterion',
+                        'Pass/Fail: Compliance requirements are mandatory'
+                      ]).map((rule, index) => {
+                        // Handle both string rules and object rules with {label, description}
+                        const ruleText = typeof rule === 'string' 
+                          ? rule 
+                          : (rule && typeof rule === 'object' && 'description' in rule
+                            ? `${(rule as { label?: string; description?: string }).label || ''}: ${(rule as { label?: string; description?: string }).description || ''}`.trim()
+                            : String(rule || ''));
+                        
+                        return (
+                          <li key={index} className="text-black/80">{ruleText}</li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+                </div>
+              </motion.div>
+            </motion.div>
           )}
 
           {/* Overview Table Tab */}
           {activeTab === 'overview-table' && (
-            <div className="space-y-6">
-              <TenderEvaluationTableView agentTableData={tableAgentData} />
-            </div>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
+              >
+                <TenderEvaluationTableView agentTableData={tableAgentData} />
+              </motion.div>
+            </motion.div>
           )}
 
           {/* Enhanced Financial Tab */}
           {activeTab === 'financial' && (
-            <div className="space-y-8 animate-in fade-in duration-500">
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <Award className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="text-2xl font-bold">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <motion.div
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <Award className="w-4 h-4 text-indigo-600" />
+                    </motion.div>
+                    <div>
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">
                         {agentData?.tenderOverview?.financial?.title || 'Financial Evaluation Criteria'}
-                      </h2>
-                      <p className="text-sky-100 text-sm mt-1">
+                      </p>
+                      <p className="text-xs text-black/80 font-medium mt-1">
                         Weight: {agentData?.tenderOverview?.financial?.weight || 50}{(() => {
                           const unit = agentData?.tenderOverview?.financial?.weightUnit || '%';
                           return unit.toLowerCase() === 'percentage' || unit.toLowerCase() === 'percent' ? '%' : unit;
@@ -2850,74 +2907,93 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                     </div>
                   </div>
                 </div>
-                <div className="p-8 space-y-8 bg-white/50">
+                <div className="space-y-4">
                   <div>
-                    <h3 className="text-xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <TrendingUp className="w-4 h-4 text-white" />
-                      </div>
-                      Evaluation Factors
-                    </h3>
-                    <div className="space-y-4">
+                    <div className="flex items-center gap-2 mb-3">
+                      <TrendingUp className="w-4 h-4 text-indigo-600" />
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">Evaluation Factors</p>
+                    </div>
+                    <div className="space-y-2">
                       {(agentData?.tenderOverview?.financial?.evaluationFactors || [
                         { order: 1, title: 'Completeness of Supporting Company Documentation', description: 'All required financial documents must be submitted' },
                         { order: 2, title: 'BOQ Alignment with Scope', description: 'Bill of Quantities components must match defined scope of work' },
                         { order: 3, title: 'Benchmark Comparison', description: 'Design, Configuration, Testing & UAT, Training, Staffing, Oracle License & Support Fees' }
-                      ]).map((factor, index, array) => (
-                        <div 
-                          key={factor.order || index} 
-                          className={`flex items-start gap-4 p-5 rounded-xl bg-gradient-to-r from-white to-sky-50/50 border border-sky-100 hover:shadow-lg transition-all duration-200 transform hover:scale-[1.01] ${index < array.length - 1 ? 'border-b-2 border-sky-200' : ''}`}
+                      ]).map((factor, index) => (
+                        <motion.div
+                          key={factor.order || index}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.2 + index * 0.1 }}
+                          className="flex items-start gap-2 p-3 rounded-lg bg-indigo-50/70 border border-indigo-200"
                         >
-                          <span className="px-3 py-1.5 text-sm font-bold bg-gradient-to-r from-sky-400 to-blue-400 text-white rounded-lg shadow-md flex-shrink-0">
+                          <span className="px-2 py-1 text-xs font-bold bg-indigo-600 text-white rounded flex-shrink-0">
                             {factor.order || index + 1}
                           </span>
                           <div className="flex-1">
-                            <p className="font-bold text-gray-900 mb-1">{factor.title}</p>
-                            <p className="text-sm text-gray-600 leading-relaxed">{factor.description}</p>
+                            <p className="text-xs font-bold text-black mb-1">{factor.title}</p>
+                            <p className="text-xs text-black/80 leading-relaxed">{factor.description}</p>
                           </div>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold mb-6 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-red-600 rounded-lg">
-                        <AlertCircle className="w-4 h-4 text-white" />
-                      </div>
-                      Disqualification Triggers
-                    </h3>
-                    <div className="space-y-3">
+                    <div className="flex items-center gap-2 mb-3">
+                      <AlertCircle className="w-4 h-4 text-red-600" />
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">Disqualification Triggers</p>
+                    </div>
+                    <div className="space-y-2">
                       {(agentData?.tenderOverview?.financial?.disqualificationTriggers || [
                         'Missing mandatory financial documents',
                         'Major mismatch between BOQ and scope',
                         'Unrealistic, unbalanced, or non-compliant pricing'
                       ]).map((trigger, index) => (
-                        <div key={index} className="flex items-start gap-3 p-4 bg-gradient-to-r from-red-50 to-pink-50 rounded-xl border-2 border-red-200 hover:border-red-300 hover:shadow-md transition-all duration-200">
-                          <span className="text-red-600 font-bold text-lg mt-0.5">✕</span>
-                          <span className="text-sm font-medium text-gray-800 leading-relaxed">{trigger}</span>
-                        </div>
+                        <motion.div
+                          key={index}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.4 + index * 0.1 }}
+                          className="flex items-start gap-2 p-3 rounded-lg bg-red-50/70 border border-red-200"
+                        >
+                          <span className="text-red-600 font-bold text-sm mt-0.5">✕</span>
+                          <span className="text-xs font-medium text-black/80 leading-relaxed">{trigger}</span>
+                        </motion.div>
                       ))}
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           )}
 
           {/* Enhanced Technical Tab */}
           {activeTab === 'technical' && (
-            <div className="space-y-8 animate-in fade-in duration-500">
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <Shield className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="text-2xl font-bold">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <motion.div
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <Shield className="w-4 h-4 text-indigo-600" />
+                    </motion.div>
+                    <div>
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">
                         {agentData?.tenderOverview?.technical?.title || 'Technical Evaluation Criteria'}
-                      </h2>
-                      <p className="text-sky-100 text-sm mt-1">
+                      </p>
+                      <p className="text-xs text-black/80 font-medium mt-1">
                         Weight: {agentData?.tenderOverview?.technical?.weight || 50}{(() => {
                           const unit = agentData?.tenderOverview?.technical?.weightUnit || '%';
                           return unit.toLowerCase() === 'percentage' || unit.toLowerCase() === 'percent' ? '%' : unit;
@@ -2926,356 +3002,340 @@ export function TenderOverviewPage({ onNavigate }: TenderOverviewPageProps) {
                     </div>
                   </div>
                 </div>
-                <div className="p-8 space-y-8 bg-white/50">
-                  <div className="space-y-4">
-                    {(agentData?.tenderOverview?.technical?.technicalCriteria || defaultTechnicalCriteria).map((criterion, index) => (
-                      <div key={index} className="flex items-center gap-4 p-5 rounded-xl bg-gradient-to-r from-white to-sky-50/50 border border-sky-100 hover:shadow-lg transition-all duration-200 transform hover:scale-[1.01]">
-                        <span className="px-4 py-2 text-sm font-bold bg-gradient-to-r from-sky-400 to-blue-400 text-white rounded-lg shadow-md flex-shrink-0">
-                          {criterion.weight}%
-                        </span>
-                        <p className="font-semibold text-gray-900 text-base">{criterion.category}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="p-6 bg-gradient-to-br from-sky-50 to-blue-50 rounded-xl border border-sky-100">
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <CheckCircle2 className="w-4 h-4 text-white" />
-                      </div>
-                      What PSD Looks For
-                    </h3>
-                    <ul className="space-y-3">
-                      {(agentData?.tenderOverview?.technical?.psdRequirements || [
-                        'End-to-end methodology completeness (Assessment → Design → Config → UAT → Go-Live → Support)',
-                        'Alignment with Oracle / Primavera implementation standards',
-                        'Experience with KPI, ERM, GRC, PPM modules',
-                        'Solid timeline, governance model, and execution roadmap',
-                        'Structured training approach (Basic → Advanced → TTT → Video-based)'
-                      ]).map((req, index) => (
-                        <li key={index} className="flex items-start gap-3 p-3 rounded-lg bg-white/80 hover:bg-white transition-colors">
-                          <span className="text-sky-600 font-bold mt-0.5 text-lg">✓</span>
-                          <span className="text-sm text-gray-700 leading-relaxed">{req}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-red-600 rounded-lg">
-                        <AlertCircle className="w-4 h-4 text-white" />
-                      </div>
-                      Disqualification Triggers
-                    </h3>
-                    <div className="space-y-3">
-                      {(agentData?.tenderOverview?.technical?.disqualificationTriggers || [
-                        'Major gaps between proposal and RFP requirements',
-                        'Missing responses in any mandatory compliance matrix',
-                        'Weak team (no certifications, insufficient experience, unrelated projects)'
-                      ]).map((trigger, index) => (
-                        <div key={index} className="flex items-start gap-3 p-4 bg-gradient-to-r from-red-50 to-pink-50 rounded-xl border-2 border-red-200 hover:border-red-300 hover:shadow-md transition-all duration-200">
-                          <span className="text-red-600 font-bold text-lg mt-0.5">✕</span>
-                          <span className="text-sm font-medium text-gray-800 leading-relaxed">{trigger}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                <div className="space-y-2">
+                  {(agentData?.tenderOverview?.technical?.technicalCriteria || defaultTechnicalCriteria).map((criterion, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 + index * 0.1 }}
+                      className="flex items-center gap-2 p-3 rounded-lg bg-indigo-50/70 border border-indigo-200"
+                    >
+                      <span className="px-2 py-1 text-xs font-bold bg-indigo-600 text-white rounded flex-shrink-0">
+                        {criterion.weight}%
+                      </span>
+                      <p className="text-xs font-semibold text-black">{criterion.category}</p>
+                    </motion.div>
+                  ))}
                 </div>
-              </div>
-            </div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="mt-4 pt-4 border-t border-emerald-200 bg-emerald-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-emerald-900 uppercase mb-2">What PSD Looks For</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.technical?.psdRequirements || [
+                      'End-to-end methodology completeness (Assessment → Design → Config → UAT → Go-Live → Support)',
+                      'Alignment with Oracle / Primavera implementation standards',
+                      'Experience with KPI, ERM, GRC, PPM modules',
+                      'Solid timeline, governance model, and execution roadmap',
+                      'Structured training approach (Basic → Advanced → TTT → Video-based)'
+                    ]).map((req, index) => (
+                      <li key={index} className="text-black/80">{req}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.6 }}
+                  className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-amber-900 uppercase mb-2">Disqualification Triggers</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.technical?.disqualificationTriggers || [
+                      'Major gaps between proposal and RFP requirements',
+                      'Missing responses in any mandatory compliance matrix',
+                      'Weak team (no certifications, insufficient experience, unrelated projects)'
+                    ]).map((trigger, index) => (
+                      <li key={index} className="text-black/80">{trigger}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </motion.div>
+            </motion.div>
           )}
 
           {/* Enhanced Compliance Tab */}
           {activeTab === 'compliance' && (
-            <div className="space-y-8 animate-in fade-in duration-500">
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <CheckCircle2 className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="text-2xl font-bold">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <motion.div
+                      animate={{ rotate: [0, 10, -10, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                    </motion.div>
+                    <div>
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">
                         {agentData?.tenderOverview?.compliance?.title || 'Mandatory Compliance Requirements'}
-                      </h2>
-                      <p className="text-sky-100 text-sm mt-1">
+                      </p>
+                      <p className="text-xs text-black/80 font-medium mt-1">
                         {agentData?.tenderOverview?.compliance?.description || 'Pass/Fail - Non-Negotiable'}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="p-8 space-y-8 bg-white/50">
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <CheckCircle2 className="w-4 h-4 text-white" />
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                  className="mt-2 pt-2 border-t border-emerald-200 bg-emerald-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-emerald-900 uppercase mb-2">General Submission Compliance</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.compliance?.generalSubmissionCompliance || [
+                      'Proposal submitted in Arabic + English',
+                      'Separate sealed envelopes for Technical & Financial proposals',
+                      'Acknowledgement of Receipt (Appendix 1) submitted',
+                      'All Appendices 1–9 fully completed',
+                      'Proposal validity: 3 months'
+                    ]).map((item, index) => (
+                      <li key={index} className="text-black/80">{item}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                  className="mt-2 pt-2 border-t border-indigo-200 bg-indigo-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-indigo-900 uppercase mb-2">Technical Compliance Requirements</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(agentData?.tenderOverview?.compliance?.technicalComplianceRequirements || [
+                      'Process Requirements', 'Functional Requirements', 'Technical Requirements', 
+                      'Deliverables Requirements', 'Other RFP Requirements', 'Sub-Consultants', 
+                      'Project Team', 'CVs', 'Project Experience'
+                    ]).map((req, idx) => (
+                      <div key={idx} className="p-2 rounded-lg bg-white border border-indigo-200">
+                        <span className="text-xs font-medium text-black">{req}</span>
                       </div>
-                      General Submission Compliance
-                    </h3>
-                    <div className="space-y-3">
-                      {(agentData?.tenderOverview?.compliance?.generalSubmissionCompliance || [
-                        'Proposal submitted in Arabic + English',
-                        'Separate sealed envelopes for Technical & Financial proposals',
-                        'Acknowledgement of Receipt (Appendix 1) submitted',
-                        'All Appendices 1–9 fully completed',
-                        'Proposal validity: 3 months'
-                      ]).map((item, index) => (
-                        <div key={index} className="flex items-center gap-3 p-4 bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl border border-sky-200 hover:shadow-md transition-all duration-200">
-                          <span className="text-sky-600 font-bold text-lg">✓</span>
-                          <span className="text-sm font-medium text-gray-800">{item}</span>
-                        </div>
-                      ))}
-                    </div>
+                    ))}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <Shield className="w-4 h-4 text-white" />
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                  className="mt-2 pt-2 border-t border-purple-200 bg-purple-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-purple-900 uppercase mb-2">Team Compliance Requirements</p>
+                  <div className="space-y-2">
+                    {(agentData?.tenderOverview?.compliance?.teamComplianceRequirements || [
+                      { title: 'Oracle Implementation Specialist Certifications', description: 'Mandatory requirement' },
+                      { title: 'Integration Consultant', description: '8+ years experience + 3 successful implementations' },
+                      { title: 'Key Team Member History', description: 'Evidence that key team members previously worked together on Unifier, P6, OBIEE' }
+                    ]).map((req, index) => (
+                      <div key={index} className="p-2 rounded-lg bg-white border border-purple-200">
+                        <p className="text-xs font-bold text-black mb-1">{req.title}</p>
+                        <p className="text-xs text-black/80 leading-relaxed">{req.description}</p>
                       </div>
-                      Technical Compliance Requirements
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {(agentData?.tenderOverview?.compliance?.technicalComplianceRequirements || [
-                        'Process Requirements', 'Functional Requirements', 'Technical Requirements', 
-                        'Deliverables Requirements', 'Other RFP Requirements', 'Sub-Consultants', 
-                        'Project Team', 'CVs', 'Project Experience'
-                      ]).map((req, idx) => (
-                        <div key={idx} className="flex items-center gap-3 p-4 bg-white rounded-xl border-2 border-gray-200 hover:border-sky-300 hover:shadow-md transition-all duration-200">
-                          <span className="text-sm font-medium text-gray-800">{req}</span>
-                        </div>
-                      ))}
-                    </div>
+                    ))}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <Award className="w-4 h-4 text-white" />
-                      </div>
-                      Team Compliance Requirements
-                    </h3>
-                    <div className="space-y-3">
-                      {(agentData?.tenderOverview?.compliance?.teamComplianceRequirements || [
-                        { title: 'Oracle Implementation Specialist Certifications', description: 'Mandatory requirement' },
-                        { title: 'Integration Consultant', description: '8+ years experience + 3 successful implementations' },
-                        { title: 'Key Team Member History', description: 'Evidence that key team members previously worked together on Unifier, P6, OBIEE' }
-                      ]).map((req, index) => (
-                        <div key={index} className="p-5 border-2 border-sky-200 rounded-xl bg-gradient-to-r from-sky-50 to-blue-50 hover:shadow-lg transition-all duration-200">
-                          <p className="font-bold text-base text-gray-900 mb-1">{req.title}</p>
-                          <p className="text-sm text-gray-700 leading-relaxed">{req.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-500 rounded-lg">
-                        <AlertCircle className="w-4 h-4 text-white" />
-                      </div>
-                      Oracle Licensing Compliance
-                    </h3>
-                    <div className="p-5 bg-gradient-to-r from-sky-50 to-blue-50 border-2 border-sky-300 rounded-xl shadow-md">
-                      <p className="text-base font-bold text-gray-900">
-                        {agentData?.tenderOverview?.compliance?.oracleLicensingCompliance?.note || 'All costs must match PSD-provided Oracle pricing (non-negotiable)'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-amber-900 uppercase mb-2">Oracle Licensing Compliance</p>
+                  <p className="text-xs font-bold text-black">
+                    {agentData?.tenderOverview?.compliance?.oracleLicensingCompliance?.note || 'All costs must match PSD-provided Oracle pricing (non-negotiable)'}
+                  </p>
+                </motion.div>
+              </motion.div>
+            </motion.div>
           )}
 
           {/* Enhanced Support Tab */}
           {activeTab === 'support' && (
-            <div className="space-y-8 animate-in fade-in duration-500">
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <Clock className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="text-2xl font-bold">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <motion.div
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <Clock className="w-4 h-4 text-indigo-600" />
+                    </motion.div>
+                    <div>
+                      <p className="text-xs font-bold text-black uppercase tracking-wide">
                         {agentData?.tenderOverview?.support?.title || 'Support & Service Level Agreements'}
-                      </h2>
-                      <p className="text-sky-100 text-sm mt-1">
+                      </p>
+                      <p className="text-xs text-black/80 font-medium mt-1">
                         {agentData?.tenderOverview?.support?.description || 'Operational requirements and SLAs'}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="p-8 space-y-8 bg-white/50">
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <CheckCircle2 className="w-4 h-4 text-white" />
-                      </div>
-                      Support Availability
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="p-6 bg-gradient-to-br from-sky-50 to-blue-50 border-2 border-sky-200 rounded-xl shadow-md">
-                        <p className="font-semibold text-sm mb-3 text-gray-700 uppercase tracking-wide">System Availability Requirement</p>
-                        <p className="text-4xl font-bold bg-gradient-to-r from-sky-400 to-blue-400 bg-clip-text text-transparent">
-                          {(() => {
-                            const availability = agentData?.tenderOverview?.support?.supportAvailability;
-                            if (!availability) return '99.5%';
-                            
-                            // Normalize unit function
-                            const normalizeUnit = (unit: string | undefined) => {
-                              if (!unit) return '%';
-                              if (typeof unit !== 'string') return '%';
-                              const normalized = unit.toLowerCase().trim();
-                              if (normalized === 'percentage' || normalized === 'percent') return '%';
-                              return unit;
-                            };
-                            
-                            // Handle string directly
-                            if (typeof availability === 'string') {
-                              return (availability as string).includes('%') ? availability : `${availability}%`;
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                  className="mt-2 pt-2 border-t border-emerald-200 bg-emerald-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-emerald-900 uppercase mb-2">Support Availability</p>
+                  <div className="p-3 rounded-lg bg-white border border-emerald-200 mb-2">
+                    <p className="text-xs font-bold text-black mb-1">System Availability Requirement</p>
+                    <p className="text-lg font-extrabold text-emerald-700">
+                      {(() => {
+                        const availability = agentData?.tenderOverview?.support?.supportAvailability;
+                        if (!availability) return '99.5%';
+                        const normalizeUnit = (unit: string | undefined) => {
+                          if (!unit) return '%';
+                          if (typeof unit !== 'string') return '%';
+                          const normalized = unit.toLowerCase().trim();
+                          if (normalized === 'percentage' || normalized === 'percent') return '%';
+                          return unit;
+                        };
+                        if (typeof availability === 'string') {
+                          return (availability as string).includes('%') ? availability : `${availability}%`;
+                        }
+                        if (typeof availability === 'number') {
+                          return `${availability}%`;
+                        }
+                        if (typeof availability === 'object' && availability !== null) {
+                          if ('value' in availability) {
+                            const value = (availability as { value?: number | string; unit?: string }).value;
+                            if (value !== null && value !== undefined) {
+                              const unit = normalizeUnit((availability as { value?: number | string; unit?: string }).unit);
+                              return `${value}${unit}`;
                             }
-                            
-                            // Handle number directly
-                            if (typeof availability === 'number') {
-                              return `${availability}%`;
-                            }
-                            
-                            // Handle object - check if it's the systemAvailabilityRequirement object itself
-                            if (typeof availability === 'object' && availability !== null) {
-                              // First check if availability itself has a value property (it's the object with {value, unit})
-                              if ('value' in availability) {
-                                const value = (availability as { value?: number | string; unit?: string }).value;
+                          }
+                          if ('systemAvailabilityRequirement' in availability) {
+                            const sysAvail = (availability as { systemAvailabilityRequirement?: any; unit?: string }).systemAvailabilityRequirement;
+                            if (sysAvail !== null && sysAvail !== undefined) {
+                              if (typeof sysAvail === 'object' && 'value' in sysAvail) {
+                                const value = (sysAvail as { value?: number | string; unit?: string }).value;
                                 if (value !== null && value !== undefined) {
-                                  const unit = normalizeUnit((availability as { value?: number | string; unit?: string }).unit);
+                                  const unit = normalizeUnit((sysAvail as { value?: number | string; unit?: string }).unit || (availability as { unit?: string }).unit);
                                   return `${value}${unit}`;
                                 }
-                              }
-                              
-                              // Check if it has systemAvailabilityRequirement property that contains the object
-                              if ('systemAvailabilityRequirement' in availability) {
-                                const sysAvail = (availability as { systemAvailabilityRequirement?: any; unit?: string }).systemAvailabilityRequirement;
-                                if (sysAvail !== null && sysAvail !== undefined) {
-                                  // If systemAvailabilityRequirement is an object with value property
-                                  if (typeof sysAvail === 'object' && 'value' in sysAvail) {
-                                    const value = (sysAvail as { value?: number | string; unit?: string }).value;
-                                    if (value !== null && value !== undefined) {
-                                      const unit = normalizeUnit((sysAvail as { value?: number | string; unit?: string }).unit || (availability as { unit?: string }).unit);
-                                      return `${value}${unit}`;
-                                    }
-                                  } else if (typeof sysAvail === 'number' || typeof sysAvail === 'string') {
-                                    // If systemAvailabilityRequirement is directly a number or string
-                                    const unit = normalizeUnit((availability as { unit?: string }).unit);
-                                    return `${sysAvail}${unit}`;
-                                  }
-                                }
+                              } else if (typeof sysAvail === 'number' || typeof sysAvail === 'string') {
+                                const unit = normalizeUnit((availability as { unit?: string }).unit);
+                                return `${sysAvail}${unit}`;
                               }
                             }
-                            
-                            return '99.5%';
-                          })()}
-                        </p>
-                      </div>
-                      <div className="space-y-3">
-                        <p className="font-bold text-base text-gray-900 mb-3">Support Hours:</p>
-                        <div className="space-y-3">
-                          {(agentData?.tenderOverview?.support?.supportHours || [
-                            { type: 'Regular', schedule: '7:00 AM – 2:00 PM (Sun–Thu)' },
-                            { type: 'Extended', schedule: '2:00 PM – 10:00 PM (Sun–Thu), Saturdays 9:00 AM – 2:00 PM' },
-                            { type: 'Maintenance window', schedule: '4:00 PM – 6:00 PM (First Sunday monthly)' }
-                          ]).map((hour, index) => (
-                            <div key={index} className="flex items-center gap-4 p-4 bg-white rounded-xl border-2 border-gray-200 hover:border-sky-300 hover:shadow-md transition-all duration-200">
-                              <span className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-sky-400 to-blue-400 text-white rounded-lg flex-shrink-0">
-                                {hour.type}
-                              </span>
-                              <span className="text-sm font-medium text-gray-800">{hour.schedule}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                          }
+                        }
+                        return '99.5%';
+                      })()}
+                    </p>
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-500 rounded-lg">
-                        <AlertCircle className="w-4 h-4 text-white" />
-                      </div>
-                      Incident Response Times
-                    </h3>
-                    <div className="space-y-3">
-                      {(agentData?.tenderOverview?.support?.incidentResponseTimes || [
-                        { priority: 'High', responseTime: '0–8 hours during business hours' },
-                        { priority: 'Medium', responseTime: 'Within 48 hours' }
-                      ]).map((incident, index) => (
-                        <div key={index} className={`flex items-center justify-between p-5 rounded-xl border-2 transition-all duration-200 hover:shadow-lg ${
-                          incident.priority === 'High' 
-                            ? 'bg-gradient-to-r from-sky-50 to-blue-50 border-sky-300' 
-                            : 'bg-gradient-to-r from-sky-50 to-blue-50 border-sky-200'
-                        }`}>
-                          <span className="font-bold text-base text-gray-900">{incident.priority} Priority</span>
-                          <span className={`px-4 py-2 text-sm font-bold rounded-lg shadow-sm ${
-                            incident.priority === 'High' 
-                              ? 'bg-sky-500 text-white' 
-                              : 'bg-sky-400 text-white'
-                          }`}>
-                            {incident.responseTime}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <Shield className="w-4 h-4 text-white" />
-                      </div>
-                      Severity Levels
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {(agentData?.tenderOverview?.support?.severityLevels || [
-                        { level: 1, description: 'Total Outage' },
-                        { level: 2, description: 'Severe Degradation' },
-                        { level: 3, description: 'Minor Service Impact' },
-                        { level: 4, description: 'Information / Clarification' }
-                      ]).map((severity, index) => (
-                        <div key={index} className="flex items-start gap-4 p-5 bg-white rounded-xl border-2 border-gray-200 hover:border-sky-300 hover:shadow-md transition-all duration-200">
-                          <span className="px-4 py-2 text-base font-bold bg-gradient-to-r from-sky-400 to-blue-400 text-white rounded-lg shadow-md flex-shrink-0">
-                            {severity.level}
-                          </span>
-                          <p className="font-semibold text-base text-gray-900 pt-1">{severity.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-5 text-gray-900 flex items-center gap-2">
-                      <div className="p-1.5 bg-sky-400 rounded-lg">
-                        <CheckCircle2 className="w-4 h-4 text-white" />
-                      </div>
-                      Backup & Disaster Recovery
-                    </h3>
-                    <div className="space-y-3">
-                      {(agentData?.tenderOverview?.support?.backupAndDisasterRecovery || [
-                        { type: 'Daily backup retention', period: '7 days' },
-                        { type: 'Weekly backup retention', period: '4 weeks' },
-                        { type: 'Monthly backup retention', period: '12 months' },
-                        { type: 'Annual backup retention', period: '7 years' }
-                      ]).map((backup, index) => (
-                        <div key={index} className="flex items-center justify-between p-5 bg-gradient-to-r from-white to-sky-50/50 rounded-xl border-2 border-sky-200 hover:shadow-md transition-all duration-200">
-                          <span className="font-bold text-base text-gray-900">{backup.type}</span>
-                          <span className="px-4 py-2 text-sm font-semibold bg-sky-100 text-sky-800 rounded-lg border border-sky-300">
-                            {backup.period}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  {agentData?.tenderOverview?.support?.reliabilityRequirement && (
-                    <div className="p-6 bg-gradient-to-r from-sky-50 to-blue-50 border-2 border-sky-300 rounded-xl shadow-md">
-                      <p className="text-base font-bold text-gray-900">
-                        <span className="text-sky-600">Reliability Requirement:</span> {agentData.tenderOverview.support.reliabilityRequirement}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.support?.supportHours || [
+                      { type: 'Regular', schedule: '7:00 AM – 2:00 PM (Sun–Thu)' },
+                      { type: 'Extended', schedule: '2:00 PM – 10:00 PM (Sun–Thu), Saturdays 9:00 AM – 2:00 PM' },
+                      { type: 'Maintenance window', schedule: '4:00 PM – 6:00 PM (First Sunday monthly)' }
+                    ]).map((hour, index) => (
+                      <li key={index} className="text-black/80">
+                        <span className="font-bold">{hour.type}:</span> {hour.schedule}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                  className="mt-2 pt-2 border-t border-purple-200 bg-purple-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-purple-900 uppercase mb-2">Incident Response Times</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.support?.incidentResponseTimes || [
+                      { priority: 'High', responseTime: '0–8 hours during business hours' },
+                      { priority: 'Medium', responseTime: 'Within 48 hours' }
+                    ]).map((incident, index) => (
+                      <li key={index} className="text-black/80">
+                        <span className="font-bold">{incident.priority} Priority:</span> {incident.responseTime}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                  className="mt-2 pt-2 border-t border-indigo-200 bg-indigo-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-indigo-900 uppercase mb-2">Severity Levels</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.support?.severityLevels || [
+                      { level: 1, description: 'Total Outage' },
+                      { level: 2, description: 'Severe Degradation' },
+                      { level: 3, description: 'Minor Service Impact' },
+                      { level: 4, description: 'Information / Clarification' }
+                    ]).map((severity, index) => (
+                      <li key={index} className="text-black/80">
+                        <span className="font-bold">Level {severity.level}:</span> {severity.description}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="mt-2 pt-2 border-t border-blue-200 bg-blue-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-blue-900 uppercase mb-2">Backup & Disaster Recovery</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {(agentData?.tenderOverview?.support?.backupAndDisasterRecovery || [
+                      { type: 'Daily backup retention', period: '7 days' },
+                      { type: 'Weekly backup retention', period: '4 weeks' },
+                      { type: 'Monthly backup retention', period: '12 months' },
+                      { type: 'Annual backup retention', period: '7 years' }
+                    ]).map((backup, index) => (
+                      <li key={index} className="text-black/80">
+                        <span className="font-bold">{backup.type}:</span> {backup.period}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+                {agentData?.tenderOverview?.support?.reliabilityRequirement && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.6 }}
+                    className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-3 pb-3"
+                  >
+                    <p className="text-[11px] font-bold text-amber-900 uppercase mb-2">Reliability Requirement</p>
+                    <p className="text-xs font-bold text-black">
+                      {agentData.tenderOverview.support.reliabilityRequirement}
+                    </p>
+                  </motion.div>
+                )}
+              </motion.div>
+            </motion.div>
           )}
 
           {/* Recommendations Tab */}
@@ -3310,18 +3370,32 @@ function RecommendationsTab({ recommendationsData }: RecommendationsTabProps) {
   // Show loading/empty state if no data available
   if (!analysisData) {
     return (
-      <div className="space-y-8 animate-in fade-in duration-500">
-        <div className="bg-white rounded-xl shadow-md border border-gray-100 p-8 text-center">
-          <p className="text-gray-500">No recommendations data available. Please submit the form to load data from the agent.</p>
-        </div>
-      </div>
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="space-y-4"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md text-center"
+        >
+          <p className="text-xs text-black/80">No recommendations data available. Please submit the form to load data from the agent.</p>
+        </motion.div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-4"
+    >
       {/* Sub-tabs Navigation */}
-      <div className="bg-white rounded-xl shadow-md border border-gray-100 p-2">
+      <div className="bg-white rounded-xl shadow-md border border-indigo-200 p-2">
         <nav className="flex gap-2 overflow-x-auto">
           {[
             { id: 'completeness', label: 'Completeness Assessment', icon: Target },
@@ -3335,15 +3409,15 @@ function RecommendationsTab({ recommendationsData }: RecommendationsTabProps) {
                 key={tab.id}
                 onClick={() => setActiveSubTab(tab.id as any)}
                 className={`
-                  flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-all duration-200 relative
+                  flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 relative
                   ${
                     activeSubTab === tab.id
-                      ? 'bg-gradient-to-r from-sky-400 to-blue-400 text-white shadow-lg transform scale-105'
+                      ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg transform scale-105'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                   }
                 `}
               >
-                <Icon className={`w-4 h-4 ${activeSubTab === tab.id ? 'text-white' : 'text-gray-500'}`} />
+                <Icon className={`w-3 h-3 ${activeSubTab === tab.id ? 'text-white' : 'text-gray-500'}`} />
                 {tab.label}
               </button>
             );
@@ -3353,154 +3427,144 @@ function RecommendationsTab({ recommendationsData }: RecommendationsTabProps) {
 
       {/* Completeness Assessment Sub-tab */}
       {activeSubTab === 'completeness' && analysisData?.completenessAssessment && (
-        <div className="animate-in fade-in duration-500">
-              {/* Completeness Assessment Section */}
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <Target className="w-5 h-5" />
-                    </div>
-                    <h2 className="text-2xl font-bold">Completeness Assessment</h2>
-                  </div>
-                </div>
-                <div className="p-6 bg-white/50">
-                  <div className="mb-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <p className="text-lg font-semibold text-gray-900">Overall Score</p>
-                      <div className="flex items-center gap-3">
-                        <div className="relative w-32 h-32">
-                          <svg className="transform -rotate-90 w-32 h-32">
-                            <circle
-                              cx="64"
-                              cy="64"
-                              r="56"
-                              stroke="currentColor"
-                              strokeWidth="12"
-                              fill="none"
-                              className="text-gray-200"
-                            />
-                            <circle
-                              cx="64"
-                              cy="64"
-                              r="56"
-                              stroke="currentColor"
-                              strokeWidth="12"
-                              fill="none"
-                              strokeDasharray={`${((analysisData.completenessAssessment?.overallScore || 0) / 100) * 351.86} 351.86`}
-                              className="text-sky-500"
-                            />
-                          </svg>
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-2xl font-bold text-gray-900">{analysisData.completenessAssessment?.overallScore || 0}%</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-base text-gray-700 leading-relaxed">{analysisData.completenessAssessment?.summary || 'No summary available'}</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {analysisData.completenessAssessment?.missingSections && analysisData.completenessAssessment.missingSections.length > 0 && (
-                      <div className="bg-gradient-to-br from-red-50 via-white to-red-50/50 rounded-xl border-2 border-red-200 p-5 hover:shadow-lg transition-shadow duration-200 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-red-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-lg font-bold text-red-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-red-500 to-rose-500 rounded-lg shadow-lg ring-2 ring-white/50">
-                            <AlertTriangle className="w-5 h-5 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-red-900 via-red-800 to-red-700 bg-clip-text text-transparent">Missing Sections</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.completenessAssessment.missingSections.map((item: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-colors duration-200">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-red-500 to-rose-500 flex-shrink-0"></span>
-                              <span className="text-sm text-red-800 leading-relaxed flex-1">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {analysisData.completenessAssessment?.weakSections && analysisData.completenessAssessment.weakSections.length > 0 && (
-                      <div className="bg-gradient-to-br from-orange-50 via-white to-orange-50/50 rounded-xl border-2 border-orange-200 p-5 hover:shadow-lg transition-shadow duration-200 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-orange-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-lg font-bold text-orange-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-orange-500 to-amber-500 rounded-lg shadow-lg ring-2 ring-white/50">
-                            <AlertCircle className="w-5 h-5 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-orange-900 via-orange-800 to-orange-700 bg-clip-text text-transparent">Weak Sections</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.completenessAssessment.weakSections.map((item: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-colors duration-200">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 flex-shrink-0"></span>
-                              <span className="text-sm text-orange-800 leading-relaxed flex-1">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {analysisData.completenessAssessment?.unclearSections && analysisData.completenessAssessment.unclearSections.length > 0 && (
-                      <div className="bg-gradient-to-br from-yellow-50 via-white to-yellow-50/50 rounded-xl border-2 border-yellow-200 p-5 hover:shadow-lg transition-shadow duration-200 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-yellow-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-lg font-bold text-yellow-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-lg shadow-lg ring-2 ring-white/50">
-                            <AlertCircle className="w-5 h-5 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-yellow-900 via-yellow-800 to-yellow-700 bg-clip-text text-transparent">Unclear Sections</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.completenessAssessment.unclearSections.map((item: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-colors duration-200">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-yellow-500 to-amber-500 flex-shrink-0"></span>
-                              <span className="text-sm text-yellow-800 leading-relaxed flex-1">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {analysisData.completenessAssessment?.outdatedContent && analysisData.completenessAssessment.outdatedContent.length > 0 && (
-                      <div className="bg-gradient-to-br from-blue-50 via-white to-blue-50/50 rounded-xl border-2 border-blue-200 p-5 hover:shadow-lg transition-shadow duration-200 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg shadow-lg ring-2 ring-white/50">
-                            <Clock className="w-5 h-5 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 bg-clip-text text-transparent">Outdated Content</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.completenessAssessment.outdatedContent.map((item: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-colors duration-200">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex-shrink-0"></span>
-                              <span className="text-sm text-blue-800 leading-relaxed flex-1">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <motion.div
+            whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+            className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+          >
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <motion.div
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Target className="w-4 h-4 text-indigo-600" />
+                </motion.div>
+                <p className="text-xs font-bold text-black uppercase tracking-wide">Completeness Assessment</p>
+              </div>
+              <div className="relative w-20 h-20">
+                <svg className="transform -rotate-90 w-20 h-20">
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="35"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                    fill="none"
+                    className="text-gray-200"
+                  />
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="35"
+                    stroke="currentColor"
+                    strokeWidth="8"
+                    fill="none"
+                    strokeDasharray={`${((analysisData.completenessAssessment?.overallScore || 0) / 100) * 219.91} 219.91`}
+                    className="text-indigo-600"
+                  />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="text-sm font-extrabold text-indigo-700">{analysisData.completenessAssessment?.overallScore || 0}%</span>
                 </div>
               </div>
-        </div>
+            </div>
+            <p className="text-xs text-black/80 font-medium mb-3">{analysisData.completenessAssessment?.summary || 'No summary available'}</p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {analysisData.completenessAssessment?.missingSections && analysisData.completenessAssessment.missingSections.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="mt-2 pt-2 border-t border-red-200 bg-red-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-red-900 uppercase mb-2">Missing Sections</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.completenessAssessment.missingSections.map((item: string, index: number) => (
+                      <li key={index} className="text-black/80">{item}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
+
+              {analysisData.completenessAssessment?.weakSections && analysisData.completenessAssessment.weakSections.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-amber-900 uppercase mb-2">Weak Sections</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.completenessAssessment.weakSections.map((item: string, index: number) => (
+                      <li key={index} className="text-black/80">{item}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
+
+              {analysisData.completenessAssessment?.unclearSections && analysisData.completenessAssessment.unclearSections.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="mt-2 pt-2 border-t border-yellow-200 bg-yellow-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-yellow-900 uppercase mb-2">Unclear Sections</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.completenessAssessment.unclearSections.map((item: string, index: number) => (
+                      <li key={index} className="text-black/80">{item}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
+
+              {analysisData.completenessAssessment?.outdatedContent && analysisData.completenessAssessment.outdatedContent.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5 }}
+                  className="mt-2 pt-2 border-t border-blue-200 bg-blue-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-blue-900 uppercase mb-2">Outdated Content</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.completenessAssessment.outdatedContent.map((item: string, index: number) => (
+                      <li key={index} className="text-black/80">{item}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
       )}
 
       {/* Gap Categories Sub-tab */}
       {activeSubTab === 'gaps' && analysisData?.gapCategories && (
-        <div className="animate-in fade-in duration-500">
-              {/* Gap Categories Section */}
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <FileSearch className="w-5 h-5" />
-                    </div>
-                    <h2 className="text-2xl font-bold">Gap Categories</h2>
-                  </div>
-                </div>
-                <div className="p-6 bg-white/50">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <motion.div
+            whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+            className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+              >
+                <FileSearch className="w-4 h-4 text-indigo-600" />
+              </motion.div>
+              <p className="text-xs font-bold text-black uppercase tracking-wide">Gap Categories</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {Object.entries(analysisData.gapCategories || {}).map(([category, items], idx) => {
                       const itemsArray = items as string[];
                       
@@ -3519,138 +3583,122 @@ function RecommendationsTab({ recommendationsData }: RecommendationsTabProps) {
                       const colorScheme = colorVariants[idx % colorVariants.length];
                       
                       return itemsArray.length > 0 && (
-                        <div key={category} className={`p-5 bg-gradient-to-br from-white via-white to-slate-50/50 border-2 ${colorScheme.border} ${colorScheme.hoverBorder} rounded-xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden`}>
-                          {/* Subtle gradient overlay */}
-                          <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${colorScheme.bg} opacity-5 rounded-full blur-2xl`}></div>
-                          
-                          <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2 relative z-10">
-                            <div className={`p-1.5 bg-gradient-to-br ${colorScheme.bg} rounded-lg shadow-lg ring-2 ring-white/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                              <FileText className="w-4 h-4 text-white drop-shadow-sm" />
-                            </div>
-                            <span className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 bg-clip-text text-transparent">{category}</span>
-                          </h3>
-                          <ul className="space-y-2 relative z-10">
+                        <motion.div
+                          key={category}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.2 + idx * 0.1 }}
+                          className={`p-3 rounded-lg border ${colorScheme.border} bg-white`}
+                        >
+                          <h3 className="text-xs font-bold text-black mb-2">{category}</h3>
+                          <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
                             {itemsArray.map((item: string, index: number) => (
-                              <li key={index} className="flex items-start gap-3 hover:bg-white/50 p-2 rounded-lg -ml-2 transition-all duration-200 group/item">
-                                <span className={`mt-1.5 w-2 h-2 rounded-full bg-gradient-to-r ${colorScheme.bg} flex-shrink-0 group-hover/item:scale-150 group-hover/item:shadow-lg transition-all duration-300`}></span>
-                                <span className="text-sm text-gray-700 leading-relaxed flex-1">{item}</span>
-                              </li>
+                              <li key={index} className="text-black/80">{item}</li>
                             ))}
                           </ul>
-                        </div>
+                        </motion.div>
                       );
                     })}
-                  </div>
-                </div>
-              </div>
-        </div>
+            </div>
+          </motion.div>
+        </motion.div>
       )}
 
       {/* Critical Risks Sub-tab */}
       {activeSubTab === 'risks' && analysisData?.criticalRisks && (
-        <div className="animate-in fade-in duration-500">
-              {/* Critical Risks Section */}
-              <div className="bg-gradient-to-br from-white via-slate-50/30 to-rose-50/30 rounded-2xl border-2 border-gray-200/60 shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden backdrop-blur-sm relative group">
-                {/* Decorative elements */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-rose-200/10 via-red-200/5 to-transparent rounded-full blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-orange-200/10 via-amber-200/5 to-transparent rounded-full blur-3xl"></div>
-                
-                <div className="bg-gradient-to-r from-rose-500 via-red-500 to-orange-500 p-5 text-white relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/10"></div>
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.15),transparent_50%)]"></div>
-                  <div className="relative flex items-center gap-3">
-                    <div className="p-2.5 bg-white/25 rounded-xl backdrop-blur-md shadow-xl ring-2 ring-white/20 group-hover:scale-110 transition-transform duration-300">
-                      <AlertTriangle className="w-5 h-5 drop-shadow-md" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-bold mb-0.5 drop-shadow-sm">Critical Risks</h2>
-                      <p className="text-xs text-white/95 font-medium">Risk Impact Assessment</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-5 bg-gradient-to-br from-white/80 via-white/60 to-white/80 backdrop-blur-sm relative">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10">
-                    {analysisData.criticalRisks?.highImpactRisks && analysisData.criticalRisks.highImpactRisks.length > 0 && (
-                      <div className="bg-gradient-to-br from-red-50 via-white to-red-50/50 backdrop-blur-sm rounded-xl border-2 border-red-300 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-red-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-base font-bold text-red-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-red-500 to-rose-500 rounded-lg shadow-lg ring-2 ring-white/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                            <AlertTriangle className="w-4 h-4 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-red-900 via-red-800 to-red-700 bg-clip-text text-transparent">High Impact</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.criticalRisks.highImpactRisks.map((risk: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-all duration-200 group/item">
-                              <span className="mt-1 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-red-500 to-rose-500 flex-shrink-0 group-hover/item:scale-150 group-hover/item:shadow-lg transition-all duration-300"></span>
-                              <span className="text-xs text-red-800 leading-relaxed flex-1">{risk}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <motion.div
+            whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+            className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+              >
+                <AlertTriangle className="w-4 h-4 text-indigo-600" />
+              </motion.div>
+              <p className="text-xs font-bold text-black uppercase tracking-wide">Critical Risks</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {analysisData.criticalRisks?.highImpactRisks && analysisData.criticalRisks.highImpactRisks.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="mt-2 pt-2 border-t border-red-200 bg-red-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-red-900 uppercase mb-2">High Impact</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.criticalRisks.highImpactRisks.map((risk: string, index: number) => (
+                      <li key={index} className="text-black/80">{risk}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
 
-                    {analysisData.criticalRisks?.mediumImpactRisks && analysisData.criticalRisks.mediumImpactRisks.length > 0 && (
-                      <div className="bg-gradient-to-br from-orange-50 via-white to-orange-50/50 backdrop-blur-sm rounded-xl border-2 border-orange-300 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-orange-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-base font-bold text-orange-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-orange-500 to-amber-500 rounded-lg shadow-lg ring-2 ring-white/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                            <AlertCircle className="w-4 h-4 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-orange-900 via-orange-800 to-orange-700 bg-clip-text text-transparent">Medium Impact</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.criticalRisks.mediumImpactRisks.map((risk: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-all duration-200 group/item">
-                              <span className="mt-1 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 flex-shrink-0 group-hover/item:scale-150 group-hover/item:shadow-lg transition-all duration-300"></span>
-                              <span className="text-xs text-orange-800 leading-relaxed flex-1">{risk}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+              {analysisData.criticalRisks?.mediumImpactRisks && analysisData.criticalRisks.mediumImpactRisks.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-amber-900 uppercase mb-2">Medium Impact</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.criticalRisks.mediumImpactRisks.map((risk: string, index: number) => (
+                      <li key={index} className="text-black/80">{risk}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
 
-                    {analysisData.criticalRisks?.lowImpactRisks && analysisData.criticalRisks.lowImpactRisks.length > 0 && (
-                      <div className="bg-gradient-to-br from-yellow-50 via-white to-yellow-50/50 backdrop-blur-sm rounded-xl border-2 border-yellow-300 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-yellow-200/20 to-transparent rounded-full blur-2xl"></div>
-                        <h3 className="text-base font-bold text-yellow-900 mb-3 flex items-center gap-2 relative z-10">
-                          <div className="p-2 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-lg shadow-lg ring-2 ring-white/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                            <AlertCircle className="w-4 h-4 text-white drop-shadow-sm" />
-                          </div>
-                          <span className="bg-gradient-to-r from-yellow-900 via-yellow-800 to-yellow-700 bg-clip-text text-transparent">Low Impact</span>
-                        </h3>
-                        <ul className="space-y-2 relative z-10">
-                          {analysisData.criticalRisks.lowImpactRisks.map((risk: string, index: number) => (
-                            <li key={index} className="flex items-start gap-2 hover:bg-white/50 p-1.5 rounded-lg -ml-1.5 transition-all duration-200 group/item">
-                              <span className="mt-1 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-yellow-500 to-amber-500 flex-shrink-0 group-hover/item:scale-150 group-hover/item:shadow-lg transition-all duration-300"></span>
-                              <span className="text-xs text-yellow-800 leading-relaxed flex-1">{risk}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-        </div>
+              {analysisData.criticalRisks?.lowImpactRisks && analysisData.criticalRisks.lowImpactRisks.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="mt-2 pt-2 border-t border-yellow-200 bg-yellow-50/70 rounded-lg px-3 pb-3"
+                >
+                  <p className="text-[11px] font-bold text-yellow-900 uppercase mb-2">Low Impact</p>
+                  <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                    {analysisData.criticalRisks.lowImpactRisks.map((risk: string, index: number) => (
+                      <li key={index} className="text-black/80">{risk}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
       )}
 
       {/* Recommendations Sub-tab */}
       {activeSubTab === 'recommendations' && (
-        <div>
-              {/* Recommendations Section */}
-              <div className="bg-gradient-to-br from-white to-sky-50/30 rounded-2xl border border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                <div className="bg-gradient-to-r from-sky-400 to-blue-400 p-6 text-white">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                      <Lightbulb className="w-5 h-5" />
-                    </div>
-                    <h2 className="text-2xl font-bold">Recommendations</h2>
-                  </div>
-                </div>
-                <div className="p-6 bg-white/50">
-                  {analysisData?.recommendations && Object.keys(analysisData.recommendations).length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <motion.div
+            whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+            className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-4"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Lightbulb className="w-4 h-4 text-indigo-600" />
+              </motion.div>
+              <p className="text-xs font-bold text-black uppercase tracking-wide">Recommendations</p>
+            </div>
+            {analysisData?.recommendations && Object.keys(analysisData.recommendations).length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {Object.entries(analysisData.recommendations || {}).map(([category, items], idx) => {
                         const itemsArray = items as string[];
                         
@@ -3669,61 +3717,49 @@ function RecommendationsTab({ recommendationsData }: RecommendationsTabProps) {
                         const colorScheme = colorVariants[idx % colorVariants.length];
                         
                         return itemsArray.length > 0 && (
-                          <div key={category} className={`p-5 bg-gradient-to-br from-white via-white to-slate-50/50 border-2 ${colorScheme.border} ${colorScheme.hoverBorder} rounded-xl hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden`}>
-                            {/* Subtle gradient overlay */}
-                            <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${colorScheme.bg} opacity-5 rounded-full blur-2xl`}></div>
-                            
-                            <h3 className="text-base font-bold text-gray-900 mb-3 flex items-center gap-2 relative z-10">
-                              <div className={`p-1.5 bg-gradient-to-br ${colorScheme.bg} rounded-lg shadow-lg ring-2 ring-white/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                                <CheckCircle2 className="w-4 h-4 text-white drop-shadow-sm" />
-                              </div>
-                              <span className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 bg-clip-text text-transparent">
-                                {(() => {
-                                  // Handle common acronyms and special cases
-                                  const acronyms: Record<string, string> = {
-                                    'KPIs': 'KPIs',
-                                    'SLAs': 'SLAs',
-                                    'missingSLAs': 'Missing SLAs',
-                                    'O&M/DR/cyber/AI/automationModules': 'O&M/DR/Cyber/AI/Automation Modules',
-                                    'Support/SLA': 'Support/SLA'
-                                  };
-                                  
-                                  if (acronyms[category]) {
-                                    return acronyms[category];
-                                  }
-                                  
-                                  // Handle camelCase - add space before capital letters, but preserve acronyms
-                                  return category
-                                    .replace(/([a-z])([A-Z])/g, '$1 $2') // Add space between lowercase and uppercase
-                                    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2') // Add space between acronym and word
-                                    .replace(/\b(SL)\s+(As)\b/gi, 'SLAs') // Fix "SL As" to "SLAs"
-                                    .replace(/\b(K)\s+(P)\s+(Is?)\b/gi, 'KPIs') // Fix "K P Is" to "KPIs"
-                                    .replace(/^./, str => str.toUpperCase()); // Capitalize first letter
-                                })()}
-                              </span>
+                          <motion.div
+                            key={category}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 + idx * 0.1 }}
+                            className={`p-3 rounded-lg border ${colorScheme.border} bg-white`}
+                          >
+                            <h3 className="text-xs font-bold text-black mb-2">
+                              {(() => {
+                                const acronyms: Record<string, string> = {
+                                  'KPIs': 'KPIs',
+                                  'SLAs': 'SLAs',
+                                  'missingSLAs': 'Missing SLAs',
+                                  'O&M/DR/cyber/AI/automationModules': 'O&M/DR/Cyber/AI/Automation Modules',
+                                  'Support/SLA': 'Support/SLA'
+                                };
+                                if (acronyms[category]) return acronyms[category];
+                                return category
+                                  .replace(/([a-z])([A-Z])/g, '$1 $2')
+                                  .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+                                  .replace(/\b(SL)\s+(As)\b/gi, 'SLAs')
+                                  .replace(/\b(K)\s+(P)\s+(Is?)\b/gi, 'KPIs')
+                                  .replace(/^./, str => str.toUpperCase());
+                              })()}
                             </h3>
-                            <ul className="space-y-2 relative z-10">
+                            <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
                               {itemsArray.map((item: string, index: number) => (
-                                <li key={index} className="flex items-start gap-3 hover:bg-white/50 p-2 rounded-lg -ml-2 transition-all duration-200 group/item">
-                                  <span className={`mt-1.5 w-2 h-2 rounded-full bg-gradient-to-r ${colorScheme.bg} flex-shrink-0 group-hover/item:scale-150 group-hover/item:shadow-lg transition-all duration-300`}></span>
-                                  <span className="text-sm text-gray-700 leading-relaxed flex-1">{item}</span>
-                                </li>
+                                <li key={index} className="text-black/80">{item}</li>
                               ))}
                             </ul>
-                          </div>
+                          </motion.div>
                         );
                       })}
-                    </div>
-                  ) : (
-                    <div className="bg-white rounded-xl shadow-md border border-gray-100 p-8 text-center">
-                      <p className="text-gray-500">No recommendations data available. Please submit the form to load data from the agent.</p>
-                    </div>
-                  )}
-                </div>
               </div>
-        </div>
+            ) : (
+              <div className="rounded-lg border border-indigo-200 bg-white p-3 text-center">
+                <p className="text-xs text-black/80">No recommendations data available.</p>
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -3741,11 +3777,20 @@ function DocumentClassificationTab({ documentClassificationData }: DocumentClass
   // Show loading/empty state if no data available
   if (!classificationData) {
     return (
-      <div className="space-y-8 animate-in fade-in duration-500">
-        <div className="bg-white rounded-xl shadow-md border border-gray-100 p-8 text-center">
-          <p className="text-gray-500">No document classification data available. Please load data to view classification.</p>
-        </div>
-      </div>
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="space-y-4"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md text-center"
+        >
+          <p className="text-xs text-black/80">No document classification data available. Please load data to view classification.</p>
+        </motion.div>
+      </motion.div>
     );
   }
 
@@ -3760,10 +3805,15 @@ function DocumentClassificationTab({ documentClassificationData }: DocumentClass
   const currentDoc = classificationData[activeSubTab];
 
   return (
-    <div className="space-y-6">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-4"
+    >
       {/* Sub-tabs Navigation */}
-      <div className="bg-gradient-to-br from-white via-slate-50/50 to-white rounded-2xl shadow-xl border border-gray-200/80 p-4">
-        <nav className="flex gap-3 overflow-x-auto scrollbar-hide">
+      <div className="bg-white rounded-xl shadow-md border border-indigo-200 p-2">
+        <nav className="flex gap-2 overflow-x-auto scrollbar-hide">
           {documentTypes.map((tab) => {
             const Icon = tab.icon;
             const docData = classificationData[tab.id];
@@ -3780,18 +3830,18 @@ function DocumentClassificationTab({ documentClassificationData }: DocumentClass
                 disabled={!hasData}
                 title={!hasData ? `${tab.label} document is not present in the uploaded file.` : ''}
                 className={`
-                  flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold rounded-xl transition-colors duration-200 relative
+                  flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 relative
                   ${isActive
-                    ? `bg-gradient-to-r ${tab.color} text-white shadow-xl ring-2 ring-white/30`
+                    ? `bg-gradient-to-r ${tab.color} text-white shadow-lg ring-2 ring-white/30`
                     : hasData
-                      ? 'text-gray-700 hover:text-gray-900 hover:bg-gray-50 cursor-pointer border-2 border-gray-200 hover:border-gray-300'
-                      : 'text-gray-400 opacity-60 cursor-default border-2 border-gray-100'
+                      ? 'text-gray-700 hover:text-gray-900 hover:bg-gray-50 cursor-pointer border border-gray-200 hover:border-gray-300'
+                      : 'text-gray-400 opacity-60 cursor-default border border-gray-100'
                   }
                 `}
               >
-                <Icon className={`w-5 h-5 ${isActive ? 'text-white' : hasData ? 'text-gray-600' : 'text-gray-400'}`} />
+                <Icon className={`w-3 h-3 ${isActive ? 'text-white' : hasData ? 'text-gray-600' : 'text-gray-400'}`} />
                 <span>{tab.label}</span>
-                {!hasData && <span className="ml-1 text-xs font-normal opacity-75">(N/A)</span>}
+                {!hasData && <span className="ml-1 text-[10px] font-normal opacity-75">(N/A)</span>}
               </button>
             );
           })}
@@ -3800,22 +3850,31 @@ function DocumentClassificationTab({ documentClassificationData }: DocumentClass
 
       {/* Document Content */}
       {currentDoc && currentDoc.present === 'yes' && currentDoc.structured_fields && Object.keys(currentDoc.structured_fields).length > 0 ? (
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
           {/* Structured Fields Section */}
           {currentDoc.structured_fields ? (
-            <div className="bg-gradient-to-br from-white via-slate-50/30 to-blue-50/30 rounded-2xl border-2 border-gray-200/60 shadow-xl overflow-hidden relative">
-              <div className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600 p-6 text-white relative">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-white/25 rounded-xl shadow-lg">
-                    <FolderTree className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-bold mb-1">{activeSubTab} - Structured Fields</h2>
-                    <p className="text-sm text-white/90 font-medium">Document Classification & Analysis</p>
-                  </div>
+            <motion.div
+              whileHover={{ scale: 1.01, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+              className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-3"
+            >
+              <div className="flex items-center gap-2 mb-3">
+                <motion.div
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.5 }}
+                  className="flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <FolderTree className="w-4 h-4 text-white" />
+                </motion.div>
+                <div>
+                  <p className="text-xs font-bold tracking-[0.3em] text-indigo-600 uppercase">{activeSubTab} - Structured Fields</p>
+                  <p className="text-xs text-black/80 font-medium mt-1">Document Classification & Analysis</p>
                 </div>
               </div>
-              <div className="p-6 bg-white space-y-5">
+              <div className="space-y-3">
                     {Object.entries(currentDoc.structured_fields).map(([key, value], idx) => {
                       // Skip empty arrays and objects
                       if (Array.isArray(value) && value.length === 0) return null;
@@ -3837,42 +3896,48 @@ function DocumentClassificationTab({ documentClassificationData }: DocumentClass
                       const colorScheme = colorVariants[idx % colorVariants.length];
 
                       return (
-                        <div key={key} className={`bg-white rounded-xl border-2 ${colorScheme.border} p-5 hover:shadow-lg transition-shadow duration-200`}>
-                          <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-                            <div className={`p-2 bg-gradient-to-br ${colorScheme.bg} rounded-lg shadow-md`}>
-                              <FileText className="w-4 h-4 text-white" />
-                            </div>
-                            <span>{fieldLabel}</span>
-                          </h3>
-                          <div className="text-sm text-gray-700 leading-relaxed">
+                        <motion.div
+                          key={key}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.2 + idx * 0.05 }}
+                          className={`rounded-lg border ${colorScheme.border} bg-white p-3`}
+                        >
+                          <div className="flex items-center gap-2 mb-2">
+                            <motion.div
+                              whileHover={{ rotate: 360 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <FileText className="w-3 h-3 text-indigo-600" />
+                            </motion.div>
+                            <p className="text-xs font-bold text-black uppercase tracking-wide">{fieldLabel}</p>
+                          </div>
+                          <div className="text-xs text-black/80 leading-relaxed">
                             {Array.isArray(value) ? (
                               isAppendices ? (
-                                <div className="space-y-3">
+                                <div className="space-y-2">
                                   {value.map((item: any, index: number) => {
                                     const itemText = typeof item === 'object' ? JSON.stringify(item, null, 2) : String(item);
-                                    // Extract "APPENDIX X" or "Appendix X" pattern if it exists
                                     const appendixMatch = itemText.match(/^(APPENDIX|Appendix)\s+(\d+)[\s\-–—]/i);
                                     if (appendixMatch) {
-                                      // If already has APPENDIX prefix, use it
                                       const appendixPrefix = appendixMatch[0].trim();
                                       const restOfText = itemText.substring(appendixMatch[0].length).trim();
                                       return (
-                                        <div key={index} className={`border-l-4 ${colorScheme.border} pl-4 py-2 bg-slate-50 rounded-r-lg`}>
-                                          <div className="text-base">
-                                            <span className={`font-bold text-gray-900`}>{appendixPrefix}</span>
-                                            {restOfText && <span className="text-gray-700 font-normal ml-2"> - {restOfText}</span>}
+                                        <div key={index} className={`border-l-2 ${colorScheme.border} pl-2 py-1.5 bg-slate-50/70 rounded-r`}>
+                                          <div className="text-xs">
+                                            <span className="font-bold text-black">{appendixPrefix}</span>
+                                            {restOfText && <span className="text-black/80 font-normal ml-1"> - {restOfText}</span>}
                                           </div>
                                         </div>
                                       );
                                     } else {
-                                      // If no APPENDIX prefix, add it (APPENDIX 1, APPENDIX 2, etc.)
                                       const appendixNumber = index + 1;
                                       const appendixPrefix = `APPENDIX ${appendixNumber}`;
                                       return (
-                                        <div key={index} className={`border-l-4 ${colorScheme.border} pl-4 py-2 bg-slate-50 rounded-r-lg`}>
-                                          <div className="text-base">
-                                            <span className={`font-bold text-gray-900`}>{appendixPrefix}</span>
-                                            {itemText && <span className="text-gray-700 font-normal ml-2"> - {itemText}</span>}
+                                        <div key={index} className={`border-l-2 ${colorScheme.border} pl-2 py-1.5 bg-slate-50/70 rounded-r`}>
+                                          <div className="text-xs">
+                                            <span className="font-bold text-black">{appendixPrefix}</span>
+                                            {itemText && <span className="text-black/80 font-normal ml-1"> - {itemText}</span>}
                                           </div>
                                         </div>
                                       );
@@ -3880,83 +3945,89 @@ function DocumentClassificationTab({ documentClassificationData }: DocumentClass
                                   })}
                                 </div>
                               ) : (
-                                <ul className="space-y-2">
+                                <ul className="list-disc list-inside space-y-1 text-xs text-black/80">
                                   {value.map((item: any, index: number) => (
-                                    <li key={index} className="flex items-start gap-2">
-                                      <span className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${colorScheme.bg} flex-shrink-0`}></span>
-                                      <span className="text-gray-700 leading-relaxed flex-1">{typeof item === 'object' ? JSON.stringify(item, null, 2) : item}</span>
-                                    </li>
+                                    <li key={index}>{typeof item === 'object' ? JSON.stringify(item, null, 2) : item}</li>
                                   ))}
                                 </ul>
                               )
                             ) : typeof value === 'object' && value !== null ? (
-                              <div className="space-y-3">
+                              <div className="space-y-2">
                                 {Object.entries(value).map(([subKey, subValue]) => (
-                                  <div key={subKey} className={`pl-4 border-l-4 ${colorScheme.border} bg-slate-50 rounded-r-lg py-2`}>
-                                    <div className="font-semibold text-gray-800 mb-1 text-base">
+                                  <div key={subKey} className={`pl-2 border-l-2 ${colorScheme.border} bg-slate-50/70 rounded-r py-1.5`}>
+                                    <div className="font-semibold text-black mb-1 text-xs">
                                       {subKey.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}:
                                     </div>
-                                    <div className="text-gray-600">
+                                    <div className="text-black/80">
                                       {Array.isArray(subValue) ? (
-                                        <ul className="space-y-1.5">
+                                        <ul className="list-disc list-inside space-y-1 text-xs">
                                           {(subValue as any[]).map((item: any, idx: number) => (
-                                            <li key={idx} className="flex items-start gap-2">
-                                              <span className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${colorScheme.bg} flex-shrink-0`}></span>
-                                              <span className="flex-1">{typeof item === 'object' ? JSON.stringify(item, null, 2) : item}</span>
-                                            </li>
+                                            <li key={idx}>{typeof item === 'object' ? JSON.stringify(item, null, 2) : item}</li>
                                           ))}
                                         </ul>
                                       ) : typeof subValue === 'object' && subValue !== null ? (
-                                        <pre className={`whitespace-pre-wrap text-xs bg-slate-50 p-3 rounded-lg border ${colorScheme.border} font-mono`}>
+                                        <pre className={`whitespace-pre-wrap text-[10px] bg-slate-50 p-2 rounded border ${colorScheme.border} font-mono`}>
                                           {JSON.stringify(subValue, null, 2)}
                                         </pre>
                                       ) : (
-                                        <span className="leading-relaxed">{String(subValue)}</span>
+                                        <span className="leading-relaxed text-xs">{String(subValue)}</span>
                                       )}
                                     </div>
                                   </div>
                                 ))}
                               </div>
                             ) : (
-                              <p className="whitespace-pre-wrap leading-relaxed text-gray-700 bg-slate-50 p-3 rounded-lg border border-gray-100">{String(value)}</p>
+                              <p className="whitespace-pre-wrap leading-relaxed text-black/80 bg-slate-50/70 p-2 rounded border border-gray-100 text-xs">{String(value)}</p>
                             )}
                           </div>
-                        </div>
+                        </motion.div>
                       );
                     })}
-                  </div>
-                </div>
-              ) : (
-                <div className="bg-white rounded-xl shadow-md border border-gray-100 p-8 text-center">
-                  <p className="text-gray-500">No {activeSubTab} structured fields available.</p>
-                </div>
-              )}
-        </div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md text-center"
+            >
+              <p className="text-xs text-black/80">No {activeSubTab} structured fields available.</p>
+            </motion.div>
+          )}
+        </motion.div>
       ) : currentDoc && currentDoc.present === 'no' ? (
-        <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-12 text-center animate-in fade-in duration-500">
-          <div className="flex flex-col items-center gap-5">
-            <div className="p-5 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl shadow-inner">
-              <FileText className="w-10 h-10 text-gray-400" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md text-center"
+        >
+          <div className="flex flex-col items-center gap-3">
+            <div className="p-3 bg-gray-100 rounded-xl">
+              <FileText className="w-6 h-6 text-gray-400" />
             </div>
-            <div className="space-y-2">
-              <p className="text-xl font-bold text-gray-800">{activeSubTab} document is not present in the uploaded file.</p>
-              <p className="text-sm text-gray-500">This document type was not found in the analyzed file.</p>
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-black">{activeSubTab} document is not present in the uploaded file.</p>
+              <p className="text-xs text-black/80">This document type was not found in the analyzed file.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       ) : !currentDoc ? (
-        <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-12 text-center animate-in fade-in duration-500">
-          <div className="flex flex-col items-center gap-5">
-            <div className="p-5 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl shadow-inner">
-              <FileText className="w-10 h-10 text-gray-400" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md text-center"
+        >
+          <div className="flex flex-col items-center gap-3">
+            <div className="p-3 bg-gray-100 rounded-xl">
+              <FileText className="w-6 h-6 text-gray-400" />
             </div>
-            <div className="space-y-2">
-              <p className="text-xl font-bold text-gray-800">{activeSubTab} document is not present in the uploaded file.</p>
-              <p className="text-sm text-gray-500">This document type was not found in the analyzed file.</p>
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-black">{activeSubTab} document is not present in the uploaded file.</p>
+              <p className="text-xs text-black/80">This document type was not found in the analyzed file.</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       ) : null}
-    </div>
+    </motion.div>
   );
 }

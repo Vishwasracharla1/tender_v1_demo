@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { Award, TrendingUp, FileText, CheckCircle2, AlertCircle, Building2, Filter, Send } from 'lucide-react';
 import { fetchJustificationComposerV1Instances, JustificationComposerV1InstanceItem, callJustificationComposerV1Agent } from '../services/api';
@@ -533,28 +534,67 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
           </div>
         </header>
 
-        <main className="max-w-7xl mx-auto px-6 py-8">
+        <main className="max-w-7xl mx-auto px-6 py-8 space-y-6">
           {/* Filter Section */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Filter className="w-5 h-5 text-indigo-600" />
-              <h2 className="text-lg font-semibold text-gray-900">Filters</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 shadow-lg"
+          >
+            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
+
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative flex items-center mb-4"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <Filter className="w-5 h-5 text-white" />
+                </motion.div>
+                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-600 uppercase">
+                  Filters
+                </p>
+              </div>
+              <div className="flex-1 flex justify-center">
+                <h2 className="text-lg font-semibold text-gray-900">
+                  Select Department and Tender
+                </h2>
+              </div>
+              <div className="w-[120px]"></div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="relative grid grid-cols-1 md:grid-cols-3 gap-4"
+            >
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.4 }}
+              >
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Department Name
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedDepartment}
                   onChange={(e) => {
                     setSelectedDepartment(e.target.value);
-                    // Clear tender selection when department changes so dropdown options realign
                     setSelectedTenderName('');
                     setSelectedInstance(null);
                   }}
                   disabled={isLoading}
-                  className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   <option value="">All Departments</option>
                   {departmentNames.map((dept) => (
@@ -562,20 +602,27 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                       {dept}
                     </option>
                   ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                </motion.select>
+              </motion.div>
+
+              <motion.div
+                initial={{ x: 0, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Tender Name
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedTenderName}
                   onChange={(e) => {
                     setSelectedTenderName(e.target.value);
                     setSelectedInstance(null);
                   }}
                   disabled={isLoading}
-                  className="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   <option value="">All Tenders</option>
                   {tenderNames.map((tenderName) => (
@@ -583,20 +630,28 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                       {tenderName}
                     </option>
                   ))}
-                </select>
-              </div>
-              <div className="flex items-end">
-                <button
+                </motion.select>
+              </motion.div>
+
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.6 }}
+                className="flex items-end"
+              >
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={handleAgentSubmit}
                   disabled={isLoading || isSubmitting || !selectedTenderName}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg"
                 >
                   <Send className="w-4 h-4" />
                   {isSubmitting ? 'Submitting...' : 'Submit'}
-                </button>
-              </div>
-            </div>
-          </div>
+                </motion.button>
+              </motion.div>
+            </motion.div>
+          </motion.section>
 
           <>
               {/* PDF Printable Container - Hidden but styled for PDF export */}
@@ -616,7 +671,7 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
               >
                 {/* PDF Header */}
                 <div className="mb-8 pb-6 border-b-2 border-gray-300">
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">Justification Composer V1</h1>
+                  <h1 className="text-3xl font-semibold text-gray-900 mb-2">Justification Composer V1</h1>
                   <p className="text-base text-gray-600">
                     {(selectedDepartment || selectedInstance?.department) && (
                       <span>Department: {selectedDepartment || selectedInstance?.department} • </span>
@@ -635,7 +690,7 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600">Total Vendors</p>
-                        <p className="text-3xl font-bold text-gray-900 mt-2">
+                        <p className="text-3xl font-semibold text-gray-900 mt-2">
                           {justificationData.vendors.length}
                         </p>
                       </div>
@@ -649,7 +704,7 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600">Average Score</p>
-                        <p className="text-3xl font-bold text-gray-900 mt-2">
+                        <p className="text-3xl font-semibold text-gray-900 mt-2">
                           {averageScore.toFixed(1)}
                         </p>
                       </div>
@@ -663,7 +718,7 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-gray-600">Top Ranked</p>
-                        <p className="text-3xl font-bold text-gray-900 mt-2">
+                        <p className="text-3xl font-semibold text-gray-900 mt-2">
                           {justificationData.vendors[0]?.vendor.split(' ')[0] || 'N/A'}
                         </p>
                       </div>
@@ -685,7 +740,7 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center gap-4">
                             <div
-                              className={`w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg ${getRankBadge(
+                              className={`w-12 h-12 rounded-lg flex items-center justify-center font-semibold text-lg ${getRankBadge(
                                 vendor.rank
                               )}`}
                             >
@@ -740,47 +795,62 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
 
               {/* Visible UI - Summary Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="relative overflow-hidden rounded-2xl bg-white border border-indigo-200/50 shadow-lg p-6"
+                >
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-600">Total Vendors</p>
-                      <p className="text-3xl font-bold text-gray-900 mt-2">
+                      <p className="text-3xl font-semibold text-gray-900 mt-2">
                         {justificationData.vendors.length}
                       </p>
                     </div>
-                    <div className="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center">
-                      <Building2 className="w-6 h-6 text-indigo-600" />
+                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg">
+                      <Building2 className="w-6 h-6 text-white" />
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="relative overflow-hidden rounded-2xl bg-white border border-indigo-200/50 shadow-lg p-6"
+                >
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-600">Average Score</p>
-                      <p className="text-3xl font-bold text-gray-900 mt-2">
+                      <p className="text-3xl font-semibold text-gray-900 mt-2">
                         {averageScore.toFixed(1)}
                       </p>
                     </div>
-                    <div className="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center">
-                      <TrendingUp className="w-6 h-6 text-emerald-600" />
+                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-lg">
+                      <TrendingUp className="w-6 h-6 text-white" />
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                  className="relative overflow-hidden rounded-2xl bg-white border border-indigo-200/50 shadow-lg p-6"
+                >
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium text-gray-600">Top Ranked</p>
-                      <p className="text-3xl font-bold text-gray-900 mt-2">
+                      <p className="text-3xl font-semibold text-gray-900 mt-2">
                         {justificationData.vendors[0]?.vendor.split(' ')[0] || 'N/A'}
                       </p>
                     </div>
-                    <div className="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center">
-                      <Award className="w-6 h-6 text-yellow-600" />
+                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shadow-lg">
+                      <Award className="w-6 h-6 text-white" />
                     </div>
                   </div>
-                </div>
+                </motion.div>
               </div>
 
               {/* Visible UI - Vendor Cards */}
@@ -794,7 +864,7 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-4">
                           <div
-                            className={`w-12 h-12 rounded-lg flex items-center justify-center font-bold text-lg ${getRankBadge(
+                            className={`w-12 h-12 rounded-lg flex items-center justify-center font-semibold text-lg ${getRankBadge(
                               vendor.rank
                             )}`}
                           >
@@ -848,13 +918,27 @@ export function JustificationComposerV1Page({ onNavigate }: JustificationCompose
 
               {/* Empty State */}
               {justificationData.vendors.length === 0 && (
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-12 text-center">
-                  <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.6 }}
+                  className="relative overflow-hidden rounded-2xl bg-white border border-indigo-200/50 shadow-lg p-12 text-center"
+                >
+                  <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+                  <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
+                  
+                  <motion.div
+                    animate={{ rotate: [0, 10, -10, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    className="relative"
+                  >
+                    <FileText className="w-16 h-16 text-indigo-400 mx-auto mb-4" />
+                  </motion.div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">No Vendor Data</h3>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-600">
                     Select a tender name from the filter above and click "Submit" to generate justification data from the agent.
                   </p>
-                </div>
+                </motion.div>
               )}
           </>
         </main>

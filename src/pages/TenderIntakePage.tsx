@@ -99,7 +99,6 @@ export function TenderIntakePage({ onNavigate }: TenderIntakePageProps) {
     setSelectedSubcategory(subcategoryName);
     setEvaluationCriteria(criteria);
     setCategoryConfigured(true);
-    alert(`Tender configured with ${criteria.length} evaluation criteria!\n\nAuto-captured criteria:\n${criteria.map(c => `• ${c.name}`).join('\n')}`);
   };
 
   const handleRequestClarification = () => {

@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { TabNavigation } from '../components/TabNavigation';
 import { EvaluationMatrix } from '../components/EvaluationMatrix';
 import { KPIWidget } from '../components/KPIWidget';
@@ -578,26 +579,60 @@ export function EvaluationMatrixPage({ onNavigate }: EvaluationMatrixPageProps) 
       </header>
 
       <main className="max-w-[95rem] mx-auto px-6 py-8">
-        <div className="relative rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 shadow-[0_20px_45px_rgba(59,130,246,0.12)] overflow-hidden p-6 mb-8">
-          <div className="flex items-center gap-2 mb-5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-inner">
-              <Filter className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <h2 className="text-sm font-semibold text-blue-700 uppercase tracking-wider">Filters</h2>
-              <p className="text-xs text-blue-600 mt-0.5">Personalize the Executive View</p>
-            </div>
-          </div>
+        <motion.section 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 shadow-lg mb-8"
+        >
+          <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+          <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
 
-          <div className="grid grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="relative flex items-center mb-4"
+          >
+            <div className="flex items-center gap-2">
+              <motion.div 
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+              >
+                <Filter className="w-5 h-5 text-white" />
+              </motion.div>
+              <p className="text-xs font-bold tracking-[0.3em] text-indigo-600 uppercase">
+                Filters
+              </p>
+            </div>
+            <div className="flex-1 flex justify-center">
+              <h2 className="text-lg font-semibold text-black">
+                Personalize the Executive View
+              </h2>
+            </div>
+            <div className="w-[120px]"></div>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="relative grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
+            <motion.div
+              initial={{ x: -20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.4 }}
+            >
+              <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                 Department
               </label>
-              <select
+              <motion.select
+                whileHover={{ scale: 1.02 }}
+                whileFocus={{ scale: 1.02 }}
                 value={selectedDepartment}
                 onChange={(e) => setSelectedDepartment(e.target.value)}
-                className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300"
+                className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-black"
               >
                 <option value="all">All Departments</option>
                 {RAK_DEPARTMENTS.map((dept) => (
@@ -605,68 +640,65 @@ export function EvaluationMatrixPage({ onNavigate }: EvaluationMatrixPageProps) 
                     {dept.name}
                   </option>
                 ))}
-              </select>
-            </div>
+              </motion.select>
+            </motion.div>
 
-            <div>
-              <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+            <motion.div
+              initial={{ x: 20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                 Tender
               </label>
-              <select
+              <motion.select
+                whileHover={{ scale: 1.02 }}
+                whileFocus={{ scale: 1.02 }}
                 value={selectedTender}
                 onChange={(e) => setSelectedTender(e.target.value)}
-                className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300"
+                className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-black"
               >
                 {filteredTenders.map((tender) => (
                   <option key={tender.id} value={tender.id}>
                     {tender.id} - {tender.title}
                   </option>
                 ))}
-              </select>
-            </div>
+              </motion.select>
+            </motion.div>
+          </motion.div>
 
-            <div>
-              <CalendarPicker
-                startDate={dateRange.start}
-                endDate={dateRange.end}
-                onDateChange={(start, end) => setDateRange({ start, end })}
-                label="Date Range"
-              />
-            </div>
-          </div>
-
-          {(selectedDepartment !== 'all' || dateRange.start) && (
-            <div className="mt-5 pt-5 border-t border-blue-200/50 flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-medium text-blue-700">
+          {selectedDepartment !== 'all' && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
+              className="mt-4 pt-4 border-t border-indigo-200/50 flex items-center gap-2 flex-wrap"
+            >
+              <span className="text-xs font-medium text-gray-700">
                 Showing tender: {currentTender.title}
               </span>
               {selectedDepartment !== 'all' && (
-                <span className="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-100 rounded-full border border-blue-300 shadow-sm">
+                <span className="px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 rounded-full border border-gray-300 shadow-sm">
                   {selectedDepartment}
                 </span>
               )}
-              <span className="px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-100 rounded-full border border-emerald-300 shadow-sm">
+              <span className="px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 rounded-full border border-gray-300 shadow-sm">
                 {currentTender.category}
               </span>
-              <span className={`px-3 py-1.5 text-xs font-semibold rounded-full border shadow-sm ${
-                currentTender.status === 'evaluation' ? 'text-blue-700 bg-blue-100 border-blue-300' :
-                currentTender.status === 'locked' ? 'text-orange-700 bg-orange-100 border-orange-300' :
-                'text-gray-700 bg-gray-100 border-gray-300'
-              }`}>
+              <span className="px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 rounded-full border border-gray-300 shadow-sm">
                 {currentTender.status}
               </span>
               <button
                 onClick={() => {
                   setSelectedDepartment('all');
-                  setDateRange({ start: '', end: '' });
                 }}
-                className="ml-auto px-3 py-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors duration-200"
+                className="ml-auto px-3 py-1.5 text-xs font-semibold text-gray-600 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition-colors duration-200"
               >
                 Clear filters
               </button>
-            </div>
+            </motion.div>
           )}
-        </div>
+        </motion.section>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="min-w-0">
             <KPIWidget

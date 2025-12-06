@@ -32,7 +32,7 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
             severity === 'high' ? 'from-orange-500 to-amber-600' :
             severity === 'medium' ? 'from-yellow-500 to-orange-600' :
             'from-blue-500 to-cyan-600'
-          } flex items-center justify-center shadow-inner`}>
+          } flex items-center justify-center`}>
             <TrendingUp className={iconClass} />
           </div>
         );
@@ -43,7 +43,7 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
             severity === 'high' ? 'from-orange-500 to-amber-600' :
             severity === 'medium' ? 'from-yellow-500 to-orange-600' :
             'from-blue-500 to-cyan-600'
-          } flex items-center justify-center shadow-inner`}>
+          } flex items-center justify-center`}>
             <ShieldAlert className={iconClass} />
           </div>
         );
@@ -54,13 +54,13 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
             severity === 'high' ? 'from-orange-500 to-amber-600' :
             severity === 'medium' ? 'from-yellow-500 to-orange-600' :
             'from-blue-500 to-cyan-600'
-          } flex items-center justify-center shadow-inner`}>
+          } flex items-center justify-center`}>
             <AlertTriangle className={iconClass} />
           </div>
         );
       default:
         return (
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-500 to-slate-600 flex items-center justify-center shadow-inner">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-500 to-slate-600 flex items-center justify-center">
             <AlertTriangle className={iconClass} />
           </div>
         );
@@ -77,7 +77,6 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
           gradient: 'from-red-50 via-white to-rose-50',
           badge: 'text-red-700 bg-red-100 border-red-300',
           progress: 'bg-gradient-to-r from-red-500 to-rose-600',
-          shadow: 'shadow-red-100/50'
         };
       case 'high':
         return {
@@ -87,7 +86,6 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
           gradient: 'from-orange-50 via-white to-amber-50',
           badge: 'text-orange-700 bg-orange-100 border-orange-300',
           progress: 'bg-gradient-to-r from-orange-500 to-amber-600',
-          shadow: 'shadow-orange-100/50'
         };
       case 'medium':
         return {
@@ -97,7 +95,6 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
           gradient: 'from-yellow-50 via-white to-amber-50',
           badge: 'text-yellow-700 bg-yellow-100 border-yellow-300',
           progress: 'bg-gradient-to-r from-yellow-500 to-amber-600',
-          shadow: 'shadow-yellow-100/50'
         };
       case 'low':
         return {
@@ -107,7 +104,6 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
           gradient: 'from-blue-50 via-white to-cyan-50',
           badge: 'text-blue-700 bg-blue-100 border-blue-300',
           progress: 'bg-gradient-to-r from-blue-500 to-cyan-600',
-          shadow: 'shadow-blue-100/50'
         };
       default:
         return {
@@ -117,7 +113,6 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
           gradient: 'from-gray-50 via-white to-slate-50',
           badge: 'text-gray-700 bg-gray-100 border-gray-300',
           progress: 'bg-gradient-to-r from-gray-500 to-slate-600',
-          shadow: 'shadow-gray-100/50'
         };
     }
   };
@@ -126,21 +121,21 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
     switch (status) {
       case 'cleared':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg border border-emerald-300 shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg border border-emerald-300">
             <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
             Cleared
           </span>
         );
       case 'escalated':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-red-700 bg-gradient-to-r from-red-50 to-rose-50 rounded-lg border border-red-300 shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-red-700 bg-gradient-to-r from-red-50 to-rose-50 rounded-lg border border-red-300">
             <ArrowUpRight className="w-3 h-3" />
             Escalated
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-gray-300 shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-gray-300">
             <div className="w-2 h-2 bg-gray-500 rounded-full animate-pulse"></div>
             Open
           </span>
@@ -164,10 +159,10 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
   const closedAlerts = alerts.filter(a => a.status !== 'open');
 
   return (
-    <div className="relative rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50/30 to-slate-50 shadow-[0_20px_45px_rgba(15,23,42,0.08)] overflow-hidden h-full flex flex-col max-h-[600px]">
+    <div className="relative rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50/30 to-slate-50 overflow-hidden h-full w-full flex flex-col max-h-[600px]">
       <div className="relative px-6 py-4 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-inner">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center">
             <AlertCircle className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -219,7 +214,7 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
                     relative rounded-xl border-2 p-4 transition-all duration-300
                     bg-gradient-to-br ${colors.gradient}
                     ${colors.border}
-                    ${isHovered ? `shadow-lg scale-[1.02] -translate-y-0.5 ${colors.shadow}` : 'shadow-md'}
+                    ${isHovered ? `scale-[1.02] -translate-y-0.5` : ''}
                     border-l-4
                   `}
                 >
@@ -234,7 +229,7 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
                           <h3 className="text-sm font-bold text-gray-900">
                             {alert.title}
                           </h3>
-                          <span className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border shadow-sm ${colors.badge} uppercase tracking-wider`}>
+                          <span className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border ${colors.badge} uppercase tracking-wider`}>
                             {alert.severity}
                           </span>
                         </div>
@@ -251,7 +246,7 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-semibold text-gray-600">Confidence:</span>
                           <div className="flex items-center gap-1.5">
-                            <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden shadow-inner">
+                            <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
                               <div
                                 className={`h-full ${colors.progress} rounded-full transition-all duration-300`}
                                 style={{ width: `${alert.confidenceScore * 100}%` }}
@@ -280,14 +275,14 @@ export function IntegrityAlertList({ alerts, onMarkCleared, onEscalate }: Integr
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => onMarkCleared(alert.id)}
-                            className="px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-all duration-200 hover:shadow-sm flex items-center gap-1.5"
+                            className="px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-all duration-200 flex items-center gap-1.5"
                           >
                             <CheckCircle className="w-3.5 h-3.5" />
                             Mark Cleared
                           </button>
                           <button
                             onClick={() => onEscalate(alert.id)}
-                            className="px-3 py-1.5 text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition-all duration-200 hover:shadow-sm flex items-center gap-1.5"
+                            className="px-3 py-1.5 text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition-all duration-200 flex items-center gap-1.5"
                           >
                             <ArrowUpRight className="w-3.5 h-3.5" />
                             Escalate to Audit

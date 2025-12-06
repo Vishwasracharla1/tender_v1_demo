@@ -129,9 +129,7 @@ export function TenderCard({ tenderData, onClick }: TenderCardProps) {
       onClick={onClick}
       className={`
         bg-white rounded-xl shadow-lg p-4 w-full h-full min-h-[400px] flex flex-col cursor-pointer
-        transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]
-        border-2 border-transparent hover:border-indigo-300
-        ${onClick ? 'hover:bg-indigo-50/30' : ''}
+        border-2 border-transparent
       `}
     >
       {/* Header */}

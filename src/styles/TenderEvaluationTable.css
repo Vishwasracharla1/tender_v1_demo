@@ -1,44 +1,48 @@
 .tender-evaluation-container {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 1rem;
+  padding: 0.5rem;
+  font-size: 0.75rem;
 }
 
 .section-container {
-  margin-bottom: 30px;
+  margin-bottom: 1rem;
 }
 
 .section-title {
-  font-size: 1.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #2d3748;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #38bdf8;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #38bdf8;
 }
 
 .section-subtitle {
-  font-size: 1.4rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #4a5568;
-  margin-bottom: 15px;
-  margin-top: 10px;
-  padding-left: 20px;
-  border-left: 4px solid #38bdf8;
+  margin-bottom: 0.5rem;
+  margin-top: 0.25rem;
+  padding-left: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-left: 2px solid #38bdf8;
 }
 
 .table-wrapper {
   overflow-x: auto;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
 .evaluation-table {
   width: 100%;
   border-collapse: collapse;
   background: white;
-  font-size: 0.95rem;
-  min-width: 1200px;
+  font-size: 0.75rem;
+  min-width: 1000px;
 }
 
 .evaluation-table thead {
@@ -47,12 +51,12 @@
 }
 
 .evaluation-table th {
-  padding: 15px 12px;
+  padding: 0.5rem;
   text-align: left;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   border-right: 1px solid rgba(255, 255, 255, 0.2);
   color: white !important;
 }
@@ -72,7 +76,7 @@
 
 .evaluation-table tbody tr.disqualification-row {
   background-color: #fee2e2;
-  border-left: 4px solid #dc2626;
+  border-left: 3px solid #dc2626;
 }
 
 .evaluation-table tbody tr.disqualification-row:hover {
@@ -91,47 +95,48 @@
 }
 
 .evaluation-table td {
-  padding: 12px;
+  padding: 0.5rem;
   vertical-align: top;
   color: #1f2937 !important;
-  line-height: 1.6;
+  line-height: 1.4;
   font-weight: 400;
+  font-size: 0.75rem;
 }
 
 .col-scoring-area {
   font-weight: 600;
   color: #1f2937 !important;
-  min-width: 150px;
+  min-width: 120px;
 }
 
 .col-weight {
   font-weight: 600;
   color: #000000 !important;
   text-align: center;
-  min-width: 80px;
+  min-width: 60px;
 }
 
 .col-requirement-group {
   font-weight: 500;
   color: #1f2937 !important;
-  min-width: 180px;
+  min-width: 140px;
 }
 
 .col-requirement-ids {
   color: #374151 !important;
-  font-size: 0.9rem;
-  min-width: 150px;
+  font-size: 0.7rem;
+  min-width: 120px;
 }
 
 .col-description {
   color: #1f2937 !important;
-  min-width: 300px;
+  min-width: 240px;
 }
 
 .col-evidence {
   color: #1f2937 !important;
   font-style: italic;
-  min-width: 200px;
+  min-width: 160px;
 }
 
 /* Responsive adjustments */

@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { KPIWidget } from '../components/KPIWidget';
 import { EnhancedNetworkGraph } from '../components/EnhancedNetworkGraph';
@@ -873,27 +874,61 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
           </div> */}
 
           {/* Company Selection and Submit Section */}
-          <div className="relative rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 shadow-[0_20px_45px_rgba(59,130,246,0.12)] overflow-hidden p-6 mb-8">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-inner">
-                <Filter className="w-4 h-4 text-white" />
-              </div>
-              <div>
-                <h2 className="text-sm font-semibold text-blue-700 uppercase tracking-wider">Generate Analytics</h2>
-                <p className="text-xs text-blue-600 mt-0.5">Select company and generate integrity analytics</p>
-              </div>
-            </div>
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 mb-8"
+          >
+            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-              <div>
-                <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative flex items-center mb-4"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500"
+                >
+                  <Filter className="w-5 h-5 text-white" />
+                </motion.div>
+                <p className="text-xs font-bold tracking-[0.3em] text-indigo-600 uppercase">
+                  Filters
+                </p>
+              </div>
+              <div className="flex-1 flex justify-center">
+                <h2 className="text-lg font-semibold text-black">
+                  Generate Analytics
+                </h2>
+              </div>
+              <div className="w-[120px]"></div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="relative grid grid-cols-1 md:grid-cols-4 gap-4 mb-4"
+            >
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.4 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Department Name
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedDepartmentName}
                   onChange={(e) => setSelectedDepartmentName(e.target.value)}
                   disabled={isLoadingFilterData}
-                  className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
                 >
                   <option value="">
                     {isLoadingFilterData ? 'Loading...' : 'Select Department'}
@@ -907,17 +942,24 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
                   {!isLoadingFilterData && departmentNames.length === 0 && (
                     <option value="" disabled>No departments available</option>
                   )}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+                </motion.select>
+              </motion.div>
+
+              <motion.div
+                initial={{ x: -10, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Tender ID
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedTenderId}
                   onChange={(e) => setSelectedTenderId(e.target.value)}
                   disabled={isLoadingFilterData}
-                  className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
                 >
                   <option value="">
                     {isLoadingFilterData ? 'Loading...' : 'Select Tender ID'}
@@ -931,17 +973,24 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
                   {!isLoadingFilterData && tenderIds.length === 0 && (
                     <option value="" disabled>No tender IDs available</option>
                   )}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-blue-700 mb-2 uppercase tracking-wider">
+                </motion.select>
+              </motion.div>
+
+              <motion.div
+                initial={{ x: 10, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Company Name
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedCompany}
                   onChange={(e) => setSelectedCompany(e.target.value)}
                   disabled={isLoadingInstances}
-                  className="w-full px-4 py-2.5 text-sm border-2 border-blue-200 rounded-xl bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-all duration-200 hover:border-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
                 >
                   <option value="">
                     {isLoadingInstances ? 'Loading...' : 'Select Company'}
@@ -955,10 +1004,18 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
                   {!isLoadingInstances && companyNames.length === 0 && (
                     <option value="" disabled>No companies available</option>
                   )}
-                </select>
-              </div>
-              <div className="flex items-end">
-                <button
+                </motion.select>
+              </motion.div>
+
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.7 }}
+                className="flex items-end"
+              >
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={handleSubmit}
                   disabled={
                     !selectedCompany ||
@@ -972,22 +1029,28 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
                     isLoadingAgent ||
                     filteredInstances.length === 0
                   }
-                  className="w-full px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl hover:from-blue-600 hover:to-cyan-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md"
+                  className="w-full px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoadingAgent ? 'Loading Analytics...' : 'Submit'}
-                </button>
-              </div>
-            </div>
+                </motion.button>
+              </motion.div>
+            </motion.div>
+
             {selectedCompany && (
-              <div className="text-xs text-blue-600">
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8 }}
+                className="relative text-xs text-indigo-600"
+              >
                 <p>
                   {isLoadingAgent 
                     ? 'Fetching integrity analytics data from agent...' 
                     : `Ready to generate analytics for: ${selectedCompany}`}
                 </p>
-              </div>
+              </motion.div>
             )}
-          </div>
+          </motion.section>
 
           <div className="grid grid-cols-3 gap-6 mb-8">
             <KPIWidget
@@ -1014,76 +1077,81 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
             />
           </div>
 
-          {/* Top Impacted Vendors Section */}
-          {topImpactedVendors.length > 0 && (
-            <div className="mb-8 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 shadow-[0_20px_45px_rgba(59,130,246,0.12)] overflow-hidden p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Top Impacted Vendors</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {topImpactedVendors.map((vendor: any, index: number) => (
-                  <div key={vendor.vendorId || index} className="bg-white rounded-xl p-4 border border-blue-200 shadow-sm">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">{vendor.vendorName || vendor.vendorId}</span>
-                      <span className="text-xs font-semibold text-blue-600">#{index + 1}</span>
-                    </div>
-                    <div className="text-2xl font-bold text-gray-900">{(vendor.impactScore * 100).toFixed(1)}%</div>
-                    <div className="text-xs text-gray-500 mt-1">Impact Score</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Highest Risk Vendor + Vendors with Resolved Alerts side-by-side */}
-          {(involvedVendor || vendorsWithResolvedAlerts.length > 0) && (
-            <div className="mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Involved Vendor Section */}
-              {involvedVendor && (
-                <div className="rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-red-50 shadow-sm overflow-hidden p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-semibold text-gray-900">Highest Risk Vendor</h3>
-                    <span
-                      className={`px-2 py-0.5 text-xs font-semibold rounded-full ${
-                        involvedVendor.riskRating === 'high' || involvedVendor.riskRating === 'critical'
-                          ? 'bg-red-100 text-red-800 border border-red-300'
-                          : involvedVendor.riskRating === 'medium'
-                          ? 'bg-orange-100 text-orange-800 border border-orange-300'
-                          : 'bg-yellow-100 text-yellow-800 border border-yellow-300'
-                      }`}
-                    >
-                      {involvedVendor.riskRating?.toUpperCase() || 'UNKNOWN'}
-                    </span>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-orange-200">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex-1">
-                        <h4 className="text-base font-bold text-gray-900">{involvedVendor.vendorName || involvedVendor.vendorId}</h4>
+          {/* Top Impacted Vendors + Highest Risk Vendor + Vendors with Resolved Alerts in 50-50 layout */}
+          {(topImpactedVendors.length > 0 || involvedVendor || vendorsWithResolvedAlerts.length > 0) && (
+            <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+              {/* Left Column: Top Impacted Vendors (Reduced Size) */}
+              {topImpactedVendors.length > 0 && (
+                <div className="rounded-xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 overflow-hidden p-3">
+                  <h3 className="text-xs font-semibold text-gray-900 mb-2">Top Impacted Vendors</h3>
+                  <div className="space-y-1.5">
+                    {topImpactedVendors.map((vendor: any, index: number) => (
+                      <div key={vendor.vendorId || index} className="bg-white rounded-md p-2 border border-blue-200">
+                        <div className="flex items-center justify-between mb-0.5">
+                          <span className="text-[10px] font-medium text-gray-700">{vendor.vendorName || vendor.vendorId}</span>
+                          <span className="text-[9px] font-semibold text-blue-600">#{index + 1}</span>
+                        </div>
+                        <div className="text-base font-semibold text-gray-900">{(vendor.impactScore * 100).toFixed(1)}%</div>
+                        <div className="text-[9px] text-gray-500">Impact Score</div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-3 text-xs text-gray-600">
-                      <span>ID: {involvedVendor.vendorId}</span>
-                      <span>•</span>
-                      <span>{involvedVendor.sector || 'Unknown Sector'}</span>
-                    </div>
+                    ))}
                   </div>
                 </div>
               )}
 
-              {/* Vendors with Resolved Alerts Section */}
-              {vendorsWithResolvedAlerts.length > 0 && (
-                <div className="rounded-xl border border-green-200 bg-gradient-to-br from-green-50 via-white to-emerald-50 shadow-sm overflow-hidden p-4">
-                  <h3 className="text-sm font-semibold text-gray-900 mb-2">Vendors with Resolved Alerts</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {vendorsWithResolvedAlerts.map((vendor: any, index: number) => (
-                      <div
-                        key={vendor.vendorId || index}
-                        className="bg-white rounded-md px-3 py-1.5 border border-green-200 shadow-sm"
-                      >
-                        <span className="text-xs font-medium text-gray-900">
-                          {vendor.vendorName || vendor.vendorId}
+              {/* Right Column: Container with Highest Risk Vendor + Vendors with Resolved Alerts */}
+              {(involvedVendor || vendorsWithResolvedAlerts.length > 0) && (
+                <div className="space-y-2">
+                  {/* Highest Risk Vendor Section */}
+                  {involvedVendor && (
+                    <div className="rounded-lg border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-red-50 overflow-hidden p-3">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <h3 className="text-xs font-semibold text-gray-900">Highest Risk Vendor</h3>
+                        <span
+                          className={`px-1.5 py-0.5 text-[10px] font-semibold rounded-full ${
+                            involvedVendor.riskRating === 'high' || involvedVendor.riskRating === 'critical'
+                              ? 'bg-red-100 text-red-800 border border-red-300'
+                              : involvedVendor.riskRating === 'medium'
+                              ? 'bg-orange-100 text-orange-800 border border-orange-300'
+                              : 'bg-yellow-100 text-yellow-800 border border-yellow-300'
+                          }`}
+                        >
+                          {involvedVendor.riskRating?.toUpperCase() || 'UNKNOWN'}
                         </span>
                       </div>
-                    ))}
-                  </div>
+                      <div className="bg-white rounded-md p-2 border border-orange-200">
+                        <div className="flex items-center justify-between mb-1">
+                          <div className="flex-1">
+                            <h4 className="text-xs font-semibold text-gray-900">{involvedVendor.vendorName || involvedVendor.vendorId}</h4>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 text-[10px] text-gray-600">
+                          <span>ID: {involvedVendor.vendorId}</span>
+                          <span>•</span>
+                          <span>{involvedVendor.sector || 'Unknown Sector'}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Vendors with Resolved Alerts Section */}
+                  {vendorsWithResolvedAlerts.length > 0 && (
+                    <div className="rounded-lg border border-green-200 bg-gradient-to-br from-green-50 via-white to-emerald-50 overflow-hidden p-3">
+                      <h3 className="text-xs font-semibold text-gray-900 mb-1.5">Vendors with Resolved Alerts</h3>
+                      <div className="flex flex-wrap gap-1.5">
+                        {vendorsWithResolvedAlerts.map((vendor: any, index: number) => (
+                          <div
+                            key={vendor.vendorId || index}
+                            className="bg-white rounded-md px-2 py-1 border border-green-200"
+                          >
+                            <span className="text-[10px] font-medium text-gray-900">
+                              {vendor.vendorName || vendor.vendorId}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -1098,15 +1166,15 @@ export function IntegrityAnalyticsPage({ onNavigate }: IntegrityAnalyticsPagePro
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-6 mb-8 items-stretch">
-            <div className="flex">
+          <div className="grid grid-cols-2 gap-2 mb-8 items-stretch">
+            <div className="flex w-full">
               <IntegrityAlertList
                 alerts={alerts}
                 onMarkCleared={handleMarkCleared}
                 onEscalate={handleEscalate}
               />
             </div>
-            <div className="flex">
+            <div className="flex w-full">
               <FlaggedEvaluatorsList evaluators={flaggedEvaluators} />
             </div>
           </div>

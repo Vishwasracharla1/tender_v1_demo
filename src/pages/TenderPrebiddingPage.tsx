@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { FileText, ListChecks, Filter, Bot, Sparkles, Brain, Loader2 } from 'lucide-react';
 import {
@@ -1030,7 +1031,7 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                   <Bot className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">PREBIDDING EVALUATION AGENT</h3>
+                  <h3 className="text-lg font-semibold text-white">PREBIDDING EVALUATION AGENT</h3>
                   <p className="text-xs text-sky-100 mt-0.5">Orchestrating Comprehensive Analysis</p>
                 </div>
               </div>
@@ -1052,7 +1053,7 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                       <FileText className="w-5 h-5 text-sky-600" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-xs font-semibold text-slate-900 uppercase tracking-wide">DOCUMENT ANALYSIS</p>
+                      <p className="text-xs font-medium text-slate-900 uppercase tracking-wide">DOCUMENT ANALYSIS</p>
                     </div>
                   </div>
                   <p className="text-xs text-slate-600">Analyzing tender documents</p>
@@ -1064,7 +1065,7 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                       <ListChecks className="w-5 h-5 text-blue-600" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-xs font-semibold text-slate-900 uppercase tracking-wide">ADDENDUM REVIEW</p>
+                      <p className="text-xs font-medium text-slate-900 uppercase tracking-wide">ADDENDUM REVIEW</p>
                     </div>
                   </div>
                   <p className="text-xs text-slate-600">Processing all addendums</p>
@@ -1076,7 +1077,7 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                       <Brain className="w-5 h-5 text-purple-600" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-xs font-semibold text-slate-900 uppercase tracking-wide">QUESTIONNAIRE EVAL</p>
+                      <p className="text-xs font-medium text-slate-900 uppercase tracking-wide">QUESTIONNAIRE EVAL</p>
                     </div>
                   </div>
                   <p className="text-xs text-slate-600">Evaluating vendor responses</p>
@@ -1105,7 +1106,7 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                 <div className="bg-sky-50 rounded-lg p-4 border border-sky-200">
                   <div className="flex items-start gap-3">
                     <Sparkles className="w-5 h-5 text-sky-600 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-slate-700 font-medium leading-relaxed">{agentProcessingStep}</p>
+                    <p className="text-sm text-slate-700 leading-relaxed">{agentProcessingStep}</p>
                   </div>
                 </div>
               )}
@@ -1137,31 +1138,58 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
         </header>
 
         <main className="max-w-7xl mx-auto px-6 py-8 space-y-6">
-          {/* Filters - same style as leadership dashboard */}
-          <section className="relative overflow-hidden rounded-2xl p-6 bg-gradient-to-br from-white via-sky-50 to-sky-100 border border-sky-100">
-            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-sky-200 to-blue-200 opacity-50 blur-3xl pointer-events-none" />
-            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-cyan-100 to-slate-100 opacity-60 blur-3xl pointer-events-none" />
+          {/* Filters - same style as gov tender evaluation */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 shadow-lg"
+          >
+            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
+            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
 
-            <div className="relative flex items-center gap-2 mb-6">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white shadow-inner">
-                <Filter className="w-5 h-5 text-indigo-500" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-500 uppercase">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative flex items-center mb-4"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <Filter className="w-5 h-5 text-white" />
+                </motion.div>
+                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-600 uppercase">
                   Filters
                 </p>
-                <h2 className="text-lg font-semibold text-slate-900">
+              </div>
+              <div className="flex-1 flex justify-center">
+                <h2 className="text-lg font-semibold text-gray-900">
                   Personalize the Prebidding View
                 </h2>
               </div>
-            </div>
+              <div className="w-[120px]"></div>
+            </motion.div>
 
-            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-xs font-semibold text-indigo-900 mb-2 tracking-wide">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="relative grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.4 }}
+              >
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Department
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedDepartment}
                   onChange={(e) => {
                     const value = e.target.value;
@@ -1169,47 +1197,58 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                     // Reset tender selection when department changes
                     setSelectedTenderId('all');
                   }}
-                  className="w-full px-4 py-2.5 text-sm bg-white/90 border border-white/60 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-gray-900"
                 >
                   {departmentOptions.map((dept) => (
                     <option key={dept} value={dept}>
                       {dept === 'all' ? 'All Departments' : dept}
                     </option>
                   ))}
-                </select>
-              </div>
+                </motion.select>
+              </motion.div>
 
-              <div>
-                <label className="block text-xs font-semibold text-indigo-900 mb-2 tracking-wide">
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Tender Name
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedTenderId}
                   onChange={(e) => setSelectedTenderId(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm bg-white/90 border border-white/60 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors"
                   disabled={tenderOptions.length <= 1}
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   {tenderOptions.map((opt) => (
                     <option key={opt.id} value={opt.id}>
                       {opt.name}
                     </option>
                   ))}
-                </select>
-              </div>
-            </div>
-          </section>
+                </motion.select>
+              </motion.div>
+            </motion.div>
+          </motion.section>
 
           {/* Tabs */}
-          <section className="bg-white rounded-2xl shadow-md border border-slate-200">
-            <div className="border-b border-slate-200 px-4 pt-4">
-              <div className="inline-flex rounded-xl bg-slate-50 p-1 gap-1">
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="bg-white rounded-2xl shadow-lg border border-indigo-200/50"
+          >
+            <div className="border-b border-indigo-200/50 px-4 pt-4">
+              <div className="inline-flex rounded-xl bg-indigo-50/50 p-1 gap-1">
                 <button
                   type="button"
                   onClick={() => setActiveTab('ADDENDUM')}
-                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-all ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
                     activeTab === 'ADDENDUM'
-                      ? 'bg-white text-sky-700 shadow-sm border border-sky-200'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                      ? 'bg-white text-indigo-700 shadow-md border border-indigo-300'
+                      : 'text-indigo-600 hover:text-indigo-900 hover:bg-white/60'
                   }`}
                 >
                   <FileText className="w-4 h-4" />
@@ -1225,10 +1264,10 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                     setActiveTab('QUESTIONNAIRE');
                   }}
                   disabled={!canOpenQuestionnaire}
-                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-all ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
                     activeTab === 'QUESTIONNAIRE'
-                      ? 'bg-white text-sky-700 shadow-sm border border-sky-200'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                      ? 'bg-white text-indigo-700 shadow-md border border-indigo-300'
+                      : 'text-indigo-600 hover:text-indigo-900 hover:bg-white/60'
                   } ${!canOpenQuestionnaire ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                   <ListChecks className="w-4 h-4" />
@@ -1237,15 +1276,15 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
               </div>
             </div>
 
-            <div className="p-6">
+            <div className="p-4">
               {activeTab === 'ADDENDUM' && (
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-base font-semibold text-slate-900">
+                      <h2 className="text-base font-medium text-gray-900">
                         Prebidding Recommendations
                       </h2>
-                      <p className="text-sm text-slate-500 mt-1">
+                      <p className="text-sm text-gray-600 mt-1">
                         Review and tick the recommendations that should be included as addendums
                         for the selected tender.
                       </p>
@@ -1253,13 +1292,13 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                   </div>
 
                   {selectedTenderId === 'all' && (
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-gray-600">
                       Select a tender from the filter above to view its recommendations.
                     </p>
                   )}
 
                   {selectedTenderId !== 'all' && recommendationGroups.length === 0 && (
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-gray-600">
                       No recommendations were found for this tender.
                     </p>
                   )}
@@ -1268,11 +1307,13 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                     <>
                       <div className="space-y-4">
                         {recommendationGroups.map((group) => (
-                          <div
+                          <motion.div
                             key={group.category}
-                            className="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="rounded-xl border border-indigo-200 bg-indigo-50/30 p-4"
                           >
-                            <h3 className="text-xs font-bold tracking-wide text-slate-900 uppercase mb-2">
+                            <h3 className="text-xs font-medium tracking-wide text-gray-900 uppercase mb-2">
                               {group.category}
                             </h3>
                             <div className="space-y-2">
@@ -1280,31 +1321,34 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                                 const key = `${group.category}-${index}`;
                                 const checked = !!checkedRecommendations[key];
                                 return (
-                                  <label
+                                  <motion.label
                                     key={key}
-                                    className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-[13px] text-slate-700 cursor-pointer hover:border-sky-300 hover:shadow-sm transition-all duration-150"
+                                    whileHover={{ scale: 1.01 }}
+                                    className="flex items-start gap-3 rounded-xl bg-white border border-indigo-200 px-3 py-2.5 text-sm text-gray-900 cursor-pointer hover:border-indigo-400 hover:shadow-md transition-all duration-150"
                                   >
                                     <input
                                       type="checkbox"
-                                      className="mt-1 h-4 w-4 rounded-md border-slate-300 text-sky-600 focus:ring-sky-500 focus:ring-offset-1"
+                                      className="mt-1 h-4 w-4 rounded-md border-indigo-300 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-1"
                                       checked={checked}
                                       onChange={() => toggleRecommendation(key)}
                                     />
-                                    <span className="leading-snug font-medium text-slate-800">
+                                    <span className="leading-snug text-gray-900">
                                       {item}
                                     </span>
-                                  </label>
+                                  </motion.label>
                                 );
                               })}
                             </div>
-                          </div>
+                          </motion.div>
                         ))}
                       </div>
 
                       <div className="flex justify-end pt-4">
-                        <button
+                        <motion.button
                           type="button"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-600 text-white text-sm font-semibold shadow-md hover:bg-sky-700 hover:shadow-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold shadow-md hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                           disabled={!canOpenQuestionnaire}
                           onClick={() => {
                             if (!canOpenQuestionnaire) {
@@ -1315,7 +1359,7 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                           }}
                         >
                           Next: Configure Questionnaire
-                        </button>
+                        </motion.button>
                       </div>
                     </>
                   )}
@@ -1323,50 +1367,54 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
               )}
 
               {activeTab === "QUESTIONNAIRE" && (
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base font-semibold text-slate-900">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4 mb-4">
+                    <h2 className="text-base font-medium text-gray-900">
                       Bidder Questionnaire
                     </h2>
-                    <button
+                    {/* Vendor Dropdown */}
+                    {availableVendors.length > 0 && (
+                      <div className="flex-1 max-w-xs">
+                        <motion.select
+                          whileHover={{ scale: 1.02 }}
+                          whileFocus={{ scale: 1.02 }}
+                          value={selectedVendor}
+                          onChange={(e) => {
+                            const vendor = e.target.value;
+                            setSelectedVendor(vendor);
+                            loadVendorQuestionnaire(vendor);
+                          }}
+                          className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-gray-900"
+                        >
+                          <option value="">-- Select a vendor --</option>
+                          {availableVendors.map((vendor) => (
+                            <option key={vendor} value={vendor}>
+                              {vendor}
+                            </option>
+                          ))}
+                        </motion.select>
+                      </div>
+                    )}
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                       onClick={() => setIsQuestionnaireOpen(true)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-600 text-white text-sm font-semibold shadow-md hover:bg-sky-700 hover:shadow-lg transition-all duration-150"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold shadow-md hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg transition-all duration-150"
                     >
                       <ListChecks className="w-4 h-4" />
                       Add Questionnaire
-                    </button>
+                    </motion.button>
                   </div>
 
-                  {/* Vendor Dropdown */}
-                  {availableVendors.length > 0 && (
-                    <div className="max-w-2xl mx-auto">
-                      <label className="block text-xs font-semibold text-slate-700 mb-2">
-                        Select Vendor
-                      </label>
-                      <select
-                        value={selectedVendor}
-                        onChange={(e) => {
-                          const vendor = e.target.value;
-                          setSelectedVendor(vendor);
-                          loadVendorQuestionnaire(vendor);
-                        }}
-                        className="w-full px-4 py-2.5 text-sm bg-white border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-colors"
-                      >
-                        <option value="">-- Select a vendor --</option>
-                        {availableVendors.map((vendor) => (
-                          <option key={vendor} value={vendor}>
-                            {vendor}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
                   {isQuestionnaireOpen && (
-                    <div className="max-w-2xl mx-auto rounded-2xl border border-slate-200 bg-white shadow-sm p-5 space-y-4">
+                    <motion.div 
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="max-w-2xl mx-auto rounded-2xl border border-indigo-200 bg-white shadow-md p-4 space-y-3"
+                    >
                       <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-semibold text-slate-900">
+                        <h3 className="text-sm font-medium text-gray-900">
                           Upload Document
                         </h3>
                         <button
@@ -1378,14 +1426,14 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                               fileInputRef.current.value = '';
                             }
                           }}
-                          className="text-xs font-medium text-slate-500 hover:text-slate-700"
+                          className="text-xs text-indigo-600 hover:text-indigo-700"
                         >
                           Cancel
                         </button>
                       </div>
 
                       <div className="space-y-2">
-                        <p className="text-sm text-slate-600">
+                        <p className="text-sm text-gray-600">
                           Upload any supporting document (PDF, Word, Excel, images, etc.) to capture bidder questions or responses.
                         </p>
                         <input
@@ -1394,36 +1442,38 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                           onChange={(e) =>
                             setSelectedFile(e.target.files && e.target.files[0] ? e.target.files[0] : null)
                           }
-                          className="block w-full text-sm text-slate-700 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 cursor-pointer"
+                          className="block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer"
                         />
                         {selectedFile && (
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-gray-600">
                             Selected: <span className="font-medium">{selectedFile.name}</span>
                           </p>
                         )}
                         {uploadError && (
-                          <p className="text-xs text-rose-600">
+                          <p className="text-xs text-red-600 font-medium">
                             {uploadError}
                           </p>
                         )}
                       </div>
 
                       <div className="flex justify-end">
-                        <button
+                        <motion.button
                           type="button"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
                           onClick={handleSaveQuestionnaire}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-semibold shadow-sm hover:bg-sky-700 disabled:opacity-50"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-semibold shadow-md hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50"
                           disabled={!selectedFile || isUploading}
                         >
                           {isUploading ? 'Uploading...' : 'Save'}
-                        </button>
+                        </motion.button>
                       </div>
-                    </div>
+                    </motion.div>
                   )}
 
                   {isUploading && !questionnaireResult && (
                     <div className="max-w-2xl mx-auto">
-                      <p className="text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-md px-4 py-3">
+                      <p className="text-sm text-gray-600 bg-indigo-50 border border-indigo-200 rounded-md px-4 py-3">
                         Analyzing uploaded document with AI, please wait...
                       </p>
                     </div>
@@ -1438,43 +1488,49 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                   )}
 
                   {questionnaireResult && (
-                    <div className="space-y-6 max-w-6xl mx-auto">
+                    <div className="space-y-4 max-w-6xl mx-auto">
                       {/* Header card with company, document, description */}
-                      <div className="relative overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-r from-sky-50 via-sky-100 to-white p-5 shadow-sm">
-                        <div className="absolute -right-10 -top-10 w-40 h-40 bg-sky-200/40 rounded-full blur-2xl" />
+                      <motion.div 
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="relative overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-purple-50 to-white p-5 shadow-md"
+                      >
+                        <div className="absolute -right-10 -top-10 w-40 h-40 bg-indigo-200/40 rounded-full blur-2xl" />
                         <div className="relative space-y-2">
-                          <p className="text-xs font-semibold tracking-[0.35em] text-sky-700 uppercase">
+                          <p className="text-xs font-semibold tracking-[0.35em] text-indigo-700 uppercase">
                             Bidder Questionnaire Summary
                           </p>
-                          <h3 className="text-xl font-semibold text-slate-900">
+                          <h3 className="text-xl font-semibold text-gray-900">
                             {questionnaireCompanyName}
                           </h3>
                           {questionnaireDocumentName && (
-                            <p className="text-sm font-medium text-slate-700">
-                              Document: <span className="font-semibold">{questionnaireDocumentName}</span>
+                            <p className="text-sm text-gray-600">
+                              Document: <span className="font-medium">{questionnaireDocumentName}</span>
                             </p>
                           )}
-                          <p className="text-sm text-slate-600">
+                          <p className="text-sm text-gray-600">
                             {questionnaireResult.description}
                           </p>
                         </div>
-                      </div>
+                      </motion.div>
 
                       {/* Sections and questions */}
                       {questionnaireResult.sections?.map((section) => (
-                        <div
+                        <motion.div
                           key={section.sectionTitle}
-                          className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="rounded-2xl border border-indigo-200 bg-white shadow-md overflow-hidden"
                         >
-                          <div className="bg-gradient-to-r from-sky-50 to-slate-50 px-5 py-3 border-b border-slate-200 flex items-center gap-2">
-                            <div className="w-7 h-7 flex items-center justify-center rounded-full bg-sky-100 text-sky-700 text-xs font-bold">
+                          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 px-5 py-3 border-b border-indigo-200 flex items-center gap-2">
+                            <div className="w-7 h-7 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold">
                               {section.rows?.length || 0}
                             </div>
-                            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wide">
+                            <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wide">
                               {section.sectionTitle}
                             </h4>
                           </div>
-                          <div className="divide-y divide-slate-100">
+                          <div className="divide-y divide-indigo-100">
                             {section.rows?.map((row) => {
                               const key = `ans-${section.sectionTitle}-${row.id}`;
                               const answered = !!checkedAnswers[key];
@@ -1485,63 +1541,67 @@ export function TenderPrebiddingPage({ onNavigate }: TenderPrebiddingPageProps) 
                                 }));
 
                               return (
-                                <div
+                                <motion.div
                                   key={row.id}
-                                  className="p-4 space-y-3 bg-white hover:bg-slate-50/80 transition-colors"
+                                  whileHover={{ backgroundColor: 'rgba(99, 102, 241, 0.05)' }}
+                                  className="p-4 space-y-3 bg-white transition-colors"
                                 >
                                   {/* Question box */}
-                                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
-                                    <p className="text-[11px] font-semibold text-slate-500 uppercase mb-1">
+                                  <div className="rounded-xl border border-indigo-200 bg-indigo-50/30 px-3 py-3">
+                                    <p className="text-xs font-semibold text-indigo-600 uppercase mb-1">
                                       Question #{row.id}
                                     </p>
-                                    <p className="text-sm font-medium text-slate-900">
+                                    <p className="text-sm text-gray-900">
                                       {row.vendorQuestion}
                                     </p>
                                   </div>
                                   {/* Answer box with checkbox (clickable whole card) */}
-                                  <div
-                                    className="rounded-xl border border-sky-100 bg-white px-3 py-3 shadow-sm flex items-start gap-3 cursor-pointer hover:border-sky-300"
+                                  <motion.div
+                                    whileHover={{ scale: 1.01 }}
+                                    className="rounded-xl border border-indigo-200 bg-white px-3 py-3 shadow-md flex items-start gap-3 cursor-pointer hover:border-indigo-400"
                                     onClick={toggleAnswer}
                                   >
                                     <div className="mt-1">
                                       <input
                                         type="checkbox"
-                                        className="h-4 w-4 rounded-md border-slate-300 text-sky-600 focus:ring-sky-500"
+                                        className="h-4 w-4 rounded-md border-indigo-300 text-indigo-600 focus:ring-indigo-500"
                                         checked={answered}
                                         readOnly
                                       />
                                     </div>
                                     <div className="flex-1 space-y-1">
-                                      <p className="text-[11px] font-semibold text-sky-700 uppercase">
+                                      <p className="text-xs font-semibold text-indigo-700 uppercase">
                                         Suggested Answer
                                       </p>
-                                      <p className="text-sm text-slate-800">
+                                      <p className="text-sm text-gray-900">
                                         {row.suggestedGovernmentAnswer}
                                       </p>
                                     </div>
-                                  </div>
-                                </div>
+                                  </motion.div>
+                                </motion.div>
                               );
                             })}
                           </div>
-                        </div>
+                        </motion.div>
                       ))}
 
                       <div className="flex justify-end pt-4">
-                        <button
+                        <motion.button
                           type="button"
-                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-sky-600 text-white text-sm font-semibold shadow-md hover:bg-sky-700 hover:shadow-lg transition-all duration-150"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold shadow-md hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg transition-all duration-150"
                           onClick={handlePersistSelections}
                         >
                           Save
-                        </button>
+                        </motion.button>
                       </div>
                     </div>
                   )}
                 </div>
               )}
             </div>
-          </section>
+          </motion.section>
         </main>
       </div>
     </>

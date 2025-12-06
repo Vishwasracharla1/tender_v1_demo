@@ -55,10 +55,10 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
 
   if (evaluators.length === 0) {
     return (
-      <div className="relative rounded-2xl border border-red-200 bg-gradient-to-br from-white via-red-50/30 to-rose-50 shadow-[0_20px_45px_rgba(239,68,68,0.12)] overflow-hidden">
+      <div className="relative rounded-2xl border border-red-200 bg-white overflow-hidden w-full">
         <div className="relative px-6 py-4 border-b border-red-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center shadow-inner">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center">
               <UserX className="w-4 h-4 text-white" />
             </div>
             <div>
@@ -79,10 +79,10 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
   }
 
   return (
-    <div className="relative rounded-2xl border border-red-200 bg-gradient-to-br from-white via-red-50/30 to-rose-50 shadow-[0_20px_45px_rgba(239,68,68,0.12)] overflow-hidden h-full flex flex-col max-h-[600px]">
+    <div className="relative rounded-2xl border border-red-200 bg-white overflow-hidden h-full w-full flex flex-col max-h-[600px]">
       <div className="relative px-6 py-4 border-b border-red-200 flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center shadow-inner">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center">
             <UserX className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -90,7 +90,7 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
             <p className="text-xs text-gray-500 mt-0.5">Evaluators requiring oversight</p>
           </div>
         </div>
-        <span className="px-3 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded-lg border border-red-300 shadow-sm">
+        <span className="px-3 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded-lg border border-red-300">
           {evaluators.length} flagged
         </span>
       </div>
@@ -109,7 +109,7 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
                 relative rounded-xl border-2 p-4 transition-all duration-300
                 bg-gradient-to-br ${colors.gradient}
                 ${colors.border}
-                ${isHovered ? 'shadow-lg scale-[1.02] -translate-y-0.5' : 'shadow-md'}
+                ${isHovered ? 'scale-[1.02] -translate-y-0.5' : ''}
                 border-l-4
               `}
             >
@@ -119,7 +119,7 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
                     <h3 className="text-sm font-bold text-gray-900">
                       {evaluator.name}
                     </h3>
-                    <span className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border shadow-sm ${colors.badge}`}>
+                    <span className={`px-2.5 py-1 text-[10px] font-bold rounded-lg border ${colors.badge}`}>
                       {getBiasLabel(evaluator.biasScore)}
                     </span>
                   </div>
@@ -137,7 +137,7 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-gray-600">Bias Score:</span>
                     <div className="flex items-center gap-2 flex-1">
-                      <div className="flex-1 h-2.5 bg-gray-200 rounded-full overflow-hidden shadow-inner">
+                      <div className="flex-1 h-2.5 bg-gray-200 rounded-full overflow-hidden">
                         <div
                           className={`h-full ${colors.progress} rounded-full transition-all duration-300`}
                           style={{ width: `${evaluator.biasScore}%` }}
@@ -150,7 +150,7 @@ export function FlaggedEvaluatorsList({ evaluators }: FlaggedEvaluatorsListProps
                   </div>
                 </div>
 
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colors.iconBg} flex items-center justify-center shadow-inner flex-shrink-0`}>
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colors.iconBg} flex items-center justify-center flex-shrink-0`}>
                   <AlertTriangle className="w-5 h-5 text-white" />
                 </div>
               </div>

@@ -359,7 +359,7 @@ export const EvaluationBreakdown = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
       <div className="max-w-7xl mx-auto">
         {/* Tabs */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-6 -mt-4">
           <div className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200">
             <button
               className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-colors ${

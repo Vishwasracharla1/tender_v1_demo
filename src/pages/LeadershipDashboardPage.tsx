@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { KPIWidget } from '../components/KPIWidget';
 import { KPIDetailModal } from '../components/KPIDetailModal';
@@ -6,7 +7,7 @@ import { IntegrityHeatmap } from '../components/IntegrityHeatmap';
 import { DurationTrendline } from '../components/DurationTrendline';
 import { ComplianceLeaderboard } from '../components/ComplianceLeaderboard';
 import { LeadershipFooter } from '../components/LeadershipFooter';
-import { Activity, Clock, Target, AlertTriangle, Filter, Users, TrendingUp, Award, ShieldAlert } from 'lucide-react';
+import { Activity, Clock, Target, AlertTriangle, Filter, Users, TrendingUp, Award, ShieldAlert, Plus } from 'lucide-react';
 import { MOCK_TENDERS, VendorData } from '../data/mockTenderData';
 import { getActiveTendersData, ActiveTendersData, getAvgEvalDurationData, AvgEvalDurationData, getComplianceRateData, ComplianceRateData, getCriticalAlertsData, CriticalAlertsData, getIntegrityHeatmapData, HeatmapDataItem, getEvaluationDurationTrendData, EvaluationDurationTrendItem, getComplianceLeaderboardData, ComplianceLeaderboardItem, getVendorAnalyticsData, VendorAnalyticsData, getAvgBidValueData, AvgBidValueData, getTopPerformerData, TopPerformerData } from '../services/api';
 
@@ -744,9 +745,13 @@ export function LeadershipDashboardPage({ onNavigate }: LeadershipDashboardPageP
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-lg border border-blue-200">
-                  Executive Access
-                </span>
+                <button
+                  onClick={() => onNavigate('intake')}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-all duration-200"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add New Tender</span>
+                </button>
               </div>
             </div>
           </div>
@@ -789,90 +794,136 @@ export function LeadershipDashboardPage({ onNavigate }: LeadershipDashboardPageP
             />
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl p-6 mb-10 bg-gradient-to-br from-white via-sky-50 to-sky-100 border border-sky-100">
-            <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-sky-200 to-blue-200 opacity-50 blur-3xl pointer-events-none" />
-            <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-cyan-100 to-slate-100 opacity-60 blur-3xl pointer-events-none" />
-
-            <div className="relative flex items-center gap-2 mb-6">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white shadow-inner">
-                <Filter className="w-5 h-5 text-indigo-500" />
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 shadow-lg mb-10"
+          >
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative flex items-center mb-4"
+            >
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <Filter className="w-5 h-5 text-white" />
+                </motion.div>
+                <p className="text-xs font-bold tracking-[0.3em] text-indigo-600 uppercase">
+                  Filters
+                </p>
               </div>
-              <div>
-                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-500 uppercase">Filters</p>
-                <h2 className="text-lg font-semibold text-slate-900">Personalize the Executive View</h2>
+              <div className="flex-1 flex justify-center">
+                <h2 className="text-lg font-semibold text-black">
+                  Personalize the Executive View
+                </h2>
               </div>
-            </div>
+              <div className="w-[120px]"></div>
+            </motion.div>
 
-            <div className="relative grid grid-cols-4 gap-6">
-              <div>
-                <label className="block text-xs font-semibold text-indigo-900 mb-2 tracking-wide">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+            >
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.4 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Department
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedDepartment}
                   onChange={(e) => setSelectedDepartment(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm bg-white/90 border border-white/60 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-black"
                 >
                   {departments.map((dept) => (
                     <option key={dept} value={dept}>
                       {dept === 'all' ? 'All Departments' : dept}
                     </option>
                   ))}
-                </select>
-              </div>
+                </motion.select>
+              </motion.div>
 
-              <div>
-                <label className="block text-xs font-semibold text-indigo-900 mb-2 tracking-wide">
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Category
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm bg-white/90 border border-white/60 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-black"
                 >
                   {categories.map((cat) => (
                     <option key={cat} value={cat}>
                       {cat === 'all' ? 'All Categories' : cat}
                     </option>
                   ))}
-                </select>
-              </div>
+                </motion.select>
+              </motion.div>
 
-              <div>
-                <label className="block text-xs font-semibold text-indigo-900 mb-2 tracking-wide">
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Phase
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedPhase}
                   onChange={(e) => setSelectedPhase(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm bg-white/90 border border-white/60 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-black"
                 >
                   {phases.map((phase) => (
                     <option key={phase} value={phase}>
                       {phase === 'all' ? 'All Phases' : phase.charAt(0).toUpperCase() + phase.slice(1)}
                     </option>
                   ))}
-                </select>
-              </div>
+                </motion.select>
+              </motion.div>
 
-              <div>
-                <label className="block text-xs font-semibold text-indigo-900 mb-2 tracking-wide">
+              <motion.div
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.7 }}
+              >
+                <label className="block text-xs font-semibold text-black mb-2 tracking-wide">
                   Risk Level
                 </label>
-                <select
+                <motion.select
+                  whileHover={{ scale: 1.02 }}
+                  whileFocus={{ scale: 1.02 }}
                   value={selectedRiskLevel}
                   onChange={(e) => setSelectedRiskLevel(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm bg-white/90 border border-white/60 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all text-black"
                 >
                   {riskLevels.map((level) => (
                     <option key={level} value={level}>
                       {level === 'all' ? 'All Levels' : level.charAt(0).toUpperCase() + level.slice(1)}
                     </option>
                   ))}
-                </select>
-              </div>
-            </div>
-          </div>
+                </motion.select>
+              </motion.div>
+            </motion.div>
+          </motion.section>
 
           <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
             <h2 className="text-sm font-semibold text-gray-900 mb-6">Vendor Analytics</h2>
@@ -903,7 +954,7 @@ export function LeadershipDashboardPage({ onNavigate }: LeadershipDashboardPageP
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 mb-8">
+          <div className="mb-8">
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <h2 className="text-sm font-semibold text-gray-900 mb-4">Integrity Score Heatmap</h2>
               {isLoadingHeatmap ? (
@@ -918,29 +969,10 @@ export function LeadershipDashboardPage({ onNavigate }: LeadershipDashboardPageP
                 <IntegrityHeatmap data={filteredIntegrityData} />
               )}
             </div>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h2 className="text-sm font-semibold text-gray-900 mb-4">Evaluation Duration Trend</h2>
-              {isLoadingDurationTrend ? (
-                <div className="flex items-center justify-center h-64">
-                  <div className="text-gray-500">Loading trend data...</div>
-                </div>
-              ) : durationTrendError ? (
-                <div className="flex items-center justify-center h-64">
-                  <div className="text-red-500">Error: {durationTrendError}</div>
-                </div>
-              ) : durationData.length === 0 ? (
-                <div className="flex items-center justify-center h-64">
-                  <div className="text-gray-500">No trend data available</div>
-                </div>
-              ) : (
-                <DurationTrendline data={durationData} />
-              )}
-            </div>
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-            <h2 className="text-sm font-semibold text-gray-900 mb-4">Department Compliance Leaderboard</h2>
+          <div className="bg-white border border-gray-200 rounded-lg p-4 mb-8">
+            <h2 className="text-xs font-semibold text-gray-900 mb-3">Department Compliance Leaderboard</h2>
             {isLoadingLeaderboard ? (
               <div className="flex items-center justify-center h-64">
                 <div className="text-gray-500">Loading leaderboard data...</div>

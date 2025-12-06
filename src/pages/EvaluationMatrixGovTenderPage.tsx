@@ -410,7 +410,7 @@ export function EvaluationMatrixGovTenderPage({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="relative overflow-hidden rounded-2xl p-6 bg-white border border-indigo-200/50 shadow-lg"
+            className="relative overflow-hidden rounded-2xl p-4 bg-white border border-indigo-200/50 shadow-lg"
           >
             <div className="absolute -right-16 -top-16 w-56 h-56 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 blur-3xl pointer-events-none" />
             <div className="absolute -left-20 bottom-0 w-40 h-40 bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl pointer-events-none" />
@@ -419,36 +419,39 @@ export function EvaluationMatrixGovTenderPage({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="relative flex items-center gap-2 mb-6"
+              className="relative flex items-center mb-4"
             >
-              <motion.div 
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
-              >
-                <Filter className="w-5 h-5 text-white" />
-              </motion.div>
-              <div>
-                <p className="text-xs font-bold tracking-[0.3em] text-indigo-600 uppercase">
+              <div className="flex items-center gap-2">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"
+                >
+                  <Filter className="w-5 h-5 text-white" />
+                </motion.div>
+                <p className="text-xs font-semibold tracking-[0.3em] text-indigo-600 uppercase">
                   Filters
                 </p>
-                <h2 className="text-lg font-bold text-black">
+              </div>
+              <div className="flex-1 flex justify-center">
+                <h2 className="text-lg font-semibold text-gray-900">
                   Select Department and Tender
                 </h2>
               </div>
+              <div className="w-[120px]"></div>
             </motion.div>
 
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
-              className="relative grid grid-cols-1 md:grid-cols-2 gap-6"
+              className="relative grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <motion.div
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                <label className="block text-xs font-bold text-black mb-2 tracking-wide">
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Department
                 </label>
                 <motion.select
@@ -463,7 +466,7 @@ export function EvaluationMatrixGovTenderPage({
                     setError(null); // Clear any errors
                   }}
                   disabled={isLoadingDepartments}
-                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   {isLoadingDepartments ? (
                     <option>Loading departments...</option>
@@ -484,7 +487,7 @@ export function EvaluationMatrixGovTenderPage({
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.5 }}
               >
-                <label className="block text-xs font-bold text-black mb-2 tracking-wide">
+                <label className="block text-xs font-semibold text-gray-900 mb-2 tracking-wide">
                   Tender
                 </label>
                 <motion.select
@@ -497,7 +500,7 @@ export function EvaluationMatrixGovTenderPage({
                     setData(null); // Clear data when tender changes
                   }}
                   disabled={isLoadingTenders || !selectedDepartment || tenders.length === 0}
-                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-black"
+                  className="w-full px-4 py-2.5 text-sm font-medium bg-white border border-indigo-200 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-gray-900"
                 >
                   {isLoadingTenders ? (
                     <option>Loading tenders...</option>
@@ -522,7 +525,7 @@ export function EvaluationMatrixGovTenderPage({
                 animate={{ opacity: 1, scale: 1 }}
                 className="relative mt-4 p-3 bg-red-50 border border-red-200 rounded-lg shadow-md"
               >
-                <p className="text-sm font-semibold text-red-900">{error}</p>
+                <p className="text-sm text-red-900">{error}</p>
               </motion.div>
             )}
           </motion.section>
@@ -541,7 +544,7 @@ export function EvaluationMatrixGovTenderPage({
                 >
                   <Loader2 className="w-8 h-8 text-indigo-600 mx-auto mb-3" />
                 </motion.div>
-                <p className="text-sm font-semibold text-black">Loading evaluation data...</p>
+                <p className="text-sm text-gray-900">Loading evaluation data...</p>
               </div>
             </motion.div>
           )}
@@ -560,7 +563,7 @@ export function EvaluationMatrixGovTenderPage({
                 >
                   <AlertTriangle className="w-12 h-12 text-amber-500 mx-auto mb-3" />
                 </motion.div>
-                <p className="text-sm font-semibold text-black">No evaluation data found for the selected department and tender.</p>
+                <p className="text-sm text-gray-900">No evaluation data found for the selected department and tender.</p>
               </div>
             </motion.div>
           )}
@@ -587,15 +590,15 @@ export function EvaluationMatrixGovTenderPage({
                   >
                     <div className="absolute -right-14 -top-10 w-40 h-40 bg-gradient-to-br from-indigo-200 to-purple-200 opacity-30 rounded-full blur-3xl" />
                     <div className="relative space-y-2">
-                      <p className="text-xs font-bold tracking-[0.35em] text-indigo-600 uppercase">
+                      <p className="text-xs font-semibold tracking-[0.35em] text-indigo-600 uppercase">
                         Tender Overview
                       </p>
-                      <h2 className="text-lg font-bold text-black">
+                      <h2 className="text-lg font-semibold text-gray-900">
                         {data.tenderMeta?.tenderTitle || selectedTender?.tenderName || 'N/A'}
                       </h2>
-                      <p className="text-sm text-black/80 font-medium">
+                      <p className="text-sm text-gray-600">
                         {data.tenderMeta?.sourceFileName || 'N/A'} •{' '}
-                        <span className="font-bold">
+                        <span className="font-medium">
                           Version {data.tenderMeta?.documentVersion || 'N/A'}
                         </span>{' '}
                         • Currency: {data.tenderMeta?.currency || 'N/A'}
@@ -622,16 +625,16 @@ export function EvaluationMatrixGovTenderPage({
                         >
                           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         </motion.div>
-                        <p className="text-xs font-bold text-black uppercase tracking-wide">
+                        <p className="text-xs font-medium text-gray-900 uppercase tracking-wide">
                           Completeness
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-black">
+                      <span className="text-xs font-medium text-gray-900">
                         {data.completenessCheck?.overallStatus || 'N/A'} •{' '}
                         {data.completenessCheck?.score ?? 0}/100
                       </span>
                     </div>
-                    <p className="text-xs text-black/80 font-medium">
+                    <p className="text-xs text-gray-600">
                       {data.completenessCheck?.remarks || 'No remarks available.'}
                     </p>
                   </motion.div>
@@ -662,15 +665,15 @@ export function EvaluationMatrixGovTenderPage({
                         >
                           <Target className="w-4 h-4 text-indigo-600" />
                         </motion.div>
-                        <p className="text-sm font-bold text-black capitalize">
+                        <p className="text-sm font-medium text-gray-900 capitalize">
                           {key.replace(/([A-Z])/g, ' $1').trim()}
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-black">
+                      <span className="text-xs font-medium text-gray-900">
                         Score: {block.score ?? 0} • {block.verdict || 'N/A'}
                       </span>
                     </div>
-                    <p className="text-xs text-black/80 font-medium">{block.summary || 'No summary available.'}</p>
+                    <p className="text-xs text-gray-600">{block.summary || 'No summary available.'}</p>
                     {block.strengths && block.strengths.length > 0 && (
                       <motion.div 
                         initial={{ opacity: 0 }}
@@ -678,10 +681,10 @@ export function EvaluationMatrixGovTenderPage({
                         transition={{ delay: 0.6 + index * 0.1 }}
                         className="mt-2 p-2 rounded-lg bg-emerald-50 border-2 border-emerald-200"
                       >
-                        <p className="text-[11px] font-bold text-emerald-900 uppercase mb-1">
+                        <p className="text-xs font-medium text-emerald-900 uppercase mb-1">
                           Strengths
                         </p>
-                        <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1">
                           {block.strengths.map((s: string, idx: number) => (
                             <li key={idx}>{s}</li>
                           ))}
@@ -695,10 +698,10 @@ export function EvaluationMatrixGovTenderPage({
                         transition={{ delay: 0.7 + index * 0.1 }}
                         className="mt-2 p-2 rounded-lg bg-amber-50 border-2 border-amber-200"
                       >
-                        <p className="text-[11px] font-bold text-amber-900 uppercase mb-1">
+                        <p className="text-xs font-medium text-amber-900 uppercase mb-1">
                           Gaps
                         </p>
-                        <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1">
                           {block.gaps.map((g: string, idx: number) => (
                             <li key={idx}>{g}</li>
                           ))}
@@ -712,10 +715,10 @@ export function EvaluationMatrixGovTenderPage({
                         transition={{ delay: 0.8 + index * 0.1 }}
                         className="mt-2 p-2 rounded-lg bg-red-50 border-2 border-red-200"
                       >
-                        <p className="text-[11px] font-bold text-red-900 uppercase mb-1">
+                        <p className="text-xs font-medium text-red-900 uppercase mb-1">
                           Key Risks
                         </p>
-                        <ul className="list-disc list-inside text-xs text-black space-y-1 font-medium">
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1">
                           {block.keyRisks.map((r: string, idx: number) => (
                             <li key={idx}>{r}</li>
                           ))}
@@ -745,7 +748,7 @@ export function EvaluationMatrixGovTenderPage({
                     >
                       <ListTree className="w-4 h-4 text-indigo-600" />
                     </motion.div>
-                    <h3 className="text-sm font-bold text-black">
+                    <h3 className="text-sm font-medium text-gray-900">
                       Evaluation Matrix – Categories
                     </h3>
                   </motion.div>
@@ -765,11 +768,11 @@ export function EvaluationMatrixGovTenderPage({
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div>
-                              <p className="text-xs font-bold text-black">
+                              <p className="text-xs font-medium text-gray-900">
                                 {categoryName}
                               </p>
                               {categoryDesc && (
-                                <p className="text-xs text-black/70 mt-1 font-medium">
+                                <p className="text-xs text-gray-600 mt-1">
                                   {categoryDesc}
                                 </p>
                               )}
@@ -787,11 +790,11 @@ export function EvaluationMatrixGovTenderPage({
                                     whileHover={{ scale: 1.02 }}
                                     className="rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-2 shadow-sm"
                                   >
-                                    <p className="text-xs font-bold text-black">
+                                    <p className="text-xs font-medium text-gray-900">
                                       {subName}
                                     </p>
                                     {subDesc && (
-                                      <p className="text-xs text-black/70 mt-0.5 font-medium">
+                                      <p className="text-xs text-gray-600 mt-0.5">
                                         {subDesc}
                                       </p>
                                     )}
@@ -830,7 +833,7 @@ export function EvaluationMatrixGovTenderPage({
                       >
                         <FileText className="w-4 h-4 text-indigo-600" />
                       </motion.div>
-                      <h3 className="text-sm font-bold text-black">
+                      <h3 className="text-sm font-medium text-gray-900">
                         Document Structure
                       </h3>
                     </motion.div>
@@ -845,16 +848,16 @@ export function EvaluationMatrixGovTenderPage({
                           className="rounded-xl border-2 border-indigo-200 bg-white px-3 py-3 shadow-md"
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <p className="text-xs font-bold text-black uppercase">
+                            <p className="text-xs font-medium text-gray-900 uppercase">
                               {s.sectionId || 'N/A'} • {s.title || 'N/A'}
                             </p>
                             {s.pageRange && (
-                              <span className="text-[11px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-bold">
+                              <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-medium">
                                 Pages {s.pageRange[0]}–{s.pageRange[1]}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-black/80 font-medium">
+                          <p className="text-xs text-gray-600">
                             {s.summary || 'No summary available.'}
                           </p>
                         </motion.div>
@@ -876,7 +879,7 @@ export function EvaluationMatrixGovTenderPage({
                           >
                             <AlertTriangle className="w-4 h-4 text-amber-600" />
                           </motion.div>
-                          <span className="text-xs font-bold text-black uppercase">
+                          <span className="text-xs font-medium text-gray-900 uppercase">
                             Missing Key Sections
                           </span>
                         </div>
@@ -888,7 +891,7 @@ export function EvaluationMatrixGovTenderPage({
                               animate={{ opacity: 1, scale: 1 }}
                               transition={{ delay: idx * 0.1 }}
                               whileHover={{ scale: 1.1 }}
-                              className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-white text-black border-2 border-amber-300 shadow-md"
+                              className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-white text-gray-900 border-2 border-amber-300 shadow-md"
                             >
                               {m}
                             </motion.span>
@@ -922,7 +925,7 @@ export function EvaluationMatrixGovTenderPage({
                       >
                         <ShieldAlert className="w-4 h-4 text-amber-600" />
                       </motion.div>
-                      <h3 className="text-sm font-bold text-black">
+                      <h3 className="text-sm font-medium text-gray-900">
                         Risk Assessment – {data.riskAssessment.overallRiskLevel || 'N/A'}
                       </h3>
                     </motion.div>
@@ -938,11 +941,11 @@ export function EvaluationMatrixGovTenderPage({
                               whileHover={{ scale: 1.02, x: 5 }}
                               className="rounded-xl border-2 border-amber-200 bg-amber-50 px-3 py-2 shadow-md"
                             >
-                              <p className="text-xs font-bold text-black">
+                              <p className="text-xs font-medium text-gray-900">
                                 {name.replace(/([A-Z])/g, ' $1').trim()} – {dim.level || 'N/A'}
                               </p>
                               {dim.reasons && dim.reasons.length > 0 && (
-                                <ul className="list-disc list-inside text-xs text-black mt-1 space-y-1 font-medium">
+                                <ul className="list-disc list-inside text-xs text-gray-900 mt-1 space-y-1">
                                   {dim.reasons.map((r: string, idx: number) => (
                                     <li key={idx}>{r}</li>
                                   ))}
@@ -970,7 +973,7 @@ export function EvaluationMatrixGovTenderPage({
                         >
                           <AlertTriangle className="w-4 h-4 text-orange-500" />
                         </motion.div>
-                        <h3 className="text-sm font-bold text-black">
+                        <h3 className="text-sm font-medium text-gray-900">
                           Issues &amp; Clarifications
                         </h3>
                       </motion.div>
@@ -985,10 +988,10 @@ export function EvaluationMatrixGovTenderPage({
                               whileHover={{ scale: 1.02, x: -5 }}
                               className="rounded-xl border-2 border-orange-200 bg-orange-50 px-3 py-2 shadow-md"
                             >
-                              <p className="text-[11px] font-bold text-black uppercase">
+                              <p className="text-xs font-medium text-gray-900 uppercase">
                                 {q.id || 'N/A'} • {q.category || 'N/A'}
                               </p>
-                              <p className="text-sm text-black font-medium">{q.question || 'No question available.'}</p>
+                              <p className="text-sm text-gray-900">{q.question || 'No question available.'}</p>
                             </motion.div>
                           )
                         )}
@@ -1021,11 +1024,11 @@ export function EvaluationMatrixGovTenderPage({
                       >
                         <Target className="w-4 h-4 text-indigo-600" />
                       </motion.div>
-                      <h3 className="text-sm font-bold text-black">
+                      <h3 className="text-sm font-medium text-gray-900">
                         Overall Recommendation
                       </h3>
                     </motion.div>
-                    <p className="text-sm text-black font-medium">
+                    <p className="text-sm text-gray-900">
                       {data.overallRecommendation.narrativeSummary || 'No summary available.'}
                     </p>
                   </motion.div>
@@ -1045,10 +1048,10 @@ export function EvaluationMatrixGovTenderPage({
                           whileHover={{ scale: 1.05, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
                           className="rounded-2xl border-2 border-emerald-300 bg-white p-4 shadow-lg"
                         >
-                          <p className="text-xs font-bold text-emerald-900 uppercase mb-3">
+                          <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
                             Strengths
                           </p>
-                          <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                          <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5">
                             {data.overallRecommendation.keyStrengths.map((s: string, idx: number) => (
                               <li key={idx}>{s}</li>
                             ))}
@@ -1065,10 +1068,10 @@ export function EvaluationMatrixGovTenderPage({
                           whileHover={{ scale: 1.05, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
                           className="rounded-2xl border-2 border-amber-300 bg-white p-4 shadow-lg"
                         >
-                          <p className="text-xs font-bold text-amber-900 uppercase mb-3">
+                          <p className="text-xs font-medium text-amber-900 uppercase mb-3">
                             Concerns
                           </p>
-                          <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                          <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5">
                             {data.overallRecommendation.keyConcerns.map((c: string, idx: number) => (
                               <li key={idx}>{c}</li>
                             ))}
@@ -1085,10 +1088,10 @@ export function EvaluationMatrixGovTenderPage({
                           whileHover={{ scale: 1.05, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
                           className="rounded-2xl border-2 border-indigo-300 bg-white p-4 shadow-lg"
                         >
-                          <p className="text-xs font-bold text-indigo-900 uppercase mb-3">
+                          <p className="text-xs font-medium text-indigo-900 uppercase mb-3">
                             Recommended Actions
                           </p>
-                          <ul className="list-disc list-inside text-xs text-black space-y-1.5 font-medium">
+                          <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5">
                             {data.overallRecommendation.recommendedActionsBeforeBidding.map(
                               (a: string, idx: number) => (
                                 <li key={idx}>{a}</li>

@@ -495,9 +495,9 @@ const RFPAddendumViewer = () => {
       },
       {
         icon: <Users className="w-6 h-6" />,
-        color: 'from-sky-500 to-blue-600',
-        bgColor: 'bg-sky-50',
-        borderColor: 'border-sky-200',
+        color: 'from-purple-500 to-purple-600',
+        bgColor: 'bg-purple-50',
+        borderColor: 'border-purple-200',
       },
       {
         icon: <TrendingUp className="w-6 h-6" />,
@@ -620,39 +620,9 @@ const RFPAddendumViewer = () => {
   return (
     <div className="min-h-screen bg-gray-50 relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto p-6">
-        {/* Hero Header */}
+        {/* Simple Header */}
         <div className="mb-6">
-          <div className="bg-gradient-to-r from-sky-500 to-blue-600 rounded-xl shadow-lg p-6">
-            <div className="flex items-center justify-between flex-wrap gap-4">
-              <div className="flex items-center gap-4">
-                <div className="bg-white p-3 rounded-lg shadow-md">
-                  <FileText className="w-6 h-6 text-sky-600" />
-                </div>
-                <div className="text-white">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h1 className="text-xl font-semibold tracking-tight">RFP ADDENDUM</h1>
-                    <span className="bg-white text-sky-600 px-2 py-0.5 rounded-full text-xs font-semibold">NO. 1</span>
-                  </div>
-                  <p className="text-sm text-blue-50 font-medium mb-1">
-                    Corporate Performance Management System
-                  </p>
-                </div>
-              </div>
-              <div className="bg-amber-400 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm shadow-md transform hover:scale-105 transition-transform">
-                OFFICIAL DOCUMENT
-              </div>
-            </div>
-            
-            <div className="mt-4 bg-white bg-opacity-90 backdrop-blur-sm border border-white border-opacity-50 rounded-lg p-3">
-              <div className="flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-gray-900 font-semibold text-sm mb-0.5">⚠️ Effectivity Clause</p>
-                  <p className="text-gray-700 text-xs">This addendum forms an integral part of the RFP and must be acknowledged by all bidders.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h1 className="text-2xl font-bold text-gray-900">Evaluation Recommendation</h1>
         </div>
 
         {/* Company Selection Dropdown */}
@@ -668,7 +638,7 @@ const RFPAddendumViewer = () => {
                   setSelectedCompany(e.target.value);
                 }}
                 disabled={isLoadingInstances}
-                className="w-full px-4 py-2.5 text-sm border-2 border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 shadow-sm transition-all duration-200 hover:border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-4 py-2.5 text-sm border-2 border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 shadow-sm transition-all duration-200 hover:border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <option value="">
                   {isLoadingInstances ? 'Loading...' : 'Select Company'}
@@ -688,7 +658,7 @@ const RFPAddendumViewer = () => {
               <button
                 onClick={handleSubmit}
                 disabled={!selectedCompany || isLoadingInstances || isSubmitting}
-                className="px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-xl hover:from-sky-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md"
+                className="px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl hover:from-purple-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md"
               >
                 {isSubmitting ? 'Submitting...' : 'Submit'}
               </button>
@@ -698,11 +668,11 @@ const RFPAddendumViewer = () => {
 
         {/* Modern Tab Navigation */}
         <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden mb-6">
-          <div className="flex bg-gradient-to-r from-gray-50 to-sky-50">
+          <div className="flex bg-gradient-to-r from-gray-50 to-purple-50">
             <button
               onClick={() => setActiveTab('scopeGap')}
               className={`flex-1 px-4 py-3 font-semibold text-sm transition-all relative ${
-                activeTab === 'scopeGap' ? 'text-sky-600' : 'text-gray-500 hover:text-gray-700'
+                activeTab === 'scopeGap' ? 'text-purple-600' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
@@ -710,13 +680,13 @@ const RFPAddendumViewer = () => {
                 Scope Gap Analysis
               </span>
               {activeTab === 'scopeGap' && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-sky-500 to-blue-600"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-purple-600"></div>
               )}
             </button>
             <button
               onClick={() => setActiveTab('amendments')}
               className={`flex-1 px-4 py-3 font-semibold text-sm transition-all relative ${
-                activeTab === 'amendments' ? 'text-sky-600' : 'text-gray-500 hover:text-gray-700'
+                activeTab === 'amendments' ? 'text-purple-600' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
@@ -724,13 +694,13 @@ const RFPAddendumViewer = () => {
                 Official Response
               </span>
               {activeTab === 'amendments' && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-sky-500 to-blue-600"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-purple-600"></div>
               )}
             </button>
             <button
               onClick={() => setActiveTab('govQueries')}
               className={`flex-1 px-4 py-3 font-semibold text-sm transition-all relative ${
-                activeTab === 'govQueries' ? 'text-sky-600' : 'text-gray-500 hover:text-gray-700'
+                activeTab === 'govQueries' ? 'text-purple-600' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
@@ -738,7 +708,7 @@ const RFPAddendumViewer = () => {
                 Government Queries
               </span>
               {activeTab === 'govQueries' && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-sky-500 to-blue-600"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-purple-600"></div>
               )}
             </button>
           </div>
@@ -748,7 +718,7 @@ const RFPAddendumViewer = () => {
             {activeTab === 'scopeGap' && (
               !hasResults ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center text-gray-500">
-                  <Search className="w-8 h-8 text-sky-500 mb-3" />
+                  <Search className="w-8 h-8 text-purple-500 mb-3" />
                   <p className="text-sm font-semibold text-gray-700">
                     Select a company and click Submit to generate scope gap recommendations.
                   </p>
@@ -787,8 +757,8 @@ const RFPAddendumViewer = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.1, duration: 0.4 }}
                       whileHover={{
-                        borderColor: '#3b82f6',
-                        boxShadow: '0 20px 40px rgba(59, 130, 246, 0.15)',
+                        borderColor: '#9333ea',
+                        boxShadow: '0 20px 40px rgba(147, 51, 234, 0.15)',
                       }}
                       onClick={() => setExpandedGap(expandedGap === gap.id ? null : gap.id)}
                     >
@@ -797,7 +767,7 @@ const RFPAddendumViewer = () => {
                       />
                       <motion.div
                         className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-0"
-                        style={{ background: `linear-gradient(to right, ${gap.color.includes('indigo') ? '#6366f1' : gap.color.includes('sky') ? '#0ea5e9' : gap.color.includes('emerald') ? '#10b981' : gap.color.includes('amber') ? '#f59e0b' : gap.color.includes('rose') ? '#f43f5e' : '#8b5cf6'})` }}
+                        style={{ background: `linear-gradient(to right, ${gap.color.includes('indigo') ? '#6366f1' : gap.color.includes('purple') ? '#a855f7' : gap.color.includes('emerald') ? '#10b981' : gap.color.includes('amber') ? '#f59e0b' : gap.color.includes('rose') ? '#f43f5e' : '#8b5cf6'})` }}
                         whileHover={{ opacity: 1, scaleX: 1 }}
                         initial={{ opacity: 0, scaleX: 0 }}
                         transition={{ duration: 0.3 }}
@@ -826,7 +796,7 @@ const RFPAddendumViewer = () => {
                             animate={{ rotate: expandedGap === gap.id ? 90 : 0 }}
                             transition={{ duration: 0.3, ease: "easeInOut" }}
                           >
-                            <ArrowRight className="w-6 h-6 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                            <ArrowRight className="w-6 h-6 text-gray-400 group-hover:text-purple-600 transition-colors" />
                           </motion.div>
                         </div>
                         
@@ -848,14 +818,14 @@ const RFPAddendumViewer = () => {
                             >
                               <motion.div 
                                 className={`${gap.bgColor} border-2 ${gap.borderColor} p-4 rounded-xl transition-all duration-300`}
-                                whileHover={{ borderColor: '#3b82f6' }}
+                                whileHover={{ borderColor: '#9333ea' }}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.2 }}
                               >
                                 <div className="flex items-center gap-2 mb-3">
                                   <div 
-                                    className="w-2 h-2 bg-blue-500 rounded-full"
+                                    className="w-2 h-2 bg-purple-500 rounded-full"
                                   />
                                   <p className="font-bold text-gray-900 text-xs uppercase tracking-wide">Observation</p>
                                 </div>
@@ -911,7 +881,7 @@ const RFPAddendumViewer = () => {
             {activeTab === 'amendments' && (
               !hasResults ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center text-gray-500">
-                  <FileDown className="w-8 h-8 text-sky-500 mb-3" />
+                  <FileDown className="w-8 h-8 text-purple-500 mb-3" />
                   <p className="text-sm font-semibold text-gray-700">
                     Select a company and click Submit to view the official response draft.
                   </p>
@@ -932,7 +902,7 @@ const RFPAddendumViewer = () => {
                     transition={{ duration: 0.4 }}
                   >
                     <motion.div 
-                      className="bg-gradient-to-r from-sky-500 to-blue-600 p-3 rounded-xl shadow-lg"
+                      className="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-xl shadow-lg"
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       <FileDown className="w-6 h-6 text-white" />
@@ -952,12 +922,12 @@ const RFPAddendumViewer = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.1, duration: 0.4 }}
                         whileHover={{
-                          borderColor: '#3b82f6',
-                          boxShadow: '0 20px 40px rgba(59, 130, 246, 0.15)',
+                          borderColor: '#9333ea',
+                          boxShadow: '0 20px 40px rgba(147, 51, 234, 0.15)',
                         }}
                       >
                         <motion.div
-                          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-sky-500 to-blue-400 opacity-0"
+                          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 via-purple-400 to-purple-300 opacity-0"
                           whileHover={{ opacity: 1, scaleX: 1 }}
                           initial={{ opacity: 0, scaleX: 0 }}
                           transition={{ duration: 0.3 }}
@@ -965,7 +935,7 @@ const RFPAddendumViewer = () => {
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center gap-3">
                             <div 
-                              className="bg-gradient-to-br from-blue-500 to-sky-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-lg"
+                              className="bg-gradient-to-br from-purple-500 to-purple-600 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-lg"
                             >
                               §{amendment.clause}
                             </div>
@@ -997,10 +967,10 @@ const RFPAddendumViewer = () => {
                         </div>
                         
                         <motion.div 
-                          className="bg-gradient-to-r from-blue-50 to-sky-50 rounded-xl p-4 border-2 border-blue-200 transition-all duration-300"
-                          whileHover={{ borderColor: '#3b82f6' }}
+                          className="bg-gradient-to-r from-purple-50 to-purple-100 rounded-xl p-4 border-2 border-purple-200 transition-all duration-300"
+                          whileHover={{ borderColor: '#9333ea' }}
                         >
-                          <p className="text-xs font-bold text-blue-700 uppercase mb-2 tracking-wide">Reason for Change</p>
+                          <p className="text-xs font-bold text-purple-700 uppercase mb-2 tracking-wide">Reason for Change</p>
                           <p className="text-gray-800 text-sm font-normal leading-relaxed">{amendment.reason}</p>
                         </motion.div>
                       </motion.div>
@@ -1017,7 +987,7 @@ const RFPAddendumViewer = () => {
                     transition={{ duration: 0.4, delay: 0.2 }}
                   > 
                     <motion.div 
-                      className="bg-gradient-to-r from-blue-500 to-sky-600 p-3 rounded-xl shadow-lg"
+                      className="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-xl shadow-lg"
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       <Search className="w-6 h-6 text-white" />
@@ -1038,25 +1008,25 @@ const RFPAddendumViewer = () => {
                         transition={{ delay: idx * 0.1, duration: 0.4 }}
                         whileHover={{
                           scale: 1.02,
-                          borderColor: '#3b82f6',
-                          boxShadow: '0 20px 40px rgba(59, 130, 246, 0.15)',
+                          borderColor: '#9333ea',
+                          boxShadow: '0 20px 40px rgba(147, 51, 234, 0.15)',
                         }}
                       >
                         <motion.div
-                          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-sky-500 to-blue-400 opacity-0"
+                          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 via-purple-400 to-purple-300 opacity-0"
                           whileHover={{ opacity: 1, scaleX: 1 }}
                           initial={{ opacity: 0, scaleX: 0 }}
                           transition={{ duration: 0.3 }}
                         />
                         <div className="flex items-start gap-4">
                           <div 
-                            className="bg-gradient-to-br from-blue-500 to-sky-600 text-white rounded-xl w-12 h-12 flex items-center justify-center font-bold text-base shadow-lg flex-shrink-0"
+                            className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl w-12 h-12 flex items-center justify-center font-bold text-base shadow-lg flex-shrink-0"
                           >
                             {query.no}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-3">
-                              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">Vendor Query</span>
+                              <span className="text-xs font-bold text-purple-600 uppercase tracking-wider">Vendor Query</span>
                               <span 
                                 className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold border-2 border-green-300"
                               >
@@ -1065,7 +1035,7 @@ const RFPAddendumViewer = () => {
                             </div>
                             <p className="text-gray-900 font-bold text-base mb-2 leading-relaxed">{query.query}</p>
                             <span 
-                              className="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold mb-4 border border-blue-200"
+                              className="inline-block bg-purple-100 text-purple-700 px-3 py-1 rounded-lg text-xs font-bold mb-4 border border-purple-200"
                             >
                               Reference: §{query.ref}
                             </span>
@@ -1106,8 +1076,8 @@ const RFPAddendumViewer = () => {
                     transition={{ delay: 0.3, duration: 0.4 }}
                     whileHover={{
                       scale: 1.02,
-                      borderColor: '#3b82f6',
-                      boxShadow: '0 20px 40px rgba(59, 130, 246, 0.15)',
+                      borderColor: '#9333ea',
+                      boxShadow: '0 20px 40px rgba(147, 51, 234, 0.15)',
                     }}
                   >
                     <motion.div
@@ -1150,19 +1120,19 @@ const RFPAddendumViewer = () => {
                     transition={{ delay: 0.4, duration: 0.4 }}
                     whileHover={{
                       scale: 1.02,
-                      borderColor: '#3b82f6',
-                      boxShadow: '0 20px 40px rgba(59, 130, 246, 0.15)',
+                      borderColor: '#9333ea',
+                      boxShadow: '0 20px 40px rgba(147, 51, 234, 0.15)',
                     }}
                   >
                     <motion.div
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-400 opacity-0"
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 via-purple-400 to-purple-300 opacity-0"
                       whileHover={{ opacity: 1, scaleX: 1 }}
                       initial={{ opacity: 0, scaleX: 0 }}
                       transition={{ duration: 0.3 }}
                     />
                     <div className="flex items-center gap-3 mb-4">
                       <motion.div 
-                        className="bg-gradient-to-r from-blue-500 to-cyan-500 p-2 rounded-xl shadow-lg"
+                        className="bg-gradient-to-r from-purple-500 to-purple-600 p-2 rounded-xl shadow-lg"
                         transition={{ type: "spring", stiffness: 300 }}
                       >
                         <FileText className="w-5 h-5 text-white" />
@@ -1173,14 +1143,14 @@ const RFPAddendumViewer = () => {
                       {annexures.map((item, index) => (
                         <motion.li 
                           key={index} 
-                          className="flex items-center gap-3 bg-blue-50 rounded-xl p-3 border-2 border-blue-200 transition-all duration-300"
+                          className="flex items-center gap-3 bg-purple-50 rounded-xl p-3 border-2 border-purple-200 transition-all duration-300"
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.5 + index * 0.1, duration: 0.3 }}
                           whileHover={{ 
                             x: 5, 
-                            borderColor: '#3b82f6',
-                            backgroundColor: '#dbeafe'
+                            borderColor: '#9333ea',
+                            backgroundColor: '#f3e8ff'
                           }}
                         >
                           <motion.div
@@ -1203,7 +1173,7 @@ const RFPAddendumViewer = () => {
             {activeTab === 'govQueries' && (
               !hasResults || !govQueriesData ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center text-gray-500">
-                  <FileText className="w-8 h-8 text-sky-500 mb-3" />
+                  <FileText className="w-8 h-8 text-purple-500 mb-3" />
                   <p className="text-sm font-semibold text-gray-700">
                     Select a company and click Submit to see government queries and responses.
                   </p>
@@ -1217,20 +1187,8 @@ const RFPAddendumViewer = () => {
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="bg-gradient-to-r from-sky-50 to-blue-50 rounded-xl shadow-md p-4 border border-sky-200">
-          <div className="flex items-start gap-3">
-            <div className="bg-sky-500 p-2 rounded-lg">
-              <Shield className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-gray-900 mb-1">Important Notice</h3>
-              <p className="text-sm text-gray-700 leading-relaxed">
-                This addendum is intended to clarify the scope and expectations outlined in the original RFP and to ensure that all bidders have a clear understanding of the requirements. Please ensure that your proposals reflect these clarifications.
-              </p>
-            </div>
-          </div>
-        </div>
+       
+     
       </div>
     </div>
   );
