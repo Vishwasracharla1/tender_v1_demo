@@ -1,29 +1,28 @@
-import { FileText, BarChart3, TrendingUp, ShieldAlert, FileEdit, Award, LayoutDashboard, Activity, Plug, Menu, X, ClipboardList, FileSearch, LogOut, Settings, Building2, MessagesSquare } from 'lucide-react';
+import { FileText, BarChart3, TrendingUp, ShieldAlert, FileEdit, Award, LayoutDashboard, Activity, Plug, Menu, X, ClipboardList, FileSearch, Settings, Building2, MessagesSquare } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
 
 interface SidebarProps {
   currentPage:
-    | 'intake'
-    | 'evaluation'
-    | 'benchmark'
-    | 'integrity'
-    | 'justification'
-    | 'award'
-    | 'leadership'
-    | 'monitoring'
-    | 'integration'
-    | 'tender-article'
-    | 'tender-overview'
-    | 'tender-prebidding'
-    | 'evaluation-breakdown'
-    | 'evaluation-recommendation'
-    | 'evaluation-gov-tender'
-    | 'evaluation-matrix-vendor'
-    | 'admin'
-    | 'vendor-intake'
-    | 'justification-composer-v1';
+  | 'intake'
+  | 'evaluation'
+  | 'benchmark'
+  | 'integrity'
+  | 'justification'
+  | 'award'
+  | 'leadership'
+  | 'monitoring'
+  | 'integration'
+  | 'tender-article'
+  | 'tender-overview'
+  | 'tender-prebidding'
+  | 'evaluation-breakdown'
+  | 'evaluation-recommendation'
+  | 'evaluation-gov-tender'
+  | 'evaluation-matrix-vendor'
+  | 'admin'
+  | 'vendor-intake'
+  | 'justification-composer-v1';
   onNavigate: (
     page:
       | 'intake'
@@ -53,7 +52,6 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
   const [expandedItems, setExpandedItems] = useState<string[]>(['evaluation']);
   const location = useLocation();
   const navigate = useNavigate();
-  const { logout, user, canReadPage } = useAuthStore();
 
   // Map page IDs to page names for permission checking
   const pageIdToPageName: Record<string, string> = {
@@ -120,7 +118,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
   }, [isOpen]);
 
   const menuItems = [
- 
+
     {
       id: 'leadership' as const,
       label: 'Leadership Dashboard',
@@ -208,8 +206,8 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
       description: 'Procurement Dashboard',
       path: '/tender-article',
     },
-   
-    
+
+
     {
       id: 'benchmark' as const,
       label: 'Benchmark Dashboard',
@@ -217,7 +215,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
       description: 'Market Analysis',
       path: '/benchmark',
     },
- 
+
     // {
     //   id: 'justification' as const,
     //   label: 'Justification Composer',
@@ -225,7 +223,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
     //   description: 'Report Writing',
     //   path: '/justification',
     // },
-    
+
     {
       id: 'award' as const,
       label: 'Award Simulation',
@@ -256,40 +254,8 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
     },
   ];
 
-  // Filter menu items based on user permissions
-  const filteredMenuItems = menuItems.filter((item) => {
-    const pageName = pageIdToPageName[item.id];
-    if (!pageName) return true; // Show items without page name mapping
-    
-    // Admin Panel is accessible to all authenticated users
-    if (item.id === 'admin') {
-      return true;
-    }
-    
-    // Check if user has read access to this page
-    return canReadPage(pageName);
-  }).map((item) => {
-    // Also filter submenu items
-    if (item.subMenu) {
-      const filteredSubMenu = item.subMenu.filter((subItem) => {
-        const subPageName = pageIdToPageName[subItem.id];
-        if (!subPageName) return true;
-        return canReadPage(subPageName);
-      });
-      
-      return {
-        ...item,
-        subMenu: filteredSubMenu.length > 0 ? filteredSubMenu : undefined,
-      };
-    }
-    return item;
-  }).filter((item) => {
-    // Remove parent items if all submenu items are filtered out
-    if (item.subMenu && item.subMenu.length === 0) {
-      return false;
-    }
-    return true;
-  });
+  // Show all menu items to everyone (no permission filtering)
+  const filteredMenuItems = menuItems;
 
   const handleNavigation = (pageId: string, path: string) => {
     navigate(path);
@@ -335,14 +301,13 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
 
               return (
                 <div key={item.id}>
-                  <div 
+                  <div
                     className={`
                       group flex w-full items-start gap-3 p-3 rounded-xl border
                       transition-all duration-300 transform relative
-                      ${
-                        isDisabled
-                          ? 'bg-gray-100/60 text-gray-400 border-gray-200 cursor-not-allowed'
-                          : isActive && activePageId === item.id
+                      ${isDisabled
+                        ? 'bg-gray-100/60 text-gray-400 border-gray-200 cursor-not-allowed'
+                        : isActive && activePageId === item.id
                           ? 'bg-white text-slate-900 border-sky-100 shadow-lg'
                           : 'bg-white/60 text-slate-500 border-white/80 hover:bg-white hover:border-sky-100 hover:text-slate-800'
                       }
@@ -355,23 +320,21 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
                       className={`flex-1 flex items-start gap-3 text-left ${isDisabled ? 'cursor-not-allowed' : ''}`}
                     >
                       <Icon
-                        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${
-                          isDisabled 
-                            ? 'text-gray-400' 
-                            : isActive && activePageId === item.id 
-                            ? 'text-sky-500' 
-                            : 'text-slate-400 group-hover:text-sky-500 transition-colors'
-                        }`}
+                        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${isDisabled
+                            ? 'text-gray-400'
+                            : isActive && activePageId === item.id
+                              ? 'text-sky-500'
+                              : 'text-slate-400 group-hover:text-sky-500 transition-colors'
+                          }`}
                       />
                       <div className="flex-1 min-w-0 relative">
                         <p
-                          className={`text-sm font-medium ${
-                            isDisabled 
-                              ? 'text-gray-400' 
-                              : isActive && activePageId === item.id 
-                              ? 'text-slate-900' 
-                              : 'text-slate-700'
-                          }`}
+                          className={`text-sm font-medium ${isDisabled
+                              ? 'text-gray-400'
+                              : isActive && activePageId === item.id
+                                ? 'text-slate-900'
+                                : 'text-slate-700'
+                            }`}
                         >
                           {item.label}
                         </p>
@@ -395,8 +358,8 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          setExpandedItems(prev => 
-                            prev.includes(item.id) 
+                          setExpandedItems(prev =>
+                            prev.includes(item.id)
                               ? prev.filter(id => id !== item.id)
                               : [...prev, item.id]
                           );
@@ -404,9 +367,8 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
                         className="p-1 hover:bg-white/50 rounded transition-colors"
                       >
                         <svg
-                          className={`w-4 h-4 transition-transform ${
-                            isExpanded ? 'rotate-90' : ''
-                          }`}
+                          className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''
+                            }`}
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -416,7 +378,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
                       </button>
                     )}
                   </div>
-                  
+
                   {hasSubMenu && isExpanded && item.subMenu && (
                     <div className="ml-4 mt-2 space-y-1">
                       {item.subMenu.map((subItem) => {
@@ -427,10 +389,9 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
                             onClick={() => handleNavigation(subItem.id, subItem.path)}
                             className={`
                               w-full text-left px-4 py-2 rounded-lg text-sm transition-all duration-200
-                              ${
-                                isSubActive
-                                  ? 'bg-sky-50 text-sky-700 font-medium border-l-2 border-sky-500'
-                                  : 'text-slate-600 hover:bg-white hover:text-slate-800'
+                              ${isSubActive
+                                ? 'bg-sky-50 text-sky-700 font-medium border-l-2 border-sky-500'
+                                : 'text-slate-600 hover:bg-white hover:text-slate-800'
                               }
                             `}
                           >
@@ -445,36 +406,22 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
             })}
           </nav>
 
-          <div className="p-4 border-t border-white/60 space-y-2">
+          <div className="p-4 border-t border-white/60">
             <div className="flex items-center gap-3 p-3 bg-white/70 rounded-xl shadow-lg">
               <div className="w-8 h-8 rounded-full bg-sky-50 flex items-center justify-center border border-sky-100">
                 <span className="text-xs font-semibold text-slate-700 tracking-wide">
-                  {user?.firstName?.[0] || user?.username?.[0] || 'U'}
+                  U
                 </span>
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-slate-900">
-                  {user?.firstName && user?.lastName
-                    ? `${user.firstName} ${user.lastName}`
-                    : user?.username || 'User'}
+                  User
                 </p>
                 <p className="text-xs text-slate-500">
-                  {user?.role || (user?.piref_role && user.piref_role[0]?.rolename) || 'User'}
+                  Full Access
                 </p>
               </div>
             </div>
-            <button
-              onClick={() => {
-                logout();
-                navigate('/login', { replace: true });
-              }}
-              className="w-full flex items-center gap-3 px-3 py-2.5 bg-white/70 hover:bg-white rounded-xl shadow-lg transition-all duration-200 hover:shadow-xl group"
-            >
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-50 to-rose-50 flex items-center justify-center border border-red-100 group-hover:from-red-100 group-hover:to-rose-100 transition-colors">
-                <LogOut className="w-4 h-4 text-red-600" />
-              </div>
-              <span className="text-sm font-semibold text-slate-900">Logout</span>
-            </button>
           </div>
         </div>
       </aside>

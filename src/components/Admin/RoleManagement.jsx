@@ -1,13 +1,11 @@
 import { useState, useMemo } from 'react';
 import { useAdminDashboardData, usePostEntityInstancesRole, useUpdateInstanceRole, useDeleteEntityInstancesRole } from '../../hooks/useAdminDashboardData';
-import { useAuthStore } from '../../store/authStore';
 import { useAdminStore } from '../../store/adminStore';
 import { Search, Plus, Edit, Trash2, X, Save, AlertCircle } from 'lucide-react';
 
 export function RoleManagement() {
-  const { user: currentUser, isAdmin } = useAuthStore();
   const { getUsers } = useAdminStore();
-  
+
   const [usersQuery, rolesQuery] = useAdminDashboardData();
 
   const createRoleMutation = usePostEntityInstancesRole();
@@ -31,21 +29,9 @@ export function RoleManagement() {
   const isLoading = rolesQuery.isLoading;
   const error = rolesQuery.error;
 
-  // Get all unique permissions from existing roles and current user's permissions
+  // Get all unique permissions from existing roles
   const availablePermissions = useMemo(() => {
     const permissionSet = new Set();
-
-    // Add permissions from current user
-    if (currentUser?.piref_role && Array.isArray(currentUser.piref_role) && currentUser.piref_role.length > 0) {
-      const userRole = currentUser.piref_role[0];
-      if (userRole.roles && Array.isArray(userRole.roles)) {
-        userRole.roles.forEach((perm) => {
-          if (typeof perm === 'string') {
-            permissionSet.add(perm);
-          }
-        });
-      }
-    }
 
     // Add permissions from all existing roles
     roles.forEach((role) => {
@@ -59,7 +45,7 @@ export function RoleManagement() {
     });
 
     return Array.from(permissionSet).sort();
-  }, [roles, currentUser]);
+  }, [roles]);
 
   // Filter roles
   const filteredRoles = useMemo(() => {
@@ -93,13 +79,12 @@ export function RoleManagement() {
     return 0;
   };
 
-  // Only admins can edit/delete roles
+  // Everyone has full admin access
   const canEditRole = (targetRole) => {
-    return isAdmin();
+    return true;
   };
 
   const canDeleteRole = (targetRole) => {
-    if (!isAdmin()) return false;
     // Prevent deletion if role is assigned to users
     const userCount = getUserCountForRole(targetRole.id, targetRole.rolename);
     return userCount === 0;
@@ -147,7 +132,7 @@ export function RoleManagement() {
 
   const validateForm = () => {
     const errors = {};
-    
+
     if (!formData.rolename.trim()) errors.rolename = 'Role name is required';
     if (formData.roles.length === 0) errors.roles = 'At least one permission is required';
 
@@ -157,7 +142,7 @@ export function RoleManagement() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
@@ -238,15 +223,13 @@ export function RoleManagement() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-gray-900">Role Management</h2>
-        {isAdmin() && (
-          <button
-            onClick={() => handleOpenModal()}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            <Plus className="w-4 h-4" />
-            Create Role
-          </button>
-        )}
+        <button
+          onClick={() => handleOpenModal()}
+          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        >
+          <Plus className="w-4 h-4" />
+          Create Role
+        </button>
       </div>
 
       {/* Search */}
@@ -389,9 +372,8 @@ export function RoleManagement() {
                   onChange={(e) =>
                     setFormData({ ...formData, rolename: e.target.value })
                   }
-                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                    formErrors.rolename ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.rolename ? 'border-red-500' : 'border-gray-300'
+                    }`}
                 />
                 {formErrors.rolename && (
                   <p className="text-red-500 text-xs mt-1">{formErrors.rolename}</p>

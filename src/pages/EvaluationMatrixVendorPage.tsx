@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { AlertTriangle, CheckCircle2, FileText, Target, ShieldAlert, Building2, TrendingUp, Filter, Loader2 } from 'lucide-react';
-import { 
+import {
   saveVendorEvaluationSummary,
   fetchVendorEvaluationDepartments,
   fetchVendorEvaluationTenders,
@@ -12,7 +12,6 @@ import {
   type VendorEvaluationTender,
   type VendorEvaluationVendor,
 } from '../services/api';
-import { useAuthStore } from '../store/authStore';
 
 interface EvaluationMatrixVendorPageProps {
   onNavigate: (
@@ -188,33 +187,10 @@ export function EvaluationMatrixVendorPage({
   const [error, setError] = useState<string | null>(null);
   const [isUserInitiatedTenderSelection, setIsUserInitiatedTenderSelection] = useState(false);
   const [isUserInitiatedVendorSelection, setIsUserInitiatedVendorSelection] = useState(false);
-  const { user } = useAuthStore();
-  
-  // Get logged-in user's name for approvedBy field
+
+  // Get default user name for approvedBy field
   const getApprovedBy = (): string => {
-    if (!user) return '';
-    
-    // Try to get full name from firstName + lastName
-    if (user.firstName && user.lastName) {
-      return `${user.firstName} ${user.lastName}`.trim();
-    }
-    
-    // Try to get name field
-    if (user.name) {
-      return user.name;
-    }
-    
-    // Fallback to username
-    if (user.username) {
-      return user.username;
-    }
-    
-    // Fallback to email
-    if (user.email) {
-      return user.email;
-    }
-    
-    return '';
+    return 'System User';
   };
 
   // Reset state and load departments on mount/remount
@@ -225,35 +201,35 @@ export function EvaluationMatrixVendorPage({
     setSelectedTenderId('');
     setSelectedVendorName('');
     setError(null);
-    
+
     // First, check localStorage for vendor evaluation response (from VendorIntakePage)
     let hasLocalStorageData = false;
     let localStorageDepartment = '';
     let localStorageTenderId = '';
     let localStorageVendorName = '';
-    
+
     try {
       const storedResponse = localStorage.getItem('vendorEvaluationResponse');
       const storedMetadata = localStorage.getItem('vendorIntakeMetadata');
-      
+
       if (storedResponse && storedMetadata) {
         console.log('📋 Found vendor evaluation response in localStorage, auto-loading...');
         hasLocalStorageData = true;
-        
+
         // Parse metadata to get department, tenderId
         const metadata = JSON.parse(storedMetadata);
         localStorageDepartment = metadata.department || '';
         localStorageTenderId = metadata.tenderId || '';
-        
+
         // Parse response to get vendorName and data
         const response = JSON.parse(storedResponse);
         let vendorName = '';
-        
+
         // Extract vendorName from response
         if (response.data?.text) {
           try {
-            const parsedText = typeof response.data.text === 'string' 
-              ? JSON.parse(response.data.text) 
+            const parsedText = typeof response.data.text === 'string'
+              ? JSON.parse(response.data.text)
               : response.data.text;
             vendorName = parsedText.vendorName || parsedText.vendor_name || '';
           } catch (e) {
@@ -262,8 +238,8 @@ export function EvaluationMatrixVendorPage({
           }
         } else if (response.text) {
           try {
-            const parsedText = typeof response.text === 'string' 
-              ? JSON.parse(response.text) 
+            const parsedText = typeof response.text === 'string'
+              ? JSON.parse(response.text)
               : response.text;
             vendorName = parsedText.vendorName || parsedText.vendor_name || '';
           } catch (e) {
@@ -272,9 +248,9 @@ export function EvaluationMatrixVendorPage({
         } else {
           vendorName = response.vendorName || response.vendor_name || response.data?.vendorName || '';
         }
-        
+
         localStorageVendorName = vendorName;
-        
+
         // Set filters if we have the data
         if (localStorageDepartment) {
           setSelectedDepartment(localStorageDepartment);
@@ -285,11 +261,11 @@ export function EvaluationMatrixVendorPage({
         if (localStorageVendorName) {
           setSelectedVendorName(localStorageVendorName);
         }
-        
+
         // Also load and display the localStorage data immediately
         try {
           let parsedData: VendorEvaluationData | null = null;
-          
+
           if (response.data) {
             if (response.data.text && typeof response.data.text === 'string') {
               try {
@@ -309,14 +285,14 @@ export function EvaluationMatrixVendorPage({
           } else {
             parsedData = response;
           }
-          
+
           if (parsedData) {
             // Add metadata
             parsedData.vendorName = localStorageVendorName || parsedData.vendorName;
             parsedData.tenderId = localStorageTenderId || parsedData.tenderId;
             parsedData.tenderName = metadata.tenderName || parsedData.tenderName;
             parsedData.department = localStorageDepartment || parsedData.department;
-            
+
             setData(parsedData);
             console.log('✅ Loaded vendor evaluation data from localStorage');
           }
@@ -327,14 +303,14 @@ export function EvaluationMatrixVendorPage({
     } catch (error) {
       console.error('Error checking localStorage:', error);
     }
-    
+
     const loadDepartments = async () => {
       try {
         setIsLoadingDepartments(true);
         setError(null);
         const depts = await fetchVendorEvaluationDepartments();
         setDepartments(depts);
-        
+
         // Only auto-select first department if no localStorage data was found
         if (depts.length > 0 && !hasLocalStorageData) {
           setSelectedDepartment(depts[0].department);
@@ -364,7 +340,7 @@ export function EvaluationMatrixVendorPage({
         setError(null);
         const tenderList = await fetchVendorEvaluationTenders(selectedDepartment);
         setTenders(tenderList);
-        
+
         if (tenderList.length > 0) {
           // Only auto-select first tender if no tender is already selected (e.g., from localStorage)
           const currentTenderId = selectedTenderId;
@@ -409,7 +385,7 @@ export function EvaluationMatrixVendorPage({
         setError(null);
         const vendorList = await fetchVendorEvaluationVendors(selectedDepartment, selectedTenderId);
         setVendors(vendorList);
-        
+
         if (vendorList.length > 0) {
           // Only auto-select first vendor if no vendor is already selected (e.g., from localStorage)
           const currentVendorName = selectedVendorName;
@@ -445,7 +421,7 @@ export function EvaluationMatrixVendorPage({
         setData(null);
         return;
       }
-      
+
       // Always fetch when all three filters are selected
       // The isUserInitiatedVendorSelection flag is just for tracking, not blocking
       // This ensures data loads automatically when filters are auto-selected
@@ -454,7 +430,7 @@ export function EvaluationMatrixVendorPage({
         setIsLoadingData(true);
         setError(null);
         const vendorData = await fetchVendorEvaluationData(selectedDepartment, selectedTenderId, selectedVendorName);
-        
+
         if (!vendorData || !vendorData.evm_response) {
           setData(null);
           setIsLoadingData(false);
@@ -464,7 +440,7 @@ export function EvaluationMatrixVendorPage({
         // Parse the evm_response to get the vendor evaluation data
         let parsedData: VendorEvaluationData | null = null;
         const evmResponse = vendorData.evm_response;
-        
+
         if (typeof evmResponse === 'string') {
           try {
             parsedData = JSON.parse(evmResponse);
@@ -516,7 +492,7 @@ export function EvaluationMatrixVendorPage({
         if (storedResponse) {
           try {
             const response = JSON.parse(storedResponse);
-            
+
             // The agent response structure: response.data.text contains JSON string, or response.data is the object
             if (response.data) {
               if (response.data.text && typeof response.data.text === 'string') {
@@ -542,16 +518,16 @@ export function EvaluationMatrixVendorPage({
               // Response is already the parsed object
               parsedData = response;
             }
-            
+
             console.log('📊 Parsed vendor evaluation data:', parsedData);
-            
+
             // Ingest data into schema after parsing
             if (parsedData) {
               try {
                 // Get the raw response for evm_response as JSON object
                 const rawResponse = localStorage.getItem('vendorEvaluationResponse');
                 let evmResponseObj: any = null;
-                
+
                 if (rawResponse) {
                   try {
                     const rawResponseObj = JSON.parse(rawResponse);
@@ -579,13 +555,13 @@ export function EvaluationMatrixVendorPage({
                     }
                   }
                 }
-                
+
                 // Get tenderId and department from Vendor Intake metadata (stored when documents were submitted)
                 let vendorIntakeTenderId = '';
                 let vendorIntakeDepartment = '';
                 let vendorIntakeTenderName = '';
                 let vendorIntakeVendorName = '';
-                
+
                 try {
                   const vendorIntakeMetadataStr = localStorage.getItem('vendorIntakeMetadata');
                   if (vendorIntakeMetadataStr) {
@@ -599,21 +575,21 @@ export function EvaluationMatrixVendorPage({
                 } catch (e) {
                   console.warn('⚠️ Could not read vendor intake metadata:', e);
                 }
-                
+
                 // Extract vendorName from multiple possible sources with fallbacks
                 const extractVendorName = (): string => {
                   if (!parsedData) return '';
-                  
+
                   // Priority 1: From parsedData.vendorName
                   if (parsedData.vendorName && parsedData.vendorName.trim()) {
                     return parsedData.vendorName.trim();
                   }
-                  
+
                   // Priority 2: From vendorIntakeMetadata
                   if (vendorIntakeVendorName && vendorIntakeVendorName.trim()) {
                     return vendorIntakeVendorName.trim();
                   }
-                  
+
                   // Priority 3: From evm_response if it's an object
                   if (evmResponseObj && typeof evmResponseObj === 'object') {
                     if (evmResponseObj.vendorName && typeof evmResponseObj.vendorName === 'string' && evmResponseObj.vendorName.trim()) {
@@ -626,7 +602,7 @@ export function EvaluationMatrixVendorPage({
                       return evmResponseObj.companyName.trim();
                     }
                   }
-                  
+
                   // Priority 4: Try to extract from sourceFileName (remove extension and clean up)
                   if (parsedData.tenderMeta?.sourceFileName) {
                     const fileName = parsedData.tenderMeta.sourceFileName;
@@ -636,12 +612,12 @@ export function EvaluationMatrixVendorPage({
                       .replace(/^V\d+_/, '') // Remove version prefix like "V1_"
                       .replace(/^\d+[-_]/, '') // Remove leading numbers
                       .trim();
-                    
+
                     if (extractedName && extractedName.length > 0) {
                       return extractedName;
                     }
                   }
-                  
+
                   // Priority 5: Check parsedData for alternative field names
                   if ((parsedData as any).vendor_name && typeof (parsedData as any).vendor_name === 'string' && (parsedData as any).vendor_name.trim()) {
                     return (parsedData as any).vendor_name.trim();
@@ -649,7 +625,7 @@ export function EvaluationMatrixVendorPage({
                   if ((parsedData as any).companyName && typeof (parsedData as any).companyName === 'string' && (parsedData as any).companyName.trim()) {
                     return (parsedData as any).companyName.trim();
                   }
-                  
+
                   // If still not found, log warning and return empty string
                   console.warn('⚠️ Could not extract vendorName from any source. Available fields:', {
                     parsedDataVendorName: parsedData.vendorName,
@@ -657,17 +633,17 @@ export function EvaluationMatrixVendorPage({
                     sourceFileName: parsedData.tenderMeta?.sourceFileName,
                     evmResponseKeys: evmResponseObj ? Object.keys(evmResponseObj) : null,
                   });
-                  
+
                   return '';
                 };
-                
+
                 const vendorName = extractVendorName();
-                
+
                 if (!vendorName) {
                   console.error('❌ Vendor name is required but could not be extracted from any source');
                   throw new Error('Vendor name is required for ingestion but was not found in the response data');
                 }
-                
+
                 // Get logged-in user's name for approvedBy
                 const approvedBy = getApprovedBy();
 
@@ -691,11 +667,11 @@ export function EvaluationMatrixVendorPage({
                   evaluation_scores: parsedData.overallRecommendation?.overallScore || parsedData.evaluation_scores || 0,
                   evm_response: evmResponseObj || parsedData, // Use parsed JSON object, fallback to parsedData
                 };
-                
+
                 console.log('📤 Ingesting vendor evaluation data to schema:', ingestionData);
-                
+
                 await saveVendorEvaluationSummary(ingestionData);
-                
+
                 console.log('✅ Vendor evaluation data ingested successfully');
               } catch (ingestionError) {
                 console.error('❌ Error ingesting vendor evaluation data:', ingestionError);
@@ -1099,494 +1075,494 @@ export function EvaluationMatrixVendorPage({
 
                   {(data.evaluation_scores !== undefined ||
                     data.overallRecommendation?.overallScore !== undefined) && (
-                    <motion.div
-                      whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                      className="rounded-2xl border border-purple-200 bg-white p-4 shadow-md"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4 text-purple-600" />
-                          <p className="text-xs font-medium text-purple-900 uppercase tracking-wide">
-                            Overall Score
-                          </p>
-                        </div>
-                        <span className="text-lg font-extrabold text-purple-700">
-                          {typeof data.evaluation_scores === 'string'
-                            ? parseInt(data.evaluation_scores) || 0
-                            : data.evaluation_scores ??
+                      <motion.div
+                        whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                        className="rounded-2xl border border-purple-200 bg-white p-4 shadow-md"
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <TrendingUp className="w-4 h-4 text-purple-600" />
+                            <p className="text-xs font-medium text-purple-900 uppercase tracking-wide">
+                              Overall Score
+                            </p>
+                          </div>
+                          <span className="text-lg font-extrabold text-purple-700">
+                            {typeof data.evaluation_scores === 'string'
+                              ? parseInt(data.evaluation_scores) || 0
+                              : data.evaluation_scores ??
                               data.overallRecommendation?.overallScore ??
                               0}
+                          </span>
+                        </div>
+                        {data.overallRecommendation?.summaryVerdict && (
+                          <p className="text-xs text-purple-800 mt-1 font-medium">
+                            Verdict:{' '}
+                            {data.overallRecommendation.summaryVerdict.replace(/_/g, ' ')}
+                          </p>
+                        )}
+                      </motion.div>
+                    )}
+                </motion.div>
+              </motion.section>
+
+              {/* Evaluation Dimensions */}
+              <motion.section
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-4"
+              >
+                {data && data.evaluation && Object.entries(data.evaluation).map(([key, block]: [string, any], index: number) => (
+                  <motion.div
+                    key={key}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 + index * 0.1 }}
+                    whileHover={{ scale: 1.02, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <motion.div
+                          whileHover={{ rotate: 360 }}
+                          transition={{ duration: 0.5 }}
+                        >
+                          <Target className="w-4 h-4 text-indigo-600" />
+                        </motion.div>
+                        <p className="text-sm font-medium text-gray-900 capitalize">
+                          {key.replace(/([A-Z])/g, ' $1')}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-medium text-gray-900">
+                          Score: {block.score ?? 0}
+                        </span>
+                        <span className={`text-xs font-medium ${getVerdictColor(block.verdict)}`}>
+                          • {block.verdict?.replace(/_/g, ' ') || 'N/A'}
                         </span>
                       </div>
-                      {data.overallRecommendation?.summaryVerdict && (
-                        <p className="text-xs text-purple-800 mt-1 font-medium">
-                          Verdict:{' '}
-                          {data.overallRecommendation.summaryVerdict.replace(/_/g, ' ')}
-                        </p>
-                      )}
-                    </motion.div>
-                  )}
-                </motion.div>
-            </motion.section>
+                    </div>
+                    <p className="text-xs text-gray-600">{block.summary}</p>
 
-            {/* Evaluation Dimensions */}
-            <motion.section
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-4"
-            >
-              {data && data.evaluation && Object.entries(data.evaluation).map(([key, block]: [string, any], index: number) => (
-                <motion.div
-                  key={key}
+                    {block.strengths && block.strengths.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.6 + index * 0.1 }}
+                        className="mt-2 pt-2 border-t border-emerald-200 bg-emerald-50/70 rounded-lg px-2 pb-2"
+                      >
+                        <p className="text-xs font-medium text-emerald-900 uppercase mb-1">
+                          Strengths
+                        </p>
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
+                          {block.strengths.map((s: string, idx: number) => (
+                            <li key={idx}>{s}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+
+                    {block.gaps && block.gaps.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.7 + index * 0.1 }}
+                        className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-2 pb-2"
+                      >
+                        <p className="text-xs font-medium text-amber-900 uppercase mb-1">
+                          Gaps
+                        </p>
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
+                          {block.gaps.map((g: string, idx: number) => (
+                            <li key={idx}>{g}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+
+                    {block.keyPoints && block.keyPoints.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.8 + index * 0.1 }}
+                        className="mt-2 pt-2 border-t border-sky-200 bg-sky-50/70 rounded-lg px-2 pb-2"
+                      >
+                        <p className="text-xs font-medium text-sky-900 uppercase mb-1">
+                          Key Points
+                        </p>
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
+                          {block.keyPoints.map((kp: string, idx: number) => (
+                            <li key={idx}>{kp}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+
+                    {block.keyRisks && block.keyRisks.length > 0 && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.9 + index * 0.1 }}
+                        className="mt-2 pt-2 border-t border-red-200 bg-red-50/70 rounded-lg px-2 pb-2"
+                      >
+                        <p className="text-xs font-medium text-red-900 uppercase mb-1">
+                          Key Risks
+                        </p>
+                        <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
+                          {block.keyRisks.map((kr: string, idx: number) => (
+                            <li key={idx}>{kr}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+
+                    {block.paymentTerms && (
+                      <div className="mt-2 pt-2 border-t border-slate-200">
+                        <p className="text-xs font-medium text-gray-900 uppercase mb-1">
+                          Payment Terms
+                        </p>
+                        <p className="text-xs text-gray-600">{block.paymentTerms}</p>
+                      </div>
+                    )}
+
+                    {block.priceBasis && (
+                      <div className="mt-2 pt-2 border-t border-slate-200">
+                        <p className="text-xs font-medium text-gray-900 uppercase mb-1">
+                          Price Basis
+                        </p>
+                        <p className="text-xs text-gray-600">{block.priceBasis}</p>
+                      </div>
+                    )}
+
+                    {block.keyDates && (
+                      <div className="mt-2 pt-2 border-t border-slate-200">
+                        <p className="text-xs font-medium text-gray-900 uppercase mb-1">
+                          Key Dates
+                        </p>
+                        <div className="text-xs text-gray-600 space-y-1 font-normal">
+                          {block.keyDates.maintenancePeriod && (
+                            <p>Maintenance Period: {block.keyDates.maintenancePeriod}</p>
+                          )}
+                          {block.keyDates.projectStart && (
+                            <p>Project Start: {block.keyDates.projectStart}</p>
+                          )}
+                          {block.keyDates.projectCompletion && (
+                            <p>Project Completion: {block.keyDates.projectCompletion}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </motion.section>
+
+              {/* Completeness Check Details */}
+              {data.completenessCheck && (
+                <motion.section
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 + index * 0.1 }}
-                  whileHover={{ scale: 1.02, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
-                  className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md space-y-2"
+                  transition={{ delay: 0.6 }}
+                  className="grid grid-cols-1 lg:grid-cols-3 gap-4"
                 >
-                <div className="flex items-center justify-between">
+                  <motion.div
+                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
+                  >
+                    <p className="text-xs font-medium text-gray-900 uppercase mb-3">
+                      Expected Sections
+                    </p>
+                    <div className="space-y-1">
+                      {data.completenessCheck.expectedSections?.map((section, idx) => (
+                        <div key={idx} className="text-xs text-gray-900 flex items-center gap-2 font-normal">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                          {section}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md"
+                  >
+                    <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
+                      Found Sections
+                    </p>
+                    <div className="space-y-1">
+                      {data.completenessCheck.foundSections?.map((section, idx) => (
+                        <div key={idx} className="text-xs text-emerald-900 flex items-center gap-2 font-normal">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                          {section}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-amber-200 bg-white p-4 shadow-md"
+                  >
+                    <p className="text-xs font-medium text-amber-900 uppercase mb-3">
+                      Missing Sections
+                    </p>
+                    <div className="space-y-1">
+                      {data.completenessCheck.missingSections && data.completenessCheck.missingSections.length > 0 ? (
+                        data.completenessCheck.missingSections.map((section, idx) => (
+                          <div key={idx} className="text-xs text-amber-900 flex items-center gap-2 font-normal">
+                            <AlertTriangle className="w-3 h-3 text-amber-600" />
+                            {section}
+                          </div>
+                        ))
+                      ) : (
+                        <p className="text-xs text-amber-800 font-normal">No missing sections</p>
+                      )}
+                    </div>
+                  </motion.div>
+                </motion.section>
+              )}
+
+              {/* Document Structure */}
+              <motion.section
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="space-y-3"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                  className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-md"
+                >
+                  <motion.div
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    className="flex items-center gap-2 mb-4"
+                  >
+                    <motion.div
+                      animate={{ rotate: [0, 10, -10, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    >
+                      <FileText className="w-4 h-4 text-indigo-600" />
+                    </motion.div>
+                    <h3 className="text-sm font-medium text-gray-900">
+                      Document Structure
+                    </h3>
+                  </motion.div>
+                  <div className="space-y-3">
+                    {data.documentStructure?.sections?.map((s, idx) => (
+                      <motion.div
+                        key={s.sectionId || `section-${idx}`}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.9 + idx * 0.05 }}
+                        whileHover={{ scale: 1.02, x: 5 }}
+                        className="rounded-xl border-2 border-indigo-200 bg-white px-3 py-3 shadow-md"
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <p className="text-xs font-medium text-gray-900 uppercase">
+                            {s.sectionId} • {s.title}
+                          </p>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-medium">
+                            Pages {s.pageRange?.[0]}–{s.pageRange?.[1]}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-600">{s.summary}</p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </motion.section>
+
+              {/* Risk Assessment & Issues */}
+              <motion.section
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.0 }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-4"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-md space-y-3"
+                >
                   <div className="flex items-center gap-2">
                     <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.5 }}
+                      animate={{ rotate: [0, 10, -10, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    >
+                      <ShieldAlert className="w-4 h-4 text-amber-600" />
+                    </motion.div>
+                    <h3 className="text-sm font-medium text-gray-900">
+                      Risk Assessment – {data.riskAssessment?.overallRiskLevel}
+                    </h3>
+                  </div>
+                  <div className="space-y-2">
+                    {data.riskAssessment?.dimensions &&
+                      Object.entries(data.riskAssessment.dimensions).map(
+                        ([name, dim]: [string, any], idx: number) => (
+                          <motion.div
+                            key={name}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.1 + idx * 0.1 }}
+                            whileHover={{ scale: 1.02, x: 5 }}
+                            className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 shadow-sm"
+                          >
+                            <p className="text-xs font-medium text-gray-900">
+                              {name.replace(/([A-Z])/g, ' $1')} –{' '}
+                              <span className={getRiskLevelColor(dim.level)}>
+                                {dim.level}
+                              </span>
+                            </p>
+                            <ul className="list-disc list-inside text-xs text-gray-900 mt-1 space-y-1 font-normal">
+                              {dim.reasons?.map((r: string, idx: number) => (
+                                <li key={idx}>{r}</li>
+                              ))}
+                            </ul>
+                          </motion.div>
+                        )
+                      )}
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                  className="rounded-2xl border border-orange-200 bg-white p-5 shadow-md space-y-3"
+                >
+                  <div className="flex items-center gap-2">
+                    <motion.div
+                      animate={{ rotate: [0, 10, -10, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    >
+                      <AlertTriangle className="w-4 h-4 text-orange-500" />
+                    </motion.div>
+                    <h3 className="text-sm font-medium text-gray-900">
+                      Issues &amp; Clarifications
+                    </h3>
+                  </div>
+                  <div className="space-y-2">
+                    {data.issuesAndClarifications?.clarificationQuestions?.map(
+                      (q, idx: number) => (
+                        <motion.div
+                          key={q.id || `question-${idx}`}
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 1.1 + idx * 0.05 }}
+                          whileHover={{ scale: 1.02, x: -5 }}
+                          className="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 shadow-sm"
+                        >
+                          <p className="text-xs font-medium text-gray-900 uppercase">
+                            {q.id} • {q.category}
+                          </p>
+                          <p className="text-sm text-gray-900 font-normal">{q.question}</p>
+                        </motion.div>
+                      )
+                    )}
+                  </div>
+                </motion.div>
+              </motion.section>
+
+              {/* Overall Recommendation */}
+              <motion.section
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2 }}
+                className="space-y-4"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
+                  className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-md space-y-3"
+                >
+                  <motion.div
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    className="flex items-center gap-2"
+                  >
+                    <motion.div
+                      animate={{ rotate: [0, 360] }}
+                      transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
                     >
                       <Target className="w-4 h-4 text-indigo-600" />
                     </motion.div>
-                    <p className="text-sm font-medium text-gray-900 capitalize">
-                      {key.replace(/([A-Z])/g, ' $1')}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-gray-900">
-                      Score: {block.score ?? 0}
-                    </span>
-                    <span className={`text-xs font-medium ${getVerdictColor(block.verdict)}`}>
-                      • {block.verdict?.replace(/_/g, ' ') || 'N/A'}
-                    </span>
-                  </div>
-                </div>
-                <p className="text-xs text-gray-600">{block.summary}</p>
-                
-                {block.strengths && block.strengths.length > 0 && (
+                    <h3 className="text-sm font-medium text-gray-900">
+                      Overall Recommendation
+                    </h3>
+                  </motion.div>
+                  <p className="text-sm text-gray-900 font-normal">
+                    {data.overallRecommendation?.narrativeSummary}
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1.3 }}
+                  className="grid grid-cols-1 md:grid-cols-3 gap-4"
+                >
+                  {/* Strengths Box */}
                   <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.6 + index * 0.1 }}
-                    className="mt-2 pt-2 border-t border-emerald-200 bg-emerald-50/70 rounded-lg px-2 pb-2"
+                    whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md"
                   >
-                    <p className="text-xs font-medium text-emerald-900 uppercase mb-1">
+                    <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
                       Strengths
                     </p>
-                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
-                      {block.strengths.map((s: string, idx: number) => (
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
+                      {data.overallRecommendation?.keyStrengths?.map((s: string, idx: number) => (
                         <li key={idx}>{s}</li>
                       ))}
                     </ul>
                   </motion.div>
-                )}
-                
-                {block.gaps && block.gaps.length > 0 && (
+
+                  {/* Concerns Box */}
                   <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.7 + index * 0.1 }}
-                    className="mt-2 pt-2 border-t border-amber-200 bg-amber-50/70 rounded-lg px-2 pb-2"
+                    whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-amber-200 bg-white p-4 shadow-md"
                   >
-                    <p className="text-xs font-medium text-amber-900 uppercase mb-1">
-                      Gaps
+                    <p className="text-xs font-medium text-amber-900 uppercase mb-3">
+                      Concerns
                     </p>
-                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
-                      {block.gaps.map((g: string, idx: number) => (
-                        <li key={idx}>{g}</li>
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
+                      {data.overallRecommendation?.keyConcerns?.map((c: string, idx: number) => (
+                        <li key={idx}>{c}</li>
+                      ))}
+                    </ul>
+                  </motion.div>
+
+                  {/* Recommended Actions Box */}
+                  <motion.div
+                    whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
+                  >
+                    <p className="text-xs font-medium text-indigo-900 uppercase mb-3">
+                      Recommended Actions
+                    </p>
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
+                      {data.overallRecommendation?.recommendedActionsBeforeBidding?.map(
+                        (a: string, idx: number) => (
+                          <li key={idx}>{a}</li>
+                        )
+                      )}
+                    </ul>
+                  </motion.div>
+                </motion.div>
+
+                {/* Points for Score */}
+                {data.pointsForScore && data.pointsForScore.length > 0 && (
+                  <motion.div
+                    whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
+                    className="rounded-2xl border border-purple-200 bg-white p-4 shadow-md"
+                  >
+                    <p className="text-xs font-medium text-purple-900 uppercase mb-3">
+                      Points for Score
+                    </p>
+                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
+                      {data.pointsForScore.map((point: string, idx: number) => (
+                        <li key={idx}>{point}</li>
                       ))}
                     </ul>
                   </motion.div>
                 )}
-
-                {block.keyPoints && block.keyPoints.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.8 + index * 0.1 }}
-                    className="mt-2 pt-2 border-t border-sky-200 bg-sky-50/70 rounded-lg px-2 pb-2"
-                  >
-                    <p className="text-xs font-medium text-sky-900 uppercase mb-1">
-                      Key Points
-                    </p>
-                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
-                      {block.keyPoints.map((kp: string, idx: number) => (
-                        <li key={idx}>{kp}</li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-
-                {block.keyRisks && block.keyRisks.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.9 + index * 0.1 }}
-                    className="mt-2 pt-2 border-t border-red-200 bg-red-50/70 rounded-lg px-2 pb-2"
-                  >
-                    <p className="text-xs font-medium text-red-900 uppercase mb-1">
-                      Key Risks
-                    </p>
-                    <ul className="list-disc list-inside text-xs text-gray-900 space-y-1 font-normal">
-                      {block.keyRisks.map((kr: string, idx: number) => (
-                        <li key={idx}>{kr}</li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-
-                {block.paymentTerms && (
-                  <div className="mt-2 pt-2 border-t border-slate-200">
-                    <p className="text-xs font-medium text-gray-900 uppercase mb-1">
-                      Payment Terms
-                    </p>
-                    <p className="text-xs text-gray-600">{block.paymentTerms}</p>
-                  </div>
-                )}
-
-                {block.priceBasis && (
-                  <div className="mt-2 pt-2 border-t border-slate-200">
-                    <p className="text-xs font-medium text-gray-900 uppercase mb-1">
-                      Price Basis
-                    </p>
-                    <p className="text-xs text-gray-600">{block.priceBasis}</p>
-                  </div>
-                )}
-
-                {block.keyDates && (
-                  <div className="mt-2 pt-2 border-t border-slate-200">
-                    <p className="text-xs font-medium text-gray-900 uppercase mb-1">
-                      Key Dates
-                    </p>
-                    <div className="text-xs text-gray-600 space-y-1 font-normal">
-                      {block.keyDates.maintenancePeriod && (
-                        <p>Maintenance Period: {block.keyDates.maintenancePeriod}</p>
-                      )}
-                      {block.keyDates.projectStart && (
-                        <p>Project Start: {block.keyDates.projectStart}</p>
-                      )}
-                      {block.keyDates.projectCompletion && (
-                        <p>Project Completion: {block.keyDates.projectCompletion}</p>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            ))}
-            </motion.section>
-
-            {/* Completeness Check Details */}
-            {data.completenessCheck && (
-              <motion.section
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="grid grid-cols-1 lg:grid-cols-3 gap-4"
-              >
-              <motion.div
-                whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-gray-900 uppercase mb-3">
-                  Expected Sections
-                </p>
-                <div className="space-y-1">
-                  {data.completenessCheck.expectedSections?.map((section, idx) => (
-                    <div key={idx} className="text-xs text-gray-900 flex items-center gap-2 font-normal">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                      {section}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
-                  Found Sections
-                </p>
-                <div className="space-y-1">
-                  {data.completenessCheck.foundSections?.map((section, idx) => (
-                    <div key={idx} className="text-xs text-emerald-900 flex items-center gap-2 font-normal">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      {section}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-amber-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-amber-900 uppercase mb-3">
-                  Missing Sections
-                </p>
-                <div className="space-y-1">
-                  {data.completenessCheck.missingSections && data.completenessCheck.missingSections.length > 0 ? (
-                    data.completenessCheck.missingSections.map((section, idx) => (
-                      <div key={idx} className="text-xs text-amber-900 flex items-center gap-2 font-normal">
-                        <AlertTriangle className="w-3 h-3 text-amber-600" />
-                        {section}
-                      </div>
-                    ))
-                  ) : (
-                    <p className="text-xs text-amber-800 font-normal">No missing sections</p>
-                  )}
-                </div>
-              </motion.div>
               </motion.section>
-            )}
-
-            {/* Document Structure */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="space-y-3"
-            >
-              <motion.div
-                whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-md"
-              >
-              <motion.div
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                className="flex items-center gap-2 mb-4"
-              >
-                <motion.div
-                  animate={{ rotate: [0, 10, -10, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                >
-                  <FileText className="w-4 h-4 text-indigo-600" />
-                </motion.div>
-                <h3 className="text-sm font-medium text-gray-900">
-                  Document Structure
-                </h3>
-              </motion.div>
-              <div className="space-y-3">
-                {data.documentStructure?.sections?.map((s, idx) => (
-                  <motion.div
-                    key={s.sectionId || `section-${idx}`}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.9 + idx * 0.05 }}
-                    whileHover={{ scale: 1.02, x: 5 }}
-                    className="rounded-xl border-2 border-indigo-200 bg-white px-3 py-3 shadow-md"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-xs font-medium text-gray-900 uppercase">
-                        {s.sectionId} • {s.title}
-                      </p>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-medium">
-                        Pages {s.pageRange?.[0]}–{s.pageRange?.[1]}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-600">{s.summary}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-            </motion.section>
-
-            {/* Risk Assessment & Issues */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-4"
-            >
-              <motion.div
-                whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-amber-200 bg-white p-5 shadow-md space-y-3"
-              >
-              <div className="flex items-center gap-2">
-                <motion.div
-                  animate={{ rotate: [0, 10, -10, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                >
-                  <ShieldAlert className="w-4 h-4 text-amber-600" />
-                </motion.div>
-                <h3 className="text-sm font-medium text-gray-900">
-                  Risk Assessment – {data.riskAssessment?.overallRiskLevel}
-                </h3>
-              </div>
-              <div className="space-y-2">
-                {data.riskAssessment?.dimensions &&
-                  Object.entries(data.riskAssessment.dimensions).map(
-                    ([name, dim]: [string, any], idx: number) => (
-                      <motion.div
-                        key={name}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 1.1 + idx * 0.1 }}
-                        whileHover={{ scale: 1.02, x: 5 }}
-                        className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 shadow-sm"
-                      >
-                        <p className="text-xs font-medium text-gray-900">
-                          {name.replace(/([A-Z])/g, ' $1')} –{' '}
-                          <span className={getRiskLevelColor(dim.level)}>
-                            {dim.level}
-                          </span>
-                        </p>
-                        <ul className="list-disc list-inside text-xs text-gray-900 mt-1 space-y-1 font-normal">
-                          {dim.reasons?.map((r: string, idx: number) => (
-                            <li key={idx}>{r}</li>
-                          ))}
-                        </ul>
-                      </motion.div>
-                    )
-                  )}
-              </div>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
-              className="rounded-2xl border border-orange-200 bg-white p-5 shadow-md space-y-3"
-            >
-              <div className="flex items-center gap-2">
-                <motion.div
-                  animate={{ rotate: [0, 10, -10, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                >
-                  <AlertTriangle className="w-4 h-4 text-orange-500" />
-                </motion.div>
-                <h3 className="text-sm font-medium text-gray-900">
-                  Issues &amp; Clarifications
-                </h3>
-              </div>
-              <div className="space-y-2">
-                {data.issuesAndClarifications?.clarificationQuestions?.map(
-                  (q, idx: number) => (
-                    <motion.div
-                      key={q.id || `question-${idx}`}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 1.1 + idx * 0.05 }}
-                      whileHover={{ scale: 1.02, x: -5 }}
-                      className="rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 shadow-sm"
-                    >
-                      <p className="text-xs font-medium text-gray-900 uppercase">
-                        {q.id} • {q.category}
-                      </p>
-                      <p className="text-sm text-gray-900 font-normal">{q.question}</p>
-                    </motion.div>
-                  )
-                )}
-              </div>
-            </motion.div>
-            </motion.section>
-
-            {/* Overall Recommendation */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2 }}
-              className="space-y-4"
-            >
-              <motion.div
-                whileHover={{ scale: 1.01, boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-md space-y-3"
-              >
-              <motion.div
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                className="flex items-center gap-2"
-              >
-                <motion.div
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
-                >
-                  <Target className="w-4 h-4 text-indigo-600" />
-                </motion.div>
-                <h3 className="text-sm font-medium text-gray-900">
-                  Overall Recommendation
-                </h3>
-              </motion.div>
-              <p className="text-sm text-gray-900 font-normal">
-                {data.overallRecommendation?.narrativeSummary}
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-4"
-            >
-              {/* Strengths Box */}
-              <motion.div
-                whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-emerald-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-emerald-900 uppercase mb-3">
-                  Strengths
-                </p>
-                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
-                  {data.overallRecommendation?.keyStrengths?.map((s: string, idx: number) => (
-                    <li key={idx}>{s}</li>
-                  ))}
-                </ul>
-              </motion.div>
-
-              {/* Concerns Box */}
-              <motion.div
-                whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-amber-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-amber-900 uppercase mb-3">
-                  Concerns
-                </p>
-                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
-                  {data.overallRecommendation?.keyConcerns?.map((c: string, idx: number) => (
-                    <li key={idx}>{c}</li>
-                  ))}
-                </ul>
-              </motion.div>
-
-              {/* Recommended Actions Box */}
-              <motion.div
-                whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-indigo-900 uppercase mb-3">
-                  Recommended Actions
-                </p>
-                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
-                  {data.overallRecommendation?.recommendedActionsBeforeBidding?.map(
-                    (a: string, idx: number) => (
-                      <li key={idx}>{a}</li>
-                    )
-                  )}
-                </ul>
-              </motion.div>
-            </motion.div>
-
-            {/* Points for Score */}
-            {data.pointsForScore && data.pointsForScore.length > 0 && (
-              <motion.div
-                whileHover={{ scale: 1.02, boxShadow: '0 10px 25px rgba(0,0,0,0.08)' }}
-                className="rounded-2xl border border-purple-200 bg-white p-4 shadow-md"
-              >
-                <p className="text-xs font-medium text-purple-900 uppercase mb-3">
-                  Points for Score
-                </p>
-                <ul className="list-disc list-inside text-xs text-gray-900 space-y-1.5 font-normal">
-                  {data.pointsForScore.map((point: string, idx: number) => (
-                    <li key={idx}>{point}</li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-          </motion.section>
-          </>
+            </>
           )}
         </main>
       </div>

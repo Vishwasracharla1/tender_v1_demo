@@ -1,15 +1,13 @@
 import { useState, useMemo } from 'react';
 import { useAdminDashboardData, usePostEntityInstancesUser, useUpdateInstanceUser, useDeleteEntityInstancesUser } from '../../hooks/useAdminDashboardData';
-import { useAuthStore } from '../../store/authStore';
 import { useAdminStore } from '../../store/adminStore';
 import { Search, Plus, Edit, Trash2, X, Save, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 export function UserManagement() {
-  const { user: currentUser, isAdmin } = useAuthStore();
   const { getRoles, getDepartments } = useAdminStore();
-  
+
   const [usersQuery, rolesQuery, departmentsQuery] = useAdminDashboardData(
-    currentUser?.departmentId || null
+    null // No department filter needed
   );
 
   const createUserMutation = usePostEntityInstancesUser();
@@ -82,13 +80,13 @@ export function UserManagement() {
     return 0;
   };
 
-  // Only admins can edit/delete users
+  // Everyone has full admin access
   const canEditUser = (targetUser) => {
-    return isAdmin();
+    return true;
   };
 
   const canDeleteUser = (targetUser) => {
-    return isAdmin();
+    return true;
   };
 
   const handleOpenModal = (user = null) => {
@@ -139,7 +137,7 @@ export function UserManagement() {
 
   const validateForm = () => {
     const errors = {};
-    
+
     if (!formData.firstName.trim()) errors.firstName = 'First name is required';
     if (!formData.lastName.trim()) errors.lastName = 'Last name is required';
     if (!formData.username.trim()) errors.username = 'Username is required';
@@ -154,7 +152,7 @@ export function UserManagement() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
@@ -365,11 +363,10 @@ export function UserManagement() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span
-                          className={`px-2 py-1 text-xs font-semibold rounded-full ${
-                            user.isActive !== false
+                          className={`px-2 py-1 text-xs font-semibold rounded-full ${user.isActive !== false
                               ? 'bg-green-100 text-green-800'
                               : 'bg-red-100 text-red-800'
-                          }`}
+                            }`}
                         >
                           {user.isActive !== false ? 'Active' : 'Inactive'}
                         </span>
@@ -431,9 +428,8 @@ export function UserManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, firstName: e.target.value })
                     }
-                    className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                      formErrors.firstName ? 'border-red-500' : 'border-gray-300'
-                    }`}
+                    className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.firstName ? 'border-red-500' : 'border-gray-300'
+                      }`}
                   />
                   {formErrors.firstName && (
                     <p className="text-red-500 text-xs mt-1">{formErrors.firstName}</p>
@@ -449,9 +445,8 @@ export function UserManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, lastName: e.target.value })
                     }
-                    className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                      formErrors.lastName ? 'border-red-500' : 'border-gray-300'
-                    }`}
+                    className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.lastName ? 'border-red-500' : 'border-gray-300'
+                      }`}
                   />
                   {formErrors.lastName && (
                     <p className="text-red-500 text-xs mt-1">{formErrors.lastName}</p>
@@ -469,9 +464,8 @@ export function UserManagement() {
                   onChange={(e) =>
                     setFormData({ ...formData, username: e.target.value })
                   }
-                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                    formErrors.username ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.username ? 'border-red-500' : 'border-gray-300'
+                    }`}
                 />
                 {formErrors.username && (
                   <p className="text-red-500 text-xs mt-1">{formErrors.username}</p>
@@ -488,9 +482,8 @@ export function UserManagement() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                    formErrors.email ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.email ? 'border-red-500' : 'border-gray-300'
+                    }`}
                 />
                 {formErrors.email && (
                   <p className="text-red-500 text-xs mt-1">{formErrors.email}</p>
@@ -509,9 +502,8 @@ export function UserManagement() {
                       onChange={(e) =>
                         setFormData({ ...formData, password: e.target.value })
                       }
-                      className={`w-full px-3 py-2 pr-12 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                        formErrors.password ? 'border-red-500' : 'border-gray-300'
-                      }`}
+                      className={`w-full px-3 py-2 pr-12 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.password ? 'border-red-500' : 'border-gray-300'
+                        }`}
                     />
                     <button
                       type="button"
@@ -541,9 +533,8 @@ export function UserManagement() {
                   onChange={(e) =>
                     setFormData({ ...formData, role: e.target.value })
                   }
-                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                    formErrors.role ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${formErrors.role ? 'border-red-500' : 'border-gray-300'
+                    }`}
                 >
                   <option value="">Select a role</option>
                   {uniqueRoles.map((role) => (

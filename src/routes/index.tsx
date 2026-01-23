@@ -16,40 +16,38 @@ import { EvaluationMatrixGovTenderPage } from '../pages/EvaluationMatrixGovTende
 import { EvaluationBreakdownPage } from '../pages/EvaluationBreakdownPage';
 import { EvaluationRecommendationPage } from '../pages/EvaluationRecommendationPage';
 import { CompanyDetailPage } from '../pages/CompanyDetailPage';
-import { LoginPage } from '../pages/LoginPage';
 import { AdminPanelPage } from '../pages/AdminPanelPage';
 import { VendorIntakePage } from '../pages/VendorIntakePage';
 import { EvaluationMatrixVendorPage } from '../pages/EvaluationMatrixVendorPage';
-import { ProtectedRoute } from '../components/ProtectedRoute';
 
-  // Helper function to create navigation handler
-  const createNavigateHandler = (navigate: ReturnType<typeof useNavigate>) => {
-    return (page: string) => {
-      const pathMap: Record<string, string> = {
-        'leadership': '/',
-        'intake': '/intake',
-        'tender-overview': '/tender-overview',
-        'tender-prebidding': '/tender-prebidding',
-        'tender-article': '/tender-article',
-        'vendor-intake': '/vendor-intake',
-        'evaluation': '/evaluation',
-        'evaluation-breakdown': '/evaluation-breakdown',
-        'evaluation-recommendation': '/evaluation-recommendation',
-        'evaluation-gov-tender': '/evaluation-gov-tender',
-        'evaluation-matrix-vendor': '/evaluation-matrix-vendor',
-        'benchmark': '/benchmark',
-        'integrity': '/integrity',
-        'justification': '/justification',
-        'justification-composer-v1': '/justification-composer-v1',
-        'award': '/award',
-        'monitoring': '/monitoring',
-        'integration': '/integration',
-        'admin': '/admin',
-      };
-      const path = pathMap[page] || '/';
-      navigate(path);
+// Helper function to create navigation handler
+const createNavigateHandler = (navigate: ReturnType<typeof useNavigate>) => {
+  return (page: string) => {
+    const pathMap: Record<string, string> = {
+      'leadership': '/',
+      'intake': '/intake',
+      'tender-overview': '/tender-overview',
+      'tender-prebidding': '/tender-prebidding',
+      'tender-article': '/tender-article',
+      'vendor-intake': '/vendor-intake',
+      'evaluation': '/evaluation',
+      'evaluation-breakdown': '/evaluation-breakdown',
+      'evaluation-recommendation': '/evaluation-recommendation',
+      'evaluation-gov-tender': '/evaluation-gov-tender',
+      'evaluation-matrix-vendor': '/evaluation-matrix-vendor',
+      'benchmark': '/benchmark',
+      'integrity': '/integrity',
+      'justification': '/justification',
+      'justification-composer-v1': '/justification-composer-v1',
+      'award': '/award',
+      'monitoring': '/monitoring',
+      'integration': '/integration',
+      'admin': '/admin',
     };
+    const path = pathMap[page] || '/';
+    navigate(path);
   };
+};
 
 // Wrapper components to handle navigation
 const LeadershipDashboardWrapper = () => {
@@ -174,171 +172,87 @@ const EvaluationMatrixVendorWrapper = () => {
 
 export const router = createBrowserRouter([
   {
-    path: '/login',
-    element: <LoginPage />, // Public route - accessible without authentication
-  },
-  {
     path: '/',
-    element: (
-      <ProtectedRoute>
-        <LeadershipDashboardWrapper />
-      </ProtectedRoute>
-    ),
+    element: <LeadershipDashboardWrapper />,
   },
   {
     path: '/intake',
-    element: (
-      <ProtectedRoute>
-        <TenderIntakeWrapper />
-      </ProtectedRoute>
-    ),
+    element: <TenderIntakeWrapper />,
   },
   {
     path: '/tender-overview',
-    element: (
-      <ProtectedRoute>
-        <TenderOverviewWrapper />
-      </ProtectedRoute>
-    ),
+    element: <TenderOverviewWrapper />,
   },
   {
     path: '/tender-prebidding',
-    element: (
-      <ProtectedRoute>
-        <TenderPrebiddingWrapper />
-      </ProtectedRoute>
-    ),
+    element: <TenderPrebiddingWrapper />,
   },
   {
     path: '/tender-article',
-    element: (
-      <ProtectedRoute>
-        <TenderArticleWrapper />
-      </ProtectedRoute>
-    ),
+    element: <TenderArticleWrapper />,
   },
   {
     path: '/evaluation',
-    element: (
-      <ProtectedRoute>
-        <EvaluationMatrixWrapper />
-      </ProtectedRoute>
-    ),
+    element: <EvaluationMatrixWrapper />,
   },
   {
     path: '/evaluation-breakdown',
-    element: (
-      <ProtectedRoute>
-        <EvaluationBreakdownWrapper />
-      </ProtectedRoute>
-    ),
+    element: <EvaluationBreakdownWrapper />,
   },
   {
     path: '/evaluation-recommendation',
-    element: (
-      <ProtectedRoute>
-        <EvaluationRecommendationWrapper />
-      </ProtectedRoute>
-    ),
+    element: <EvaluationRecommendationWrapper />,
   },
   {
     path: '/evaluation-gov-tender',
-    element: (
-      <ProtectedRoute>
-        <EvaluationMatrixGovTenderWrapper />
-      </ProtectedRoute>
-    ),
+    element: <EvaluationMatrixGovTenderWrapper />,
   },
   {
     path: '/company/:companyName',
-    element: (
-      <ProtectedRoute>
-        <CompanyDetailWrapper />
-      </ProtectedRoute>
-    ),
+    element: <CompanyDetailWrapper />,
   },
   {
     path: '/benchmark',
-    element: (
-      <ProtectedRoute>
-        <BenchmarkDashboardWrapper />
-      </ProtectedRoute>
-    ),
+    element: <BenchmarkDashboardWrapper />,
   },
   {
     path: '/integrity',
-    element: (
-      <ProtectedRoute>
-        <IntegrityAnalyticsWrapper />
-      </ProtectedRoute>
-    ),
+    element: <IntegrityAnalyticsWrapper />,
   },
   {
     path: '/justification',
-    element: (
-      <ProtectedRoute>
-        <JustificationComposerWrapper />
-      </ProtectedRoute>
-    ),
+    element: <JustificationComposerWrapper />,
   },
   {
     path: '/justification-composer-v1',
-    element: (
-      <ProtectedRoute>
-        <JustificationComposerV1Wrapper />
-      </ProtectedRoute>
-    ),
+    element: <JustificationComposerV1Wrapper />,
   },
   {
     path: '/award',
-    element: (
-      <ProtectedRoute>
-        <AwardSimulationWrapper />
-      </ProtectedRoute>
-    ),
+    element: <AwardSimulationWrapper />,
   },
   {
     path: '/monitoring',
-    element: (
-      <ProtectedRoute>
-        <AgentMonitoringWrapper />
-      </ProtectedRoute>
-    ),
+    element: <AgentMonitoringWrapper />,
   },
   {
     path: '/integration',
-    element: (
-      <ProtectedRoute>
-        <IntegrationManagementWrapper />
-      </ProtectedRoute>
-    ),
+    element: <IntegrationManagementWrapper />,
   },
   {
     path: '/admin',
-    element: (
-      <ProtectedRoute>
-        <AdminPanelWrapper />
-      </ProtectedRoute>
-    ),
+    element: <AdminPanelWrapper />,
   },
   {
     path: '/vendor-intake',
-    element: (
-      <ProtectedRoute>
-        <VendorIntakeWrapper />
-      </ProtectedRoute>
-    ),
+    element: <VendorIntakeWrapper />,
   },
   {
     path: '/evaluation-matrix-vendor',
-    element: (
-      <ProtectedRoute>
-        <EvaluationMatrixVendorWrapper />
-      </ProtectedRoute>
-    ),
+    element: <EvaluationMatrixVendorWrapper />,
   },
   {
     path: '*',
-    element: <Navigate to="/login" replace />,
+    element: <Navigate to="/" replace />,
   },
 ]);
